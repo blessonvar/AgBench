@@ -57,7 +57,7 @@ class ServingMetricsReader:
     """Read LLM service metrics from a trusted loopback URL."""
 
     url: str
-    timeout: float = 1.0
+    timeout: float = 10.0
 
     def __post_init__(self) -> None:
         parsed = urlparse(self.url)
@@ -80,7 +80,7 @@ class ServingMetricsReader:
                 text = response.read().decode("utf-8")
         except OSError as error:
             raise ServingMetricsError(
-                f"cannot read serving metrics: {self.url}"
+                f"cannot read serving metrics: {self.url}: {error}"
             ) from error
         values = parse_prometheus_metrics(text)
         if not values:

@@ -52,7 +52,10 @@ events;重复start按container ID去重.该恢复依赖Docker保留的event hist
 - GPU自动使用NVML或amdgpu sysfs,每个sampling tick只写入一次`host_sample`.若native cumulative energy可用则使用其delta,否则对power samples做trapezoidal integration.没有energy counter或有效power interval时,`energy_mj`和`energy_source`为null.
 - Serving使用`agbench.metrics_url`声明的loopback Prometheus endpoint,记录prompt/cache/decode counters和active/deferred request gauges.默认约250 ms采样.
 - Duration和rates只使用monotonic timestamps.Wall clock仅用于logs correlation.
-- 同一sampling tick的`host_sample`,container `sample`,`serving_sample`和相关error records共享相同`sample_index`,`observed_at`,`unix_ns`与`monotonic_ns`.
+- 同一sampling tick的`host_sample`,container `sample`和同步error records共享相同`sample_index`,`observed_at`,`unix_ns`与`monotonic_ns`.
+- Serving HTTP 每个scope最多一个in-flight request,超时10s,不会阻塞host/container/GPU采样.慢响应期间不补造或重复旧snapshot.
+  `serving_sample`/`serving_error`使用响应完成时的timestamps,`sample_index`关联发起tick,并记录`request_started_monotonic_ns`和`request_duration_ms`.
+  Collector停止时等待in-flight请求结束后关闭writer;scope已结束的响应不再写入.
 
 Raw `resources.jsonl` 是公开原始记录,分析汇总由仓库外工具执行.
 Experiment ID不得复用;collector拒绝覆盖已有artifacts.

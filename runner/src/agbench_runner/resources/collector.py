@@ -62,6 +62,7 @@ class ResourceCollector:
         self._writer: ResourceRecordWriter | None = None
         self._events: asyncio.subprocess.Process | None = None
         self._serving: dict[str, ServingMetricsReader] = {}
+        self._serving_tasks: dict[str, asyncio.Task[None]] = {}
         self._serving_interval_ticks = max(
             1, round(0.25 / self.interval_seconds)
         )
@@ -209,27 +210,32 @@ class ResourceCollector:
             )
 
             reader = self._serving.get(scope.container_id)
-            if reader is not None and sample_index % self._serving_interval_ticks == 0:
-                try:
-                    serving = await asyncio.to_thread(reader.sample)
-                except ServingMetricsError as error:
-                    self._writer.write(
-                        "serving_error",
-                        {"scope_id": scope.container_id, "message": str(error)},
-                        monotonic_ns=monotonic_ns,
-                        unix_ns=unix_ns,
-                    )
-                else:
-                    self._writer.write(
-                        "serving_sample",
-                        {
-                            "scope_id": scope.container_id,
-                            "sample_index": sample_index,
-                            "serving": serving,
-                        },
-                        monotonic_ns=monotonic_ns,
-                        unix_ns=unix_ns,
-                    )
+            pending = self._serving_tasks.get(scope.container_id)
+            if pending is not None and pending.done():
+                pending.result()
+                self._serving_tasks.pop(scope.container_id)
+                pending = None
+            if reader is not None and pending is None and sample_index % self._serving_interval_ticks == 0:
+                self._serving_tasks[scope.container_id] = asyncio.create_task(
+                    self._sample_serving(scope.container_id, reader, sample_index)
+                )
+
+    async def _sample_serving(self, scope_id: str, reader: ServingMetricsReader, sample_index: int) -> None:
+        """Observe one HTTP response independently; never fabricate snapshots while a request is pending."""
+        started = time.monotonic_ns()
+        payload: dict[str, Any] = {"scope_id": scope_id, "sample_index": sample_index}
+        try:
+            payload["serving"] = await asyncio.to_thread(reader.sample)
+            record_type = "serving_sample"
+        except ServingMetricsError as error:
+            payload["message"] = str(error)
+            record_type = "serving_error"
+        finished = time.monotonic_ns()
+        if scope_id not in self._scopes:
+            return
+        payload.update(request_started_monotonic_ns=started, request_duration_ms=(finished - started) / 1_000_000)
+        assert self._writer is not None
+        self._writer.write(record_type, payload, monotonic_ns=finished, unix_ns=time.time_ns())
 
     def _write_experiment_metadata(self) -> None:
         docker_version = None
@@ -327,6 +333,8 @@ class ResourceCollector:
                 self._events.terminate()
                 await self._events.wait()
             await watcher
+            await asyncio.gather(*self._serving_tasks.values())
+            self._serving_tasks.clear()
             for container_id in tuple(self._scopes):
                 self._remove_scope(container_id, "collector_stop")
             self._writer.write("collector_stop", {"sample_count": sample_index})

@@ -11,3 +11,5 @@
 - `test_serving.py`:验证llama.cpp Prometheus metrics normalization和trusted loopback boundary.
 
 这些 Tests 不依赖 Docker daemon 或 GPU.真实 Docker,cgroup,NVML 和 amdgpu sysfs boundary 分别在 MSI/395 smoke 中验证.
+
+- `test_serving_sampling.py`:验证慢HTTP响应不阻塞system ticks,单请求背压,错误的实际观测时间,scope结束后的响应丢弃和shutdown前排空.
