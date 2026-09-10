@@ -1,0 +1,14 @@
+{
+  "network": "bridge",
+  "notes": "upstream oracle passed the Verifier in three fresh containers using declared bridge network on 2026-09-01",
+  "oracle_validation_passes": 3,
+  "schema_version": 1,
+  "selection_class": "scientific_engineering",
+  "source": {
+    "commit": "3497fd320abcafaf4797424192c891a593fd7964",
+    "repository": "facebookresearch/TUA-Bench"
+  },
+  "source_tree_sha256": "5fd4ed3ef4452094e0e58d4d1dabbd068d5d08cc2885a2e844085236dc8ee5aa",
+  "status": "ready",
+  "task_id": "000-count-nuclei"
+}

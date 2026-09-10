@@ -1,0 +1,134 @@
+{
+  "task_id": "026-sales-cogs-column-chart",
+  "host": "msi",
+  "finished_at": "2026-09-09T00:39:50.430557+00:00",
+  "image_id": "sha256:2b8ef2b422f3e99affe005f7c926445da62ad6c200db13c4fe3a5791de8345df",
+  "image_tag": "effbench/tua-026-sales-cogs-column-chart:dev",
+  "source_sha256": {
+    "environment/.effbench-mcp/README.md": "b84ab46ecbb70e0f649a7dc304863c240dc9b6f574705c150cfa2d132a41b221",
+    "environment/.effbench-mcp/package.json": "b9e039a61fae13767eec50e26400f6d262fdf28c88125210a41e92220edc9f6d",
+    "environment/.effbench-mcp/pnpm-lock.yaml": "71b62eebe68818339e78ddba5005de77e088433dda12fa88a28a9a2f07e15ee1",
+    "environment/.effbench-mcp/pnpm-workspace.yaml": "40d8bf508ac9d336c9bb7742c40ecac2865c9ffdfa1ec76175a724b23a0fbcc9",
+    "environment/.effbench-mcp/src/main.ts": "59f03f097f46e2ab9f06a8608769225b62f0eeff33cc892d3f997c48fc237e45",
+    "environment/.effbench-mcp/src/server.ts": "2db57665d12688526831e71a0e34cdbfbeb153d58451a9d506743d2e144b0ee9",
+    "environment/.effbench-mcp/tsconfig.json": "a38cad7b37fe143d9d5c22108754502b33da9c2104d8d2969d26e712c93061d2",
+    "environment/Dockerfile": "970bd9d4e962f0cb540776c15c69d8cf870a890636d542b957f4776b58dbe964",
+    "environment/Dockerfile.effbench": "beeba53f0fcc7425dd6304236548928e6e53df4477e289c9d55a02ebc7dcdf9d",
+    "instruction.md": "898fe1cc1d874a765a197be6dab8d207036eabe0d11cb11b77d02450a27ed960",
+    "solution/solve.sh": "5fa8430148620f14bc497a2edbbd2a785bee310f681ea3b1a23b2852065da0bf",
+    "task.yaml": "82d1b6b8a0e143488566885bd92d0befd191c9c4757d58cc36774527d458ff9b",
+    "tests/README.md": "150622b3107abe3f3c9c88bfa84b0bdde68ca02254e9b3cfe9b5461f8195f446",
+    "tests/assets/files/8bc85b93043c2e2efdfe8ba83fe227dd495f0732c62ba883844ff17c1be88f2b.xlsx": "8bc85b93043c2e2efdfe8ba83fe227dd495f0732c62ba883844ff17c1be88f2b",
+    "tests/assets/manifest.json": "66be61632a12635867377f9c751ff1ccd0f2287b8074f6a38a8e9a2f07d5037b",
+    "tests/diagnostics.py": "5a7b6711398ddfa658dfcd52bf5222fd0293d5c20e689dcdc4263ba8ac1942a4",
+    "tests/test.sh": "f9624d360731652c3fcdc381fa300638b78432c832366ef88946f2ae9e3dca78",
+    "tests/test_outputs.py": "0d23d2ca6973b5763d9d0ad9af007d205f7d9a816bfe412dca660b8c9ba40ba9",
+    "tests/verifier_assets.py": "95fa0f9b898b041ed6841f080c2e92e8882ea8dda8a6384d988a6369409aa94f"
+  },
+  "reference_validation_kind": "gold_acceptance",
+  "verifier_network": "offline",
+  "reference_network": "bridge",
+  "score_semantics": "unchanged",
+  "cases": [
+    {
+      "case": "baseline",
+      "container": "effbench-cache-026-baseline-20260909",
+      "uses_agent_or_llm": false,
+      "container_id": "672addc1b7420e20a177150c964fb1b0a23e758765e95de97859810b7e0cc12c",
+      "private_tests_absent_before_reference": true,
+      "verifier_networks": [
+        "none"
+      ],
+      "verifier_network": "offline",
+      "verification": {
+        "exit_code": 0,
+        "reward": 0.0,
+        "expected_reward": 0.0,
+        "passed": true,
+        "kind": "correctness"
+      },
+      "passed": true,
+      "oom_killed": false,
+      "cleaned_up": true
+    },
+    {
+      "case": "round-1",
+      "container": "effbench-cache-026-round-1-20260909",
+      "uses_agent_or_llm": false,
+      "container_id": "8df8b2147f509e10109200d7d7db841d4aedd68c826b75554553b090582a5b2e",
+      "private_tests_absent_before_reference": true,
+      "verifier_networks": [],
+      "verifier_network": "offline",
+      "verification": {
+        "exit_code": 0,
+        "reward": 1.0,
+        "expected_reward": 1.0,
+        "passed": true,
+        "kind": "correctness"
+      },
+      "missing_cache": {
+        "exit_code": 2,
+        "reward": null,
+        "expected_reward": null,
+        "passed": true,
+        "kind": "infrastructure_rejection"
+      },
+      "corrupt_cache": {
+        "exit_code": 2,
+        "reward": null,
+        "expected_reward": null,
+        "passed": true,
+        "kind": "infrastructure_rejection"
+      },
+      "passed": true,
+      "oom_killed": false,
+      "cleaned_up": true
+    },
+    {
+      "case": "round-2",
+      "container": "effbench-cache-026-round-2-20260909",
+      "uses_agent_or_llm": false,
+      "container_id": "88ceb6d34097bc2bc61ba14bce99b22b24ded03145c4c9c66c06a7390316495d",
+      "private_tests_absent_before_reference": true,
+      "verifier_networks": [],
+      "verifier_network": "offline",
+      "verification": {
+        "exit_code": 0,
+        "reward": 1.0,
+        "expected_reward": 1.0,
+        "passed": true,
+        "kind": "correctness"
+      },
+      "passed": true,
+      "oom_killed": false,
+      "cleaned_up": true
+    },
+    {
+      "case": "round-3",
+      "container": "effbench-cache-026-round-3-20260909",
+      "uses_agent_or_llm": false,
+      "container_id": "10e68164ac868c14aa0b91c3e149738eb33dedfa85c51085893d8c174d6c0c66",
+      "private_tests_absent_before_reference": true,
+      "verifier_networks": [],
+      "verifier_network": "offline",
+      "verification": {
+        "exit_code": 0,
+        "reward": 1.0,
+        "expected_reward": 1.0,
+        "passed": true,
+        "kind": "correctness"
+      },
+      "passed": true,
+      "oom_killed": false,
+      "cleaned_up": true
+    }
+  ],
+  "reference_rewards": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "baseline_reward": 0.0,
+  "oracle_validation_passes": 3,
+  "passed": true
+}

@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "00a9597782183f079861f35e23f0ee26187a8ce6a0f433cbe2d913c7520bdade",
+    "cat",
+    "/logs/verifier/reward.txt"
+  ],
+  "started_at": "2026-09-09T17:45:03.341070+00:00",
+  "finished_at": "2026-09-09T17:45:03.629929+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.2888903580605984
+}

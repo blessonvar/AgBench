@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "checks": [
+    {
+      "kind": "inputs",
+      "name": "run_evaluation",
+      "actual": null,
+      "expected": null
+    },
+    {
+      "kind": "inputs",
+      "name": "compare_pptx_files",
+      "actual": {
+        "path": "/app/41_3.pptx",
+        "bytes": 332248,
+        "sha256": "eb02ccbbf5f1c6f706663c1594077b25e8bfc2bafa2c0364e914345b105bc77a"
+      },
+      "expected": {
+        "path": "/tmp/061-insert-features-table/41_3_Gold.pptx",
+        "bytes": 352420,
+        "sha256": "c57098ee35a09b993d5d6a245e8f5e5f6cbca38ee7e1804eee4b33fa9b4e8bc0"
+      }
+    },
+    {
+      "kind": "comparison",
+      "passed": false,
+      "first_difference": {
+        "property": "text_shapes.count",
+        "actual": 2,
+        "expected": 1
+      },
+      "context": {
+        "slide": 3,
+        "shape_id": 46
+      }
+    },
+    {
+      "kind": "result",
+      "name": "compare_pptx_files",
+      "score": 0
+    },
+    {
+      "kind": "result",
+      "name": "run_evaluation",
+      "score": 0.0
+    }
+  ]
+}

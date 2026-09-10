@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "bc1b6a8710a014bd8e245fdf0f4540c8b41c6b71d69de7f4160a5cd54453b1ca",
+    "sh",
+    "-c",
+    "for i in $(seq 1 60); do test \"$(cat /proc/1/comm)\" = sleep && exit 0; sleep 0.5; done; exit 1"
+  ],
+  "started_at": "2026-09-09T17:44:10.273309+00:00",
+  "finished_at": "2026-09-09T17:44:11.590267+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 1.3169869566336274
+}

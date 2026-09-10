@@ -1,0 +1,14 @@
+{
+  "network": "bridge",
+  "notes": "upstream oracle passed the Verifier in three fresh containers using declared bridge network on 2026-09-01",
+  "oracle_validation_passes": 3,
+  "schema_version": 1,
+  "selection_class": "scientific_engineering",
+  "source": {
+    "commit": "3497fd320abcafaf4797424192c891a593fd7964",
+    "repository": "facebookresearch/TUA-Bench"
+  },
+  "source_tree_sha256": "e19372f9987557a95f7925f3f8ab3082b6f30b636a8bca92ef7dce1e8177684a",
+  "status": "ready",
+  "task_id": "004-place-heater-for-sensors"
+}

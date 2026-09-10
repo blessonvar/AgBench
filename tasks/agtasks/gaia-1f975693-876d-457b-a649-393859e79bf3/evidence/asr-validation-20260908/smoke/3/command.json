@@ -1,0 +1,11 @@
+{
+  "args": [
+    "docker",
+    "exec",
+    "effbench-asr-validation-9edb58792560",
+    "effbench-asr",
+    "/app/files/1f975693-876d-457b-a649-393859e79bf3.mp3"
+  ],
+  "exit_code": 0,
+  "wall_s": 41.73406929709017
+}

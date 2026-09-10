@@ -1,0 +1,5 @@
+31898746475ff0b0c68a92297262d05873cace0c74f9d4683e36dcefbb46579d  /app/demo_rgb.png
+74bd8baec69abf33f839cb612516e732badd2c28fd8fde436b9f14a11f2ffaad  /app/demo_metadata.csv
+6dbb90523a35330fedd7f1d3dfc66f995213d81b29a5ca8108dbcdd4e37d6c2f  /app/mobile_sam.pt
+/opt/effbench/verifier/bin/python
+/opt/effbench/verifier/bin/pip

@@ -1,0 +1,9 @@
+schema_version: 1
+id: tua-085-webext-happy-scaffold
+source:
+  benchmark: tua_bench
+  task_id: 085-webext-happy-scaffold
+  provenance: import-manifest.json
+category: system_software_operations
+selection_class: system_software
+resource_profile: null

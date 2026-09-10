@@ -1,0 +1,18 @@
+{
+  "name": "@agbench/architecture-lc-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "server.mjs",
+    "publisher.mjs"
+  ],
+  "scripts": {
+    "check": "node --check server.mjs && node --check publisher.mjs",
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@earendil-works/pi-coding-agent": "0.84.1",
+    "@modelcontextprotocol/sdk": "1.25.2"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "docker",
+    "cp",
+    "68aec80e68042addaf9cf9436e1a58f2fd063b429f893f10e6c2166a8f26182e:/logs/verifier",
+    "/home/yzh/code/effbench/results/raman-network-validation-20260909-r1/run/baseline/verifier/verifier"
+  ],
+  "started_at": "2026-09-09T18:21:59.914156+00:00",
+  "finished_at": "2026-09-09T18:21:59.990292+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.0761513402685523,
+  "timeout_seconds": 120,
+  "cwd": "/home/yzh/code/effbench/results/raman-network-validation-20260909-r1"
+}

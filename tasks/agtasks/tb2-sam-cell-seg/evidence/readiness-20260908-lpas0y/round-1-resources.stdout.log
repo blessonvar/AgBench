@@ -1,0 +1,18 @@
+2262110208
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0
+usage_usec 467278647
+user_usec 338233488
+system_usec 129045158
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 2046
+nr_throttled 273
+throttled_usec 230252
+nr_bursts 0
+burst_usec 0

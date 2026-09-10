@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "revision": "mp3-inputs-v1-20260908",
+  "prepared_at": "2026-09-08",
+  "dataset": {
+    "repository": "xlangai/ubuntu_osworld_file_cache",
+    "commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa",
+    "declared_license": "apache-2.0",
+    "license_note": "该声明来自 dataset card,不等同于各音乐录音的独立再分发许可.恢复文件仅追溯同一 upstream task asset,未确认单首录音许可."
+  },
+  "recovery_evidence": {
+    "attempt": "msi-c2-local-r3-040",
+    "events_sha256": "5c06aa3b5be2718d661c163d930f22d01af0250111341b1d899e917fbde79645",
+    "html_source_seq": 2552,
+    "download_seq": 3321,
+    "download_result_seq": 3322,
+    "observation": "原 HTML download-form 和成功下载使用同一 Google Drive file id.本 snapshot 是重新下载的原文件,不是已写入标签的 Agent output."
+  },
+  "files": [
+    {
+      "name": "Cheng Xiang - Missing You.mp3",
+      "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/1e112283c4ecb08d6fed8069bca7de74fa2f12aa/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/Cheng%20Xiang%20-%20Missing%20You.mp3",
+      "size": 6943156,
+      "sha256": "62f440c40938ac9bfaabfaa6440a70df4e34c46be0929cf64f02e0ef4b42a813"
+    },
+    {
+      "name": "Han Baoyi - Tears of Dancing Girl.mp3",
+      "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/1e112283c4ecb08d6fed8069bca7de74fa2f12aa/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/Han%20Baoyi%20-%20Tears%20of%20Dancing%20Girl.mp3",
+      "size": 6146565,
+      "sha256": "314ef9fea528a60e192a817b040f724d0d1d8b41fa9569542af4eef291d6a445"
+    },
+    {
+      "name": "Huang An - I Know Missing is Painful.mp3",
+      "snapshot": "input/original-huang-an.mp3",
+      "source_url": "https://drive.usercontent.google.com/download?id=1h790X11CHFXZyB6SiftNtiq-3kd2Q12j&export=download&confirm=t&uuid=02b115e1-f0c1-48e0-ab53-3c153b9652d1",
+      "source_id": "1h790X11CHFXZyB6SiftNtiq-3kd2Q12j",
+      "size": 10149612,
+      "sha256": "4648569c179c71171cbf6e504288a05b56b98f541441f8786bfc1ec6e80d9eed"
+    },
+    {
+      "name": "Chen Shaohua - Red Daughter.mp3",
+      "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/1e112283c4ecb08d6fed8069bca7de74fa2f12aa/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/Chen%20Shaohua%20-%20Red%20Daughter.mp3",
+      "size": 4483744,
+      "sha256": "0d2b573a410b644d99ea81b01342c9c5b481b379eb9912348057fe45853e9bd1"
+    },
+    {
+      "name": "Zhou Xuan - Nights in Shanghai.mp3",
+      "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/1e112283c4ecb08d6fed8069bca7de74fa2f12aa/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/Zhou%20Xuan%20-%20Nights%20in%20Shanghai.mp3",
+      "size": 5459617,
+      "sha256": "1ca88340b8af67007cd8f4ea6bf342e2bdf10a397d01755d9b0baccde2665053"
+    }
+  ]
+}

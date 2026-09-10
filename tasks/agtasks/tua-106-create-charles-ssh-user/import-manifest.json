@@ -1,0 +1,14 @@
+{
+  "network": "bridge",
+  "notes": "upstream oracle passed the Verifier in three fresh containers",
+  "oracle_validation_passes": 3,
+  "schema_version": 1,
+  "selection_class": "system_software",
+  "source": {
+    "commit": "3497fd320abcafaf4797424192c891a593fd7964",
+    "repository": "facebookresearch/TUA-Bench"
+  },
+  "source_tree_sha256": "28d82d878aa8b6a7c2925509d358625765f1f1d822424158b6448d94c86e8412",
+  "status": "ready",
+  "task_id": "106-create-charles-ssh-user"
+}

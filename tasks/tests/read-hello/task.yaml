@@ -1,0 +1,14 @@
+schema_version: 2
+id: read-hello
+instruction: instruction.md
+environments:
+  workspace:
+    description: Contains the hello.md file that the Agent must read.
+    build:
+      context: .
+      dockerfile: environment/workspace/Dockerfile
+    image: agbench/read-hello:dev
+    network: none
+    workspace: /workspace
+verifier:
+  node: workspace

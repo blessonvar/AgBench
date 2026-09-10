@@ -1,0 +1,120 @@
+{
+  "local_adaptations": {
+    "verifier_diagnostics": {
+      "files_sha256": {
+        "README.md": "33f7f082a59d84a254a787edffad6b78c9bbf376eabe9edb9fe89ad014e0dba1",
+        "tests/README.md": "0e02f88d781b902a81584a721ee13335bb618da6176682a078be68f02e7bf6f3",
+        "tests/diagnostics.py": "5a7b6711398ddfa658dfcd52bf5222fd0293d5c20e689dcdc4263ba8ac1942a4",
+        "tests/test_outputs.py": "5338a9e92cf9228e2a80c3832bc35f5ddad3002505f55cec196f994374f75a7a"
+      },
+      "revision_id": "tua-verifier-diagnostics-v1",
+      "score_semantics": "unchanged"
+    }
+  },
+  "local_revision_validation": {
+    "status": "validated",
+    "date": "2026-09-09",
+    "host": "msi",
+    "evidence": "evidence/js-gold-v1/validation/task-result.json",
+    "image_id": "sha256:987ebe80d5d516f32924b6dee759217cb66ce914d361fdee49e99a63dc8e9a91",
+    "image_tag": "effbench/tua-085-webext-happy-scaffold:dev",
+    "offline_reference_verifier": "passed",
+    "fresh_container_rounds": 3,
+    "reference_validation_kind": "gold_acceptance",
+    "reference_rewards": [
+      1,
+      1,
+      1
+    ],
+    "baseline_reward": 0,
+    "verifier_network": "offline",
+    "reference_network": "offline",
+    "missing_cache": "nonzero_exit_without_reward",
+    "corrupt_cache": "nonzero_exit_without_reward",
+    "background_warning_reward": 0,
+    "popup_warning_reward": 0,
+    "agent_e2e": "not_run",
+    "deployment": "isolated_validation_only"
+  },
+  "network": "bridge",
+  "notes": "tua085-js-gold-v1 已在 MSI 隔离副本完成三轮离线 gold_acceptance 和负例回归;修复两份 JS expected bytes,不改 comparisons/instruction/image,未部署 MSI 正式目录或修改历史 reward.",
+  "oracle_validation_passes": 3,
+  "reference_validation_kind": "gold_acceptance",
+  "schema_version": 1,
+  "selection_class": "system_software",
+  "source": {
+    "commit": "3497fd320abcafaf4797424192c891a593fd7964",
+    "repository": "facebookresearch/TUA-Bench"
+  },
+  "source_tree_sha256": "b902287001cc0b480d36b5fd8c7be98d83e75e87710948728b21059d1e1e6fd6",
+  "status": "ready",
+  "task_id": "085-webext-happy-scaffold",
+  "historical_oracle_validation": {
+    "passes": 3,
+    "kind": "gold_acceptance",
+    "date": "2026-09-01",
+    "scope": "pre-diagnostics revision",
+    "evidence": "research/workload_panel/evidence/tua-oracle-validation-20260901.json"
+  },
+  "pre_offline_verifier_validation": {
+    "status": "ready",
+    "oracle_validation_passes": 3,
+    "local_revision_validation": {
+      "container_e2e": "reference_verifier_passed",
+      "reference_acceptance": "current_revision_3_fresh_containers",
+      "reference_validation_kind": "gold_acceptance",
+      "agent_e2e": "not_run",
+      "status": "validated",
+      "date": "2026-09-08",
+      "host": "msi",
+      "evidence": "evidence/diagnostics-validation-20260908/task-result.json",
+      "image_id": "sha256:987ebe80d5d516f32924b6dee759217cb66ce914d361fdee49e99a63dc8e9a91",
+      "image_preflight": "passed",
+      "baseline_reward": 0,
+      "verifier_network": "upstream_live_huggingface"
+    },
+    "reference_validation_kind": "gold_acceptance"
+  },
+  "verifier_assets_revision": {
+    "id": "tua085-js-gold-v1",
+    "manifest": "tests/assets/manifest.json",
+    "source_commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa",
+    "score_semantics": "js_gold_repaired_comparison_unchanged",
+    "runtime_network": "none",
+    "validation": "passed"
+  },
+  "pre_js_gold_validation": {
+    "status": "ready",
+    "oracle_validation_passes": 3,
+    "verifier_assets_revision": {
+      "id": "tua-private-verifier-assets-v1",
+      "manifest": "tests/assets/manifest.json",
+      "source_commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa",
+      "score_semantics": "unchanged",
+      "runtime_network": "none",
+      "validation": "passed"
+    },
+    "local_revision_validation": {
+      "status": "validated",
+      "date": "2026-09-09",
+      "host": "msi",
+      "evidence": "evidence/verifier-cache-20260909/task-result.json",
+      "image_id": "sha256:987ebe80d5d516f32924b6dee759217cb66ce914d361fdee49e99a63dc8e9a91",
+      "image_tag": "effbench/tua-085-webext-happy-scaffold:dev",
+      "offline_reference_verifier": "passed",
+      "fresh_container_rounds": 3,
+      "reference_validation_kind": "gold_acceptance",
+      "reference_rewards": [
+        1,
+        1,
+        1
+      ],
+      "baseline_reward": 0,
+      "verifier_network": "offline",
+      "reference_network": "bridge",
+      "missing_cache": "nonzero_exit_without_reward",
+      "corrupt_cache": "nonzero_exit_without_reward",
+      "agent_e2e": "not_run"
+    }
+  }
+}

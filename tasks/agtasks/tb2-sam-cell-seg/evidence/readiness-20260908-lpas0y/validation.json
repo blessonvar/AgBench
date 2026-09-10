@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "task_id": "sam-cell-seg",
+  "instruction_revision": "sam-named-flags-v1",
+  "source_tree_sha256": "ff6d1139a0f270a84149ea8aa0c4fb49dc05beb110bb5d86c0e03ba4d7bedb13",
+  "environment_sha256": "07a84e7d9e04b3b390ba3998ca86c646429b2bc1100123f07b6cbeb8b4373099",
+  "image_id": "sha256:09c0ab4966d676058a16caa2e1665e50cdcf0833f3a0155093af8c19ae903054",
+  "candidate_tag": "effbench/tb2-sam-cell-seg:readiness-20260908-lpas0y",
+  "resource_limits": {
+    "cpus": 4,
+    "memory_bytes": 8589934592,
+    "swap_bytes": 0,
+    "gpu": false,
+    "network": "bridge",
+    "reference_timeout_seconds": 1800,
+    "verifier_timeout_seconds": 900
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "container": "effbench-sam-ready-lpas0y-1",
+      "image_id": "sha256:09c0ab4966d676058a16caa2e1665e50cdcf0833f3a0155093af8c19ae903054",
+      "reward": 1,
+      "reference_seconds": 42.025,
+      "demo_seconds": 101.696,
+      "verifier_seconds": 59.364,
+      "private_tests_absent_during_reference": true
+    },
+    {
+      "round": 2,
+      "container": "effbench-sam-ready-lpas0y-2",
+      "image_id": "sha256:09c0ab4966d676058a16caa2e1665e50cdcf0833f3a0155093af8c19ae903054",
+      "reward": 1,
+      "reference_seconds": 42.357,
+      "demo_seconds": 101.625,
+      "verifier_seconds": 59.26,
+      "private_tests_absent_during_reference": true
+    },
+    {
+      "round": 3,
+      "container": "effbench-sam-ready-lpas0y-3",
+      "image_id": "sha256:09c0ab4966d676058a16caa2e1665e50cdcf0833f3a0155093af8c19ae903054",
+      "reward": 1,
+      "reference_seconds": 42.158,
+      "demo_seconds": 100.946,
+      "verifier_seconds": 59.042,
+      "private_tests_absent_during_reference": true
+    }
+  ],
+  "oracle_validation_passes": 3,
+  "deployment": "not_yet_promoted",
+  "agent_e2e": false
+}

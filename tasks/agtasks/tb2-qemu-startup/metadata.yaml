@@ -1,0 +1,9 @@
+schema_version: 1
+id: tb2-qemu-startup
+source:
+  benchmark: terminal_bench_2
+  task_id: qemu-startup
+  provenance: import-manifest.json
+category: complex_terminal_problem_solving
+selection_class: memory_heavy
+resource_profile: memory_heavy

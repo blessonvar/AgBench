@@ -1,0 +1,9 @@
+schema_version: 1
+id: tua-022-monthly-sales-line-chart
+source:
+  benchmark: tua_bench
+  task_id: 022-monthly-sales-line-chart
+  provenance: import-manifest.json
+category: office_productivity
+selection_class: office_productivity
+resource_profile: null

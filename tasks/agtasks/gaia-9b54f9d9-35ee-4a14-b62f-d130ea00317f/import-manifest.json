@@ -1,0 +1,15 @@
+{
+  "network": "none",
+  "notes": "upstream oracle passed the Verifier in three fresh containers",
+  "oracle_validation_passes": 3,
+  "schema_version": 1,
+  "selection_class": "local_file",
+  "source": {
+    "adapter": "harbor-framework/harbor",
+    "adapter_commit": "5c8b5b86936e6db7b8d8ddbc3c3f88b1ff42c062",
+    "repository": "gaia-benchmark/GAIA"
+  },
+  "source_tree_sha256": "d2d4c8d38b9298e8e75b0e895b1413764dc63f1abf61f1f16bdc81fc2357ac75",
+  "status": "ready",
+  "task_id": "9b54f9d9-35ee-4a14-b62f-d130ea00317f"
+}

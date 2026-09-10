@@ -1,0 +1,9 @@
+schema_version: 1
+id: gaia-48eb8242-1099-4c26-95d4-ef22b002457a
+source:
+  benchmark: gaia
+  task_id: 48eb8242-1099-4c26-95d4-ef22b002457a
+  provenance: import-manifest.json
+category: information_retrieval
+selection_class: information_retrieval
+resource_profile: null

@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "14ffb96c2e7cbe7d6a296331328acc2da11d1fd70d08d09074d2b2b356be03a4",
+    "python",
+    "-c",
+    "import json,numpy,scipy; print(json.dumps({'numpy':numpy.__version__,'scipy':scipy.__version__}))"
+  ],
+  "started_at": "2026-09-09T18:49:11.831916+00:00",
+  "finished_at": "2026-09-09T18:49:12.872177+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 1.040292952209711,
+  "timeout_seconds": 120,
+  "timed_out": false,
+  "cwd": "/home/yzh/code/effbench/results/raman-offline-validation-20260909-r1/run"
+}

@@ -1,0 +1,24 @@
+schema_version: 3
+id: single-local
+model: local
+runtime:
+  image: agbench/pi:dev
+  working_directory: /opt/agbench
+  command:
+  - runtime/pi/node_modules/.bin/pi
+  extensions: []
+  inherit_environment: []
+  network: host
+mcp:
+  image: agbench/sl-mcp:dev
+  bundle_path: /opt/agbench/mcp
+  command:
+  - bin/serve
+  tools:
+  - read
+  - bash
+  - edit
+  - write
+  - ls
+  - find
+  - grep

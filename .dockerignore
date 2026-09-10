@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+services/llama-cpp/service.env
+research
+analysis
+results
+.agbench
+**/.venv
+**/node_modules
+**/__pycache__
+
+services/llama-cpp/device.env
+.data

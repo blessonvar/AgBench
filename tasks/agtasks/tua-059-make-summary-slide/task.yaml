@@ -1,0 +1,14 @@
+schema_version: 2
+id: tua-059-make-summary-slide
+instruction: instruction.md
+environments:
+  workspace:
+    description: Pinned tua task environment rooted at /app.
+    build:
+      context: environment
+      dockerfile: Dockerfile.agbench
+    image: agbench/tua-059-make-summary-slide:dev
+    network: bridge
+    workspace: /app
+verifier:
+  node: workspace

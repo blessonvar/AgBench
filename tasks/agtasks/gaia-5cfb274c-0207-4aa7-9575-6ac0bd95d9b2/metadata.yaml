@@ -1,0 +1,9 @@
+schema_version: 1
+id: gaia-5cfb274c-0207-4aa7-9575-6ac0bd95d9b2
+source:
+  benchmark: gaia
+  task_id: 5cfb274c-0207-4aa7-9575-6ac0bd95d9b2
+  provenance: import-manifest.json
+category: local_file_analysis
+selection_class: local_file
+resource_profile: null

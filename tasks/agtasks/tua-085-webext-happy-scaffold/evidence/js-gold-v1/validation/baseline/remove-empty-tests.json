@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "--user",
+    "root",
+    "bc1b6a8710a014bd8e245fdf0f4540c8b41c6b71d69de7f4160a5cd54453b1ca",
+    "sh",
+    "-c",
+    "if test -e /tests; then rmdir /tests; fi; test ! -e /tests"
+  ],
+  "started_at": "2026-09-09T17:44:11.590946+00:00",
+  "finished_at": "2026-09-09T17:44:11.892176+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.30125820729881525
+}

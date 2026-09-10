@@ -1,0 +1,14 @@
+schema_version: 2
+id: tb2-sam-cell-seg
+instruction: instruction.md
+environments:
+  workspace:
+    description: Pinned Terminal-Bench 2 sam-cell-seg environment at /app.
+    build:
+      context: environment
+      dockerfile: Dockerfile.agbench
+    image: agbench/tb2-sam-cell-seg:dev
+    network: bridge
+    workspace: /app
+verifier:
+  node: workspace

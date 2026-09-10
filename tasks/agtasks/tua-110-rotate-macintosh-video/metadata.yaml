@@ -1,0 +1,9 @@
+schema_version: 1
+id: tua-110-rotate-macintosh-video
+source:
+  benchmark: tua_bench
+  task_id: 110-rotate-macintosh-video
+  provenance: import-manifest.json
+category: multimedia_processing
+selection_class: multimedia_design
+resource_profile: null

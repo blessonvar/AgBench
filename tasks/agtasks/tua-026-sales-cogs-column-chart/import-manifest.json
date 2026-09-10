@@ -1,0 +1,83 @@
+{
+  "local_adaptations": {
+    "verifier_diagnostics": {
+      "files_sha256": {
+        "README.md": "97398e44ba366e9db4c0d43eb5c181a8384df9db41efe0dd89b1ebb049eaa015",
+        "tests/README.md": "150622b3107abe3f3c9c88bfa84b0bdde68ca02254e9b3cfe9b5461f8195f446",
+        "tests/diagnostics.py": "5a7b6711398ddfa658dfcd52bf5222fd0293d5c20e689dcdc4263ba8ac1942a4",
+        "tests/test_outputs.py": "0d23d2ca6973b5763d9d0ad9af007d205f7d9a816bfe412dca660b8c9ba40ba9"
+      },
+      "revision_id": "tua-verifier-diagnostics-v1",
+      "score_semantics": "unchanged"
+    }
+  },
+  "local_revision_validation": {
+    "status": "validated",
+    "date": "2026-09-09",
+    "host": "msi",
+    "evidence": "evidence/verifier-cache-20260909/task-result.json",
+    "image_id": "sha256:2b8ef2b422f3e99affe005f7c926445da62ad6c200db13c4fe3a5791de8345df",
+    "image_tag": "effbench/tua-026-sales-cogs-column-chart:dev",
+    "offline_reference_verifier": "passed",
+    "fresh_container_rounds": 3,
+    "reference_validation_kind": "gold_acceptance",
+    "reference_rewards": [
+      1,
+      1,
+      1
+    ],
+    "baseline_reward": 0,
+    "verifier_network": "offline",
+    "reference_network": "bridge",
+    "missing_cache": "nonzero_exit_without_reward",
+    "corrupt_cache": "nonzero_exit_without_reward",
+    "agent_e2e": "not_run"
+  },
+  "network": "bridge",
+  "notes": "私有Verifier缓存已在MSI通过新离线三轮原reference和负例回归.原评分不变,旧readiness保留为历史evidence;不是Agent E2E.",
+  "oracle_validation_passes": 3,
+  "reference_validation_kind": "gold_acceptance",
+  "schema_version": 1,
+  "selection_class": "office_productivity",
+  "source": {
+    "commit": "3497fd320abcafaf4797424192c891a593fd7964",
+    "repository": "facebookresearch/TUA-Bench"
+  },
+  "source_tree_sha256": "168544d8a70d3754b39975cb5d1c1d67acd7cc306ae274aa2f2cd0448188855d",
+  "status": "ready",
+  "task_id": "026-sales-cogs-column-chart",
+  "historical_oracle_validation": {
+    "passes": 3,
+    "kind": "gold_acceptance",
+    "date": "2026-09-01",
+    "scope": "pre-diagnostics revision",
+    "evidence": "research/workload_panel/evidence/tua-oracle-validation-20260901.json"
+  },
+  "pre_offline_verifier_validation": {
+    "status": "ready",
+    "oracle_validation_passes": 3,
+    "local_revision_validation": {
+      "container_e2e": "reference_verifier_passed",
+      "reference_acceptance": "current_revision_3_fresh_containers",
+      "reference_validation_kind": "gold_acceptance",
+      "agent_e2e": "not_run",
+      "status": "validated",
+      "date": "2026-09-08",
+      "host": "msi",
+      "evidence": "evidence/diagnostics-validation-20260908/task-result.json",
+      "image_id": "sha256:2b8ef2b422f3e99affe005f7c926445da62ad6c200db13c4fe3a5791de8345df",
+      "image_preflight": "passed",
+      "baseline_reward": 0,
+      "verifier_network": "upstream_live_huggingface"
+    },
+    "reference_validation_kind": "gold_acceptance"
+  },
+  "verifier_assets_revision": {
+    "id": "tua-private-verifier-assets-v1",
+    "manifest": "tests/assets/manifest.json",
+    "source_commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa",
+    "score_semantics": "unchanged",
+    "runtime_network": "none",
+    "validation": "passed"
+  }
+}

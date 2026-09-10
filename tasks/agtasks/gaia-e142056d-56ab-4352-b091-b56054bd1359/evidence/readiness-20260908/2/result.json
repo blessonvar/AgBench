@@ -1,0 +1,15 @@
+{
+  "round": 2,
+  "started_at": "2026-09-08T23:45:31.195155+00:00",
+  "container_name": "effbench-gaia-ready-e142056d-01cdc20e32c2",
+  "container_id": "991f27534439523734044b0fafe63c2f265dc486c3d3a87f23ac934ab6879560",
+  "private_tests_absent_during_reference": true,
+  "reference_exit_code": 0,
+  "answer": "12000",
+  "verifier_exit_code": 0,
+  "reward": 1.0,
+  "negative_reward": 0.0,
+  "status": "passed",
+  "cleanup": "removed",
+  "finished_at": "2026-09-08T23:45:38.625282+00:00"
+}

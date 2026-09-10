@@ -1,0 +1,20 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "-d",
+    "--name",
+    "effbench-sam-ready-lpas0y-negative",
+    "--cpus",
+    "4",
+    "--memory",
+    "8g",
+    "--memory-swap",
+    "8g",
+    "--network",
+    "bridge",
+    "sha256:09c0ab4966d676058a16caa2e1665e50cdcf0833f3a0155093af8c19ae903054"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 0.718
+}

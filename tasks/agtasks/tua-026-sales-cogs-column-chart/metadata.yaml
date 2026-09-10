@@ -1,0 +1,9 @@
+schema_version: 1
+id: tua-026-sales-cogs-column-chart
+source:
+  benchmark: tua_bench
+  task_id: 026-sales-cogs-column-chart
+  provenance: import-manifest.json
+category: office_productivity
+selection_class: office_productivity
+resource_profile: null

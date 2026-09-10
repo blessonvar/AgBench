@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "source_commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa",
+  "assets": [
+    {
+      "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/main/libreoffice_calc/12382c62-0cd1-4bf2-bdc8-1d20bf9b2371/13_WeeklySales_gt1.xlsx",
+      "resolved_url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/1e112283c4ecb08d6fed8069bca7de74fa2f12aa/libreoffice_calc/12382c62-0cd1-4bf2-bdc8-1d20bf9b2371/13_WeeklySales_gt1.xlsx",
+      "path": "files/8bc85b93043c2e2efdfe8ba83fe227dd495f0732c62ba883844ff17c1be88f2b.xlsx",
+      "sha256": "8bc85b93043c2e2efdfe8ba83fe227dd495f0732c62ba883844ff17c1be88f2b",
+      "size_bytes": 9818,
+      "role": "gold",
+      "provenance": {
+        "kind": "pinned_huggingface",
+        "commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa"
+      }
+    }
+  ]
+}

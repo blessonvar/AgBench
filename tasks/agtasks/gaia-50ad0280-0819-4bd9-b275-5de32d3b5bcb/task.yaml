@@ -1,0 +1,14 @@
+schema_version: 2
+id: gaia-50ad0280-0819-4bd9-b275-5de32d3b5bcb
+instruction: instruction.md
+environments:
+  workspace:
+    description: Pinned gaia task environment rooted at /app.
+    build:
+      context: environment
+      dockerfile: Dockerfile.agbench
+    image: agbench/gaia-50ad0280-0819-4bd9-b275-5de32d3b5bcb:dev
+    network: none
+    workspace: /app
+verifier:
+  node: workspace

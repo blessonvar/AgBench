@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "docker",
+    "image",
+    "inspect",
+    "effbench/tb2-raman-fitting:offline-numpy-scipy-v1",
+    "--format",
+    "{{.Id}}"
+  ],
+  "started_at": "2026-09-09T18:49:02.009926+00:00",
+  "finished_at": "2026-09-09T18:49:02.194511+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.18461992219090462,
+  "timeout_seconds": 120,
+  "timed_out": false,
+  "cwd": "/home/yzh/code/effbench/results/raman-offline-validation-20260909-r1/run"
+}

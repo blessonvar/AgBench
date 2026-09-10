@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "task_id": "pytorch-model-cli",
+  "revision": "private-mnist-test-v1",
+  "date": "2026-09-09",
+  "host": "msi",
+  "status": "passed",
+  "image_tag": "effbench/tb2-pytorch-model-cli:dev",
+  "image_id": "sha256:bb00d670e4713169c76863ec2ea45b7b8fcaf951db533000a97d48b2ecafa418",
+  "image_unchanged": true,
+  "oracle_validation_passes": 3,
+  "container_limits": {"cpus": 4, "memory": "8g", "memory_swap": "8g", "max_parallel": 1},
+  "scope": "三轮 fresh containers 中运行原 reference,当时 /tests 不存在. 完成后断开 bridge,才注入私有 tests/assets 并执行原评分. 三个 controls 使用独立 network:none containers. 不修改 Agent image,原 reference,predictions,threshold 或历史 reward.",
+  "source_sha256": {
+    "instruction.md": "ce36ee1f6c589f81ee6a6be4967e25c76a2ed697006928023f42dfb9f28a6750",
+    "task.yaml": "9ebdc2d1f1655276dc8435184a221d878edf5b802b991f757d399bfd00df6a01",
+    "environment/Dockerfile.effbench": "c2d3883d833cae6970e68fd56b005586c8c74cb63f76a5a27521f90a30b1a42a",
+    "tests/upstream_test_outputs.py": "370702c57a4e0c85f70ee37a5c357ae3a5df8480a275bb6263b0376f2f6c093b",
+    "tests/test_outputs.py": "a5b87782a655484e99b973cb1e8645a3e04e04609c5a8f6c801817512a7a456c",
+    "tests/test.upstream.sh": "43fb67e537c7adc2df11c2367f47c876cb5d16a7c1ae16d0339c3a3364bb2b06",
+    "tests/test.sh": "738748b144513687346eecf65f8c85a8bf50d5be88f404ce1d9714a89dc17a2e",
+    "tests/private_mnist.py": "7d3889236fc285bc7f54bfa39d26428f32d291969a43454cb33e30d2a8540bcc",
+    "tests/mnist_assets.py": "324b573e0b45f15f2b5e84c8b3aa86928c1b64fae6666783ed44c62c6aca955e",
+    "tests/README.md": "623c7eeb0918b75e153e59cb478a233f6886694f66cb93773743915e2f2ae2ae",
+    "tests/assets/manifest.json": "717ad52cec6d00e5eba5eedc272be97f9de105dc0746b3bd71db1cfbe6179ab2",
+    "tests/assets/README.md": "2a97137f2a9411309c450b53657109ae0ab12a505e42eabad55325fb12a580bd",
+    "tests/assets/MNIST/raw/t10k-labels-idx1-ubyte": "ff7bcfd416de33731a308c3f266cc351222c34898ecbeaf847f06e48f7ec33f2",
+    "tests/assets/MNIST/raw/t10k-images-idx3-ubyte": "0fa7898d509279e482958e8ce81c8e77db3f2f8254e26661ceb7762c4d494ce7",
+    "solution/solve.sh": "3b34e561c9ef0a53c9948655847846eb4811aaac67b990480aa6aac1b04bfe66"
+  },
+  "cases": [
+    {
+      "case": "round-1",
+      "container_id": "bf102736d2863e487944056681888d0428bbc97cd89d81baea66477e229a3b8f",
+      "verifier_networks": [],
+      "reference_tests_absent": true,
+      "reward": 1,
+      "tests_passed": 6,
+      "tests_failed": 0,
+      "verifier_duration_seconds": 84.52,
+      "loader_equivalence_samples": 10000,
+      "status": "passed",
+      "container_removed": true
+    },
+    {
+      "case": "round-2",
+      "container_id": "e5990f0447481c8083a3cc1d1b9f09f26e7b6de1f826a11c1a334581482d0c46",
+      "verifier_networks": [],
+      "reference_tests_absent": true,
+      "reward": 1,
+      "tests_passed": 6,
+      "tests_failed": 0,
+      "verifier_duration_seconds": 83.65,
+      "loader_equivalence_samples": 10000,
+      "status": "passed",
+      "container_removed": true
+    },
+    {
+      "case": "round-3",
+      "container_id": "166560115ef884eb3bd98082a48ea0ba67d53346cfc1ba76fd62054b5bdbbb81",
+      "verifier_networks": [],
+      "reference_tests_absent": true,
+      "reward": 1,
+      "tests_passed": 6,
+      "tests_failed": 0,
+      "verifier_duration_seconds": 84.23,
+      "loader_equivalence_samples": 10000,
+      "status": "passed",
+      "container_removed": true
+    },
+    {
+      "case": "incorrect-output",
+      "container_id": "3a4ab5fda9719f2de22d470745c4c9e75adbb5354d228d32dde4a6803383367b",
+      "verifier_networks": ["none"],
+      "reward": 0,
+      "classification": "task_failure",
+      "tests_passed": 0,
+      "tests_failed": 6,
+      "status": "passed",
+      "container_removed": true
+    },
+    {
+      "case": "missing-cache",
+      "container_id": "86ba23bba14bec22ed8928b9e7e79e1d9b4db380bebdf7856fce53f1ac3593a7",
+      "verifier_networks": ["none"],
+      "reward": null,
+      "verifier_exit_code": 2,
+      "classification": "infrastructure_failure",
+      "status": "passed",
+      "container_removed": true
+    },
+    {
+      "case": "corrupt-cache",
+      "container_id": "1329d82932018467e7935a20d8a459a5b6596285e453ecb363cf479af1b14eee",
+      "verifier_networks": ["none"],
+      "reward": null,
+      "verifier_exit_code": 2,
+      "classification": "infrastructure_failure",
+      "status": "passed",
+      "container_removed": true
+    }
+  ],
+  "previous_task_backup": {
+    "host": "msi",
+    "path": "/tmp/effbench-cli-private-mnist-A0E2Ls/previous-task",
+    "import_manifest_sha256": "e7af9c0d7e5c560acb085f3edebb80b7aba7bdc82581ec76c5786b4b0025c848"
+  },
+  "raw_evidence": {
+    "host": "msi",
+    "directory": "/home/yzh/code/effbench/results/verifier-cache-20260909/tb-cli/a0e2ls",
+    "summary_sha256": "fb0321dedd95c8c445e5635ec15a9699f674390820c071bbb4633fbd2cdfcec8",
+    "local_raw_copy": false,
+    "notes": "本文件仅保存非敏感验证摘要. 原 command/stdout/stderr 和 summary 保留 MSI,未宣称已拉取 AOC."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "c24b1715774902e452e2997450baada80597d6254c5a54ba142af07c21fb79fd",
+    "bash",
+    "/tests/test.sh"
+  ],
+  "started_at": "2026-09-09T18:22:58.844565+00:00",
+  "finished_at": "2026-09-09T18:23:02.293990+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 3.44944819342345,
+  "timeout_seconds": 900,
+  "cwd": "/home/yzh/code/effbench/results/raman-network-validation-20260909-r1"
+}

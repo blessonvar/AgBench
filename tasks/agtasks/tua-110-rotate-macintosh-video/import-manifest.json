@@ -1,0 +1,51 @@
+{
+  "network": "bridge",
+  "notes": "私有Verifier缓存已在MSI通过新离线三轮原reference和负例回归.原评分不变,旧readiness保留为历史evidence;不是Agent E2E.",
+  "oracle_validation_passes": 3,
+  "schema_version": 1,
+  "selection_class": "multimedia_design",
+  "source": {
+    "commit": "3497fd320abcafaf4797424192c891a593fd7964",
+    "repository": "facebookresearch/TUA-Bench"
+  },
+  "source_tree_sha256": "96686182a5db78fb0341105a5d4cebbd1f5ba5e21c4eb4f3460d022f22d0c022",
+  "status": "ready",
+  "task_id": "110-rotate-macintosh-video",
+  "pre_offline_verifier_validation": {
+    "status": "ready",
+    "oracle_validation_passes": 3,
+    "local_revision_validation": null,
+    "reference_validation_kind": null
+  },
+  "verifier_assets_revision": {
+    "id": "tua-private-verifier-assets-v1",
+    "manifest": "tests/assets/manifest.json",
+    "source_commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa",
+    "score_semantics": "unchanged",
+    "runtime_network": "none",
+    "validation": "passed"
+  },
+  "local_revision_validation": {
+    "status": "validated",
+    "date": "2026-09-09",
+    "host": "msi",
+    "evidence": "evidence/verifier-cache-20260909/task-result.json",
+    "image_id": "sha256:5cff97b261c46e076baef570abf1f8aa0daf385c61ca8f58afce1407c1fbc2d5",
+    "image_tag": "effbench/tua-110-rotate-macintosh-video:dev",
+    "offline_reference_verifier": "passed",
+    "fresh_container_rounds": 3,
+    "reference_validation_kind": "input_edit_reference_to_verifier",
+    "reference_rewards": [
+      1,
+      1,
+      1
+    ],
+    "baseline_reward": 0,
+    "verifier_network": "offline",
+    "reference_network": "bridge",
+    "missing_cache": "nonzero_exit_without_reward",
+    "corrupt_cache": "nonzero_exit_without_reward",
+    "agent_e2e": "not_run"
+  },
+  "reference_validation_kind": "input_edit_reference_to_verifier"
+}

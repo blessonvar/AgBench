@@ -1,0 +1,14 @@
+schema_version: 2
+id: tb2-fix-git
+instruction: instruction.md
+environments:
+  workspace:
+    description: Contains a personal-site Git repository with changes stranded in a detached commit.
+    build:
+      context: .
+      dockerfile: environment/workspace/Dockerfile
+    image: agbench/tb2-fix-git:dev
+    network: none
+    workspace: /app/personal-site
+verifier:
+  node: workspace

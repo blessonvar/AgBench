@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "docker",
+    "inspect",
+    "--format",
+    "{\"id\":{{json .Id}},\"image\":{{json .Image}},\"labels\":{{json .Config.Labels}},\"state\":{{json .State}},\"network_mode\":{{json .HostConfig.NetworkMode}},\"networks\":{{json .NetworkSettings.Networks}}}",
+    "8c527cdce51d4dc306e57dc339ea1401b319c280f734073075af112f2afd7584"
+  ],
+  "started_at": "2026-09-09T18:49:58.069994+00:00",
+  "finished_at": "2026-09-09T18:49:58.135112+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.06514477822929621,
+  "timeout_seconds": 120,
+  "timed_out": false,
+  "cwd": "/home/yzh/code/effbench/results/raman-offline-validation-20260909-r1/run"
+}

@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "fb694b848a9ea02480fa8e2ab0785eebf42156a11f1b9f570c7469ef56afacaf",
+    "sha256sum",
+    "/app/graphene.dat"
+  ],
+  "started_at": "2026-09-09T18:49:26.909094+00:00",
+  "finished_at": "2026-09-09T18:49:27.194925+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.2858548481017351,
+  "timeout_seconds": 120,
+  "timed_out": false,
+  "cwd": "/home/yzh/code/effbench/results/raman-offline-validation-20260909-r1/run"
+}

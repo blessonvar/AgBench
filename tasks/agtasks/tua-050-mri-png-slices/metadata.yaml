@@ -1,0 +1,9 @@
+schema_version: 1
+id: tua-050-mri-png-slices
+source:
+  benchmark: tua_bench
+  task_id: 050-mri-png-slices
+  provenance: import-manifest.json
+category: scientific_engineering_computing
+selection_class: scientific_engineering
+resource_profile: null

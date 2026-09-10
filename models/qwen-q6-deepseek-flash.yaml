@@ -1,0 +1,34 @@
+schema_version: 1
+local:
+  alias: Qwen3.8-27B-UD-Q6_K_L
+  context_window: 65536
+  max_tokens: 8192
+  reasoning: true
+  thinking: medium
+  compatibility:
+    supportsDeveloperRole: false
+    supportsReasoningEffort: false
+    maxTokensField: max_tokens
+    thinkingFormat: qwen-chat-template
+  serving:
+    model_file: Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-Q6_K_L.gguf
+    draft_file: Qwen3.8-27B-GGUF/MTP/mtp-Qwen3.8-27B-Q4_0.gguf
+    draft_max: 2
+    chat_template_kwargs:
+      enable_thinking: true
+  download:
+  - repo_id: unsloth/Qwen3.8-27B-GGUF
+    revision: 4ca720788d1e01f1bff70c033e0d0028fd02e502
+    filename: Qwen3.8-27B-UD-Q6_K_L.gguf
+    path: Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-Q6_K_L.gguf
+    sha256: 121355b4c7422771da25adc74090e3c90138f77ce5c92d348687d47824ec80f4
+  - repo_id: ggml-org/Qwen3.8-27B-GGUF
+    revision: 0669b98607d47046c7c2b3f801011d54a08cfccf
+    filename: mtp-Qwen3.8-27B-Q4_0.gguf
+    path: Qwen3.8-27B-GGUF/MTP/mtp-Qwen3.8-27B-Q4_0.gguf
+    sha256: 051a1764cff8c4f3ee6ae8b00593a0364c7539c67fa50ffc58f3f96509fca38e
+cloud:
+  model: deepseek/deepseek-v4-flash
+  thinking: high
+  credential_environment:
+  - DEEPSEEK_API_KEY

@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "docker",
+    "inspect",
+    "--format",
+    "{{.Id}}",
+    "00a9597782183f079861f35e23f0ee26187a8ce6a0f433cbe2d913c7520bdade"
+  ],
+  "started_at": "2026-09-09T17:45:04.222648+00:00",
+  "finished_at": "2026-09-09T17:45:04.370871+00:00",
+  "exit_code": 1,
+  "elapsed_seconds": 0.1482496429234743
+}

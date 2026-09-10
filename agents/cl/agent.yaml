@@ -1,0 +1,28 @@
+schema_version: 3
+id: cloud-local
+model: cloud
+runtime:
+  image: agbench/pi:dev
+  working_directory: /opt/agbench
+  command:
+  - runtime/pi/node_modules/.bin/pi
+  extensions:
+  - agents/cl/extension.ts
+  environment:
+    PI_SUBAGENT_MODEL: local
+    PI_AGENT_TIMEOUT_SECONDS: '7200'
+  inherit_environment: []
+  network: host
+mcp:
+  image: agbench/cl-mcp:dev
+  bundle_path: /opt/agbench/mcp
+  command:
+  - bin/serve
+  tools:
+  - read
+  - bash
+  - edit
+  - write
+  - ls
+  - find
+  - grep

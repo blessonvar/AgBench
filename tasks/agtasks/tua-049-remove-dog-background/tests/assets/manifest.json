@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "source_commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa",
+  "assets": [
+    {
+      "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/main/gimp/2a729ded-3296-423d-aec4-7dd55ed5fbb3/dog_cutout_gold.png",
+      "resolved_url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/1e112283c4ecb08d6fed8069bca7de74fa2f12aa/gimp/2a729ded-3296-423d-aec4-7dd55ed5fbb3/dog_cutout_gold.png",
+      "path": "files/8be70fdebe02f0a5d54aeecfcc37baa0cc381019cc9770a0c347db491748ddc4.png",
+      "sha256": "8be70fdebe02f0a5d54aeecfcc37baa0cc381019cc9770a0c347db491748ddc4",
+      "size_bytes": 957253,
+      "role": "gold",
+      "provenance": {
+        "kind": "pinned_huggingface",
+        "commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa"
+      }
+    }
+  ]
+}

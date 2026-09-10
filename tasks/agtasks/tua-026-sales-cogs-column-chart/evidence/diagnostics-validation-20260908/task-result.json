@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "task_id": "026-sales-cogs-column-chart",
+  "date": "2026-09-08",
+  "host": "msi",
+  "revision_id": "tua-verifier-diagnostics-v1",
+  "status": "passed",
+  "reference_validation_kind": "gold_acceptance",
+  "oracle_validation_passes": 3,
+  "baseline_reward": 0,
+  "reference_rewards": [
+    1,
+    1,
+    1
+  ],
+  "score_semantics": "unchanged",
+  "agent_e2e": "not_run",
+  "image": "effbench/tua-026-sales-cogs-column-chart:dev",
+  "image_id": "sha256:2b8ef2b422f3e99affe005f7c926445da62ad6c200db13c4fe3a5791de8345df",
+  "previous_image_id": "sha256:2b8ef2b422f3e99affe005f7c926445da62ad6c200db13c4fe3a5791de8345df",
+  "previous_image_backup": "effbench/tua-026-sales-cogs-column-chart:pre-diagnostics-20260908-kpt5hp-r2",
+  "build": "current Dockerfile/context rebuilt using existing Docker cache",
+  "preflight": {
+    "private_tests_absent": true,
+    "mcp_server_present": true,
+    "node_version": "v24.20.0",
+    "archive_entries": 10,
+    "input": {
+      "path": "/app/WeeklySales.xlsx",
+      "size_bytes": 9162,
+      "sha256": "5add57623a183f18267bd53129a9638ef30d5553665946395e8c5ee590e0ce51"
+    }
+  },
+  "limits": {
+    "cpus": 2,
+    "memory_bytes": 4294967296,
+    "memory_swap_bytes": 4294967296,
+    "reference_timeout_seconds": 900,
+    "verifier_timeout_seconds": 900,
+    "max_concurrent_containers": 2
+  },
+  "network": "bridge",
+  "verifier_requires_live_huggingface_download": true,
+  "cleaned_up": true,
+  "source_hashes": {
+    ".gitignore": {
+      "sha256": "e4555aaed66e024ad518e8a52e76647fe81b1caf5b0f4b2a4cfaf9047ec92a94",
+      "size_bytes": 123
+    },
+    "README.upstream.md": {
+      "sha256": "f9c5540689f8c35214354653533574cecdfe308796ab7acdf9435c87c3ac9c48",
+      "size_bytes": 2187
+    },
+    "environment/.effbench-mcp/package.json": {
+      "sha256": "b9e039a61fae13767eec50e26400f6d262fdf28c88125210a41e92220edc9f6d",
+      "size_bytes": 448
+    },
+    "environment/.effbench-mcp/pnpm-lock.yaml": {
+      "sha256": "71b62eebe68818339e78ddba5005de77e088433dda12fa88a28a9a2f07e15ee1",
+      "size_bytes": 75351
+    },
+    "environment/.effbench-mcp/pnpm-workspace.yaml": {
+      "sha256": "40d8bf508ac9d336c9bb7742c40ecac2865c9ffdfa1ec76175a724b23a0fbcc9",
+      "size_bytes": 91
+    },
+    "environment/.effbench-mcp/src/main.ts": {
+      "sha256": "59f03f097f46e2ab9f06a8608769225b62f0eeff33cc892d3f997c48fc237e45",
+      "size_bytes": 99
+    },
+    "environment/.effbench-mcp/src/server.ts": {
+      "sha256": "2db57665d12688526831e71a0e34cdbfbeb153d58451a9d506743d2e144b0ee9",
+      "size_bytes": 2890
+    },
+    "environment/.effbench-mcp/tsconfig.json": {
+      "sha256": "a38cad7b37fe143d9d5c22108754502b33da9c2104d8d2969d26e712c93061d2",
+      "size_bytes": 234
+    },
+    "environment/Dockerfile": {
+      "sha256": "970bd9d4e962f0cb540776c15c69d8cf870a890636d542b957f4776b58dbe964",
+      "size_bytes": 1898
+    },
+    "environment/Dockerfile.effbench": {
+      "sha256": "beeba53f0fcc7425dd6304236548928e6e53df4477e289c9d55a02ebc7dcdf9d",
+      "size_bytes": 2629
+    },
+    "instruction.md": {
+      "sha256": "898fe1cc1d874a765a197be6dab8d207036eabe0d11cb11b77d02450a27ed960",
+      "size_bytes": 336
+    },
+    "mcp/package.json": {
+      "sha256": "b9e039a61fae13767eec50e26400f6d262fdf28c88125210a41e92220edc9f6d",
+      "size_bytes": 448
+    },
+    "mcp/pnpm-lock.yaml": {
+      "sha256": "71b62eebe68818339e78ddba5005de77e088433dda12fa88a28a9a2f07e15ee1",
+      "size_bytes": 75351
+    },
+    "mcp/pnpm-workspace.yaml": {
+      "sha256": "40d8bf508ac9d336c9bb7742c40ecac2865c9ffdfa1ec76175a724b23a0fbcc9",
+      "size_bytes": 91
+    },
+    "mcp/src/main.ts": {
+      "sha256": "59f03f097f46e2ab9f06a8608769225b62f0eeff33cc892d3f997c48fc237e45",
+      "size_bytes": 99
+    },
+    "mcp/src/server.ts": {
+      "sha256": "2db57665d12688526831e71a0e34cdbfbeb153d58451a9d506743d2e144b0ee9",
+      "size_bytes": 2890
+    },
+    "mcp/tsconfig.json": {
+      "sha256": "a38cad7b37fe143d9d5c22108754502b33da9c2104d8d2969d26e712c93061d2",
+      "size_bytes": 234
+    },
+    "solution/solve.sh": {
+      "sha256": "5fa8430148620f14bc497a2edbbd2a785bee310f681ea3b1a23b2852065da0bf",
+      "size_bytes": 622
+    },
+    "task.toml": {
+      "sha256": "cb4fd7e99079e4a1ddbd06e95cd69b7f11669b9d025aa57eeaa49d23b9ff890a",
+      "size_bytes": 922
+    },
+    "task.yaml": {
+      "sha256": "82d1b6b8a0e143488566885bd92d0befd191c9c4757d58cc36774527d458ff9b",
+      "size_bytes": 475
+    },
+    "tests/diagnostics.py": {
+      "sha256": "5a7b6711398ddfa658dfcd52bf5222fd0293d5c20e689dcdc4263ba8ac1942a4",
+      "size_bytes": 8593
+    },
+    "tests/test.sh": {
+      "sha256": "a7f2b16c9de186b8fa08aed7fea68a9356f9cf9a7e9e2731cf9200cb3a332576",
+      "size_bytes": 606
+    },
+    "tests/test_outputs.py": {
+      "sha256": "80101c00d69b18ecf5a3d0a7f3c1810f29366f804ef51273eeb86cc1a9f60dac",
+      "size_bytes": 50658
+    }
+  },
+  "cases": [
+    {
+      "container": "effbench-tua-validation-026-20260908-kpt5hp-r2-baseline",
+      "case": "baseline",
+      "reward": 0,
+      "expected_reward": 0,
+      "passed": true,
+      "oom_killed": false,
+      "cleaned_up": true,
+      "checks_present": true,
+      "artifacts": {
+        "WeeklySales.xlsx": {
+          "sha256": "5add57623a183f18267bd53129a9638ef30d5553665946395e8c5ee590e0ce51",
+          "size_bytes": 9162
+        }
+      }
+    },
+    {
+      "container": "effbench-tua-validation-026-20260908-kpt5hp-r2-round-1",
+      "case": "round-1",
+      "reward": 1,
+      "expected_reward": 1,
+      "passed": true,
+      "oom_killed": false,
+      "cleaned_up": true,
+      "checks_present": true,
+      "artifacts": {
+        "WeeklySales.xlsx": {
+          "sha256": "8bc85b93043c2e2efdfe8ba83fe227dd495f0732c62ba883844ff17c1be88f2b",
+          "size_bytes": 9818
+        }
+      }
+    },
+    {
+      "container": "effbench-tua-validation-026-20260908-kpt5hp-r2-round-2",
+      "case": "round-2",
+      "reward": 1,
+      "expected_reward": 1,
+      "passed": true,
+      "oom_killed": false,
+      "cleaned_up": true,
+      "checks_present": true,
+      "artifacts": {
+        "WeeklySales.xlsx": {
+          "sha256": "8bc85b93043c2e2efdfe8ba83fe227dd495f0732c62ba883844ff17c1be88f2b",
+          "size_bytes": 9818
+        }
+      }
+    },
+    {
+      "container": "effbench-tua-validation-026-20260908-kpt5hp-r2-round-3",
+      "case": "round-3",
+      "reward": 1,
+      "expected_reward": 1,
+      "passed": true,
+      "oom_killed": false,
+      "cleaned_up": true,
+      "checks_present": true,
+      "artifacts": {
+        "WeeklySales.xlsx": {
+          "sha256": "8bc85b93043c2e2efdfe8ba83fe227dd495f0732c62ba883844ff17c1be88f2b",
+          "size_bytes": 9818
+        }
+      }
+    }
+  ],
+  "full_evidence_msi": "/home/yzh/code/effbench/results/readiness-deploy-20260908/tua/retry-permissions/026-sales-cogs-column-chart",
+  "limitations": [
+    "reference 下载或复制 upstream gold,不证明从公开输入实际求解或所有等价输出均被接受.",
+    "Verifier 保留 upstream live Hugging Face 下载,不宣称 offline 或网络稳定性保证.",
+    "未调用 Agent/LLM,未回写历史 rewards."
+  ],
+  "prior_harness_failure": "首轮 harness 未复现 Runner 的 chmod 步骤,非 root image 无法读取 docker cp 后脚本;修正 harness 后重新用 fresh containers 验证,完整失败日志保留."
+}

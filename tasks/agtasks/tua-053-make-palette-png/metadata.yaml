@@ -1,0 +1,9 @@
+schema_version: 1
+id: tua-053-make-palette-png
+source:
+  benchmark: tua_bench
+  task_id: 053-make-palette-png
+  provenance: import-manifest.json
+category: multimedia_processing
+selection_class: multimedia_design
+resource_profile: null

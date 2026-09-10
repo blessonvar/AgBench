@@ -1,0 +1,88 @@
+{
+  "task_id": "1f975693-876d-457b-a649-393859e79bf3",
+  "kind": "preflight",
+  "image": "effbench-validation/gaia-1f975693:20260908t220500-o42igc",
+  "rounds": [
+    {
+      "round": 1,
+      "preflight": {
+        "decode": "passed",
+        "duration_seconds": 35.1085,
+        "input_sha256": "200f767e732b49efef5c05d128903ee4d2c34e66fdce7f5593ac123b2e637673",
+        "stream": {
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "44100"
+        },
+        "transcription": "not_performed"
+      }
+    },
+    {
+      "round": 2,
+      "preflight": {
+        "decode": "passed",
+        "duration_seconds": 35.1085,
+        "input_sha256": "200f767e732b49efef5c05d128903ee4d2c34e66fdce7f5593ac123b2e637673",
+        "stream": {
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "44100"
+        },
+        "transcription": "not_performed"
+      }
+    },
+    {
+      "round": 3,
+      "preflight": {
+        "decode": "passed",
+        "duration_seconds": 35.1085,
+        "input_sha256": "200f767e732b49efef5c05d128903ee4d2c34e66fdce7f5593ac123b2e637673",
+        "stream": {
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "44100"
+        },
+        "transcription": "not_performed"
+      }
+    }
+  ],
+  "source_hashes": {
+    "README.md": "d29f28a1c065a44829fee3859f41160eeba5b16285bd9f3739f5c6dc5313df3c",
+    "environment/.effbench-mcp/README.md": "b84ab46ecbb70e0f649a7dc304863c240dc9b6f574705c150cfa2d132a41b221",
+    "environment/.effbench-mcp/package.json": "b9e039a61fae13767eec50e26400f6d262fdf28c88125210a41e92220edc9f6d",
+    "environment/.effbench-mcp/pnpm-lock.yaml": "71b62eebe68818339e78ddba5005de77e088433dda12fa88a28a9a2f07e15ee1",
+    "environment/.effbench-mcp/pnpm-workspace.yaml": "40d8bf508ac9d336c9bb7742c40ecac2865c9ffdfa1ec76175a724b23a0fbcc9",
+    "environment/.effbench-mcp/src/main.ts": "59f03f097f46e2ab9f06a8608769225b62f0eeff33cc892d3f997c48fc237e45",
+    "environment/.effbench-mcp/src/server.ts": "2db57665d12688526831e71a0e34cdbfbeb153d58451a9d506743d2e144b0ee9",
+    "environment/.effbench-mcp/tsconfig.json": "a38cad7b37fe143d9d5c22108754502b33da9c2104d8d2969d26e712c93061d2",
+    "environment/Dockerfile": "24e9191c7e61664e709673c63766141931e9bc9e8e13a30003a14565c1ffdc48",
+    "environment/Dockerfile.effbench": "105f19b7e3b506e42ed88186f67ab7ae4dbf4f4f62081755c4db4d4b7ebf7392",
+    "environment/assets.json": "5b5543e4d08b37ba49fb5ebeec6ae08b2b8db86ecd4a21c4aefea7492cd0d5e5",
+    "environment/preflight.py": "aac287875b2b75986e9472bf631879b74d7940a41d6afb2271341e5c5f9c1a2d",
+    "environment/workspace/1f975693-876d-457b-a649-393859e79bf3.mp3": "200f767e732b49efef5c05d128903ee4d2c34e66fdce7f5593ac123b2e637673",
+    "import-manifest.json": "48c01b3d3977f4c39936fab14b792415c551da1996a96c38672e5eb930304724",
+    "instruction.md": "74bf90e992ca87e0c15a3099d3ed282c67b46779b0078c40766a7ed1c261ffb9",
+    "mcp/README.md": "b84ab46ecbb70e0f649a7dc304863c240dc9b6f574705c150cfa2d132a41b221",
+    "mcp/package.json": "b9e039a61fae13767eec50e26400f6d262fdf28c88125210a41e92220edc9f6d",
+    "mcp/pnpm-lock.yaml": "71b62eebe68818339e78ddba5005de77e088433dda12fa88a28a9a2f07e15ee1",
+    "mcp/pnpm-workspace.yaml": "40d8bf508ac9d336c9bb7742c40ecac2865c9ffdfa1ec76175a724b23a0fbcc9",
+    "mcp/src/main.ts": "59f03f097f46e2ab9f06a8608769225b62f0eeff33cc892d3f997c48fc237e45",
+    "mcp/src/server.ts": "2db57665d12688526831e71a0e34cdbfbeb153d58451a9d506743d2e144b0ee9",
+    "mcp/tsconfig.json": "a38cad7b37fe143d9d5c22108754502b33da9c2104d8d2969d26e712c93061d2",
+    "solution/solve.sh": "63e0a8f8e9f502dab85eaa7575d661567a9d92fe29468b3b2b12e43e9780e8bd",
+    "task.toml": "04c5c9457b1a798df7ccc1cc0f4db50eeee0d9bac2e580955308a53240ecdf6d",
+    "task.yaml": "4c1b5b6fd090807681104012f668cefc8e1d9602017d3855707aee8ef3c2d9a8",
+    "tests/README.md": "478a7d8b91ecd9702d83118414cef4fe1909d1256c7d40a6cddfeee2fba0c49b",
+    "tests/expected_answer.txt": "245661e4b4d4c23250f9353f786ca2fcfb4c8a6ab748b0a6169560a7cd7b080a",
+    "tests/test.sh": "9dafd308aea24587db58dbf78fbbde1341b4ece5aa436602f18e16f5f9b1dd22"
+  },
+  "status": "passed",
+  "host": "msi",
+  "started_at": "2026-09-08T22:10:58Z",
+  "build_scope": "full_active_dockerfile",
+  "model_calls": 0,
+  "build_exit_code": 0,
+  "build_seconds": 2.777438943274319,
+  "image_id": "sha256:ee6a6d8688775c9ea9230e4dac4e6323d95bf00ce7ff8f3cb6957b9369de70f4",
+  "finished_at": "2026-09-08T22:11:14Z"
+}

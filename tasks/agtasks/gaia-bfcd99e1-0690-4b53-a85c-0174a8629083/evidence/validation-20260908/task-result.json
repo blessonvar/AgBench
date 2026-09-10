@@ -1,0 +1,94 @@
+{
+  "task_id": "bfcd99e1-0690-4b53-a85c-0174a8629083",
+  "kind": "reference",
+  "image": "effbench-validation/gaia-bfcd99e1:20260908t220500-o42igc",
+  "rounds": [
+    {
+      "round": 1,
+      "preflight": {
+        "input_sha256": "5bf1a7e3bfa9cb9b65c73803323eb574043297680890a842685430ead3573d36",
+        "openpyxl": "3.1.5",
+        "pdf_pages": 1,
+        "pypdf": "6.18.0",
+        "spreadsheet_rows": 51
+      },
+      "solution_exit_code": 0,
+      "tests_absent_during_reference": true,
+      "verifier_exit_code": 0,
+      "answer": "17",
+      "reward": 1.0
+    },
+    {
+      "round": 2,
+      "preflight": {
+        "input_sha256": "5bf1a7e3bfa9cb9b65c73803323eb574043297680890a842685430ead3573d36",
+        "openpyxl": "3.1.5",
+        "pdf_pages": 1,
+        "pypdf": "6.18.0",
+        "spreadsheet_rows": 51
+      },
+      "solution_exit_code": 0,
+      "tests_absent_during_reference": true,
+      "verifier_exit_code": 0,
+      "answer": "17",
+      "reward": 1.0
+    },
+    {
+      "round": 3,
+      "preflight": {
+        "input_sha256": "5bf1a7e3bfa9cb9b65c73803323eb574043297680890a842685430ead3573d36",
+        "openpyxl": "3.1.5",
+        "pdf_pages": 1,
+        "pypdf": "6.18.0",
+        "spreadsheet_rows": 51
+      },
+      "solution_exit_code": 0,
+      "tests_absent_during_reference": true,
+      "verifier_exit_code": 0,
+      "answer": "17",
+      "reward": 1.0
+    }
+  ],
+  "source_hashes": {
+    "README.md": "238cac6af81812fe2d6236c82414686bea62c53b9211ddc6627ee660d99cf222",
+    "environment/.effbench-mcp/README.md": "b84ab46ecbb70e0f649a7dc304863c240dc9b6f574705c150cfa2d132a41b221",
+    "environment/.effbench-mcp/package.json": "b9e039a61fae13767eec50e26400f6d262fdf28c88125210a41e92220edc9f6d",
+    "environment/.effbench-mcp/pnpm-lock.yaml": "71b62eebe68818339e78ddba5005de77e088433dda12fa88a28a9a2f07e15ee1",
+    "environment/.effbench-mcp/pnpm-workspace.yaml": "40d8bf508ac9d336c9bb7742c40ecac2865c9ffdfa1ec76175a724b23a0fbcc9",
+    "environment/.effbench-mcp/src/main.ts": "59f03f097f46e2ab9f06a8608769225b62f0eeff33cc892d3f997c48fc237e45",
+    "environment/.effbench-mcp/src/server.ts": "2db57665d12688526831e71a0e34cdbfbeb153d58451a9d506743d2e144b0ee9",
+    "environment/.effbench-mcp/tsconfig.json": "a38cad7b37fe143d9d5c22108754502b33da9c2104d8d2969d26e712c93061d2",
+    "environment/Dockerfile": "24e9191c7e61664e709673c63766141931e9bc9e8e13a30003a14565c1ffdc48",
+    "environment/Dockerfile.effbench": "5e32051380d476e8926fb6b879a8bc20f771097cde09f1e1a127920ecf71f08a",
+    "environment/assets.json": "c5bb59d346e6f6ed6d1869fcfe04439b07bafde8fd70f2697b762765b0b98059",
+    "environment/preflight.py": "b07077971800f219a1771e072a1fbaa107a4b4fdabb3ec4faf869807a5741278",
+    "environment/requirements.in": "7daad47213482e649b0d1e2b35e9078f5776b06a775ce7a572570c9960918133",
+    "environment/requirements.lock": "bdb7c59dc4be67e378597d4520e14f0dbd91ba2a468f132641fa9aedd37a8f90",
+    "environment/workspace/bfcd99e1-0690-4b53-a85c-0174a8629083.zip": "5bf1a7e3bfa9cb9b65c73803323eb574043297680890a842685430ead3573d36",
+    "import-manifest.json": "d9d220dab20ea9c4b04ee04824a15de603bf065c548f78b858e13fe5c2269ca1",
+    "instruction.md": "55d07e11a326bb228dbe228058929d87adb139d6287b62cabeb7e0135a13baa4",
+    "mcp/README.md": "b84ab46ecbb70e0f649a7dc304863c240dc9b6f574705c150cfa2d132a41b221",
+    "mcp/package.json": "b9e039a61fae13767eec50e26400f6d262fdf28c88125210a41e92220edc9f6d",
+    "mcp/pnpm-lock.yaml": "71b62eebe68818339e78ddba5005de77e088433dda12fa88a28a9a2f07e15ee1",
+    "mcp/pnpm-workspace.yaml": "40d8bf508ac9d336c9bb7742c40ecac2865c9ffdfa1ec76175a724b23a0fbcc9",
+    "mcp/src/main.ts": "59f03f097f46e2ab9f06a8608769225b62f0eeff33cc892d3f997c48fc237e45",
+    "mcp/src/server.ts": "2db57665d12688526831e71a0e34cdbfbeb153d58451a9d506743d2e144b0ee9",
+    "mcp/tsconfig.json": "a38cad7b37fe143d9d5c22108754502b33da9c2104d8d2969d26e712c93061d2",
+    "solution/solve.py": "6623076b022fd7d44700ce6351dcf5c885bd5acfe89fd1f5c6deb3e0e633bb3c",
+    "solution/solve.sh": "aca60c11853f6a954ac95baa36524011995d675358af15181eb0f00f5f36d468",
+    "task.toml": "fc4814f06df0052d465dc0bf245ece84f7f4d49c7897ea3fa86ca9b423226f6b",
+    "task.yaml": "cab28282ff6010d4e12c79a680bbc87fa4430e224066f5d8f8b0844ab2ec39fd",
+    "tests/README.md": "478a7d8b91ecd9702d83118414cef4fe1909d1256c7d40a6cddfeee2fba0c49b",
+    "tests/expected_answer.txt": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+    "tests/test.sh": "9dafd308aea24587db58dbf78fbbde1341b4ece5aa436602f18e16f5f9b1dd22"
+  },
+  "status": "passed",
+  "host": "msi",
+  "started_at": "2026-09-08T22:05:20Z",
+  "build_scope": "full_active_dockerfile",
+  "model_calls": 0,
+  "build_exit_code": 0,
+  "build_seconds": 123.68230492342263,
+  "image_id": "sha256:469258775f42f20bd980b072839b6e88ee6ba726e35082811ea00cf5fd25e595",
+  "finished_at": "2026-09-08T22:07:46Z"
+}

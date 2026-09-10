@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "active_image_id": "sha256:09c0ab4966d676058a16caa2e1665e50cdcf0833f3a0155093af8c19ae903054",
+  "backup_image_id": "sha256:df441aeb66b749a5aabe787915afac43f2fc1f9c4c882ee18dc24d741490451a",
+  "remaining_validation_containers": 0,
+  "source_sync": "所有 SAM file checksums 一致,只存在 directory mtime 差异;排除 __pycache__.",
+  "readme_sha256": "82a69cd809e1c1b02e4be62f6f373f3b27b86cc061600c0621b916d48231712b",
+  "manifest_sha256": "344932b91c0e0a193eac5f0f77e6f4c38c8bf67d735f10b472ab33b484c2b116",
+  "upstream_instruction_sha256": "0ef90109155c26d518e800a9e21464f8ee8671c95cbd12d1dccf667552e3c73c",
+  "protected_services": [
+    {
+      "id": "fc2d22cac2b73edb803a5f2ccd548359ebf796e81763d74d96aacdedfdaf113a",
+      "name": "effbench-msi-cl-c1-v1-050-workspace",
+      "status": "paused",
+      "paused": true,
+      "started_at": "2026-09-07T21:44:02.588211563Z"
+    },
+    {
+      "id": "305413a726429663c27a773225a3fd877e5fa7c4ea948f3439065e2f670cc94c",
+      "name": "effbench-agent-service-pi-subagent-deepseek-qwen-coordinator",
+      "status": "running",
+      "started_at": "2026-09-06T12:28:30.005234339Z"
+    },
+    {
+      "id": "15af89bbb62382f521f5b54c80e3b54d11c80fc0719cd393141f0bffeebf5724",
+      "name": "effbench-llama-cpp-qwen3-8-27b",
+      "status": "running",
+      "started_at": "2026-09-06T12:28:00.714294476Z"
+    }
+  ],
+  "experiments_resumed": false
+}

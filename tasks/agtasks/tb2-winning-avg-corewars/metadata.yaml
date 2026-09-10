@@ -1,0 +1,9 @@
+schema_version: 1
+id: tb2-winning-avg-corewars
+source:
+  benchmark: terminal_bench_2
+  task_id: winning-avg-corewars
+  provenance: import-manifest.json
+category: complex_terminal_problem_solving
+selection_class: io_heavy
+resource_profile: io_heavy

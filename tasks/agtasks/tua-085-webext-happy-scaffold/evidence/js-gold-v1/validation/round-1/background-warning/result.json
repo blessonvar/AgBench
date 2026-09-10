@@ -1,0 +1,21 @@
+{
+  "exit_code": 0,
+  "reward": 0.0,
+  "expected_reward": 0.0,
+  "passed": true,
+  "kind": "correctness",
+  "evidence_directory": "background-warning",
+  "logs_sha256": {
+    "execute.json": "5761e8407451962fe598a631d2e34b2e86d9ef1c06bb41f7887acf3640442dd6",
+    "execute.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "execute.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "export-verifier.json": "9c507d8140b78449532681792ffad8495e8a2f462ebbf9437dd5a70e3c4df5a3",
+    "export-verifier.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "export-verifier.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reward.json": "1437b4100fb479c91829e18be7638954c8149040b541c8c514062f96df81e491",
+    "reward.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reward.stdout.txt": "51ff0d2f0d3a5d61edec31785532ea0d570f8c348d58b15b94ff9c2ca6e926a4",
+    "verifier/checks.json": "9d9b0a7d5f32bf5a1d38ad7ef8658d2ce47e40999e8a64bf48051ff91ced1451",
+    "verifier/reward.txt": "51ff0d2f0d3a5d61edec31785532ea0d570f8c348d58b15b94ff9c2ca6e926a4"
+  }
+}

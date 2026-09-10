@@ -1,0 +1,15 @@
+schema_version: 2
+id: gaia-1f975693-876d-457b-a649-393859e79bf3
+instruction: instruction.md
+environments:
+  workspace:
+    description: Pinned gaia task environment rooted at /app. Offline English CPU ASR usage is documented
+      in /app/TOOLS.md.
+    build:
+      context: environment
+      dockerfile: Dockerfile.agbench
+    image: agbench/gaia-1f975693-876d-457b-a649-393859e79bf3:dev
+    network: none
+    workspace: /app
+verifier:
+  node: workspace

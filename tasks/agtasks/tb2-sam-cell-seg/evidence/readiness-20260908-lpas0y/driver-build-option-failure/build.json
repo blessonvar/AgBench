@@ -1,0 +1,19 @@
+{
+  "command": [
+    "docker",
+    "build",
+    "--progress",
+    "plain",
+    "--label",
+    "effbench.environment_sha256=07a84e7d9e04b3b390ba3998ca86c646429b2bc1100123f07b6cbeb8b4373099",
+    "--label",
+    "effbench.task_snapshot_sha256=ff6d1139a0f270a84149ea8aa0c4fb49dc05beb110bb5d86c0e03ba4d7bedb13",
+    "-t",
+    "effbench/tb2-sam-cell-seg:readiness-20260908-lpas0y",
+    "-f",
+    "/home/yzh/code/effbench/results/readiness-deploy-20260908/sam/validation-20260908-lPAS0Y/stage/task/environment/Dockerfile.effbench",
+    "/home/yzh/code/effbench/results/readiness-deploy-20260908/sam/validation-20260908-lPAS0Y/stage/task/environment"
+  ],
+  "exit_code": 125,
+  "wall_seconds": 0.116
+}

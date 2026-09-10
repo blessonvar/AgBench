@@ -1,0 +1,12 @@
+{
+  "command": [
+    "docker",
+    "ps",
+    "-a",
+    "--no-trunc",
+    "--format",
+    "{{json .}}"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 0.367
+}

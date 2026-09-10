@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "2514f0f02786de7d42905a0b9a55ea9b085c32eb0f0bb034f3c246eab101982e",
+    "bash",
+    "/tests/test.sh"
+  ],
+  "started_at": "2026-09-09T18:49:05.340820+00:00",
+  "finished_at": "2026-09-09T18:49:09.134343+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 3.793546874076128,
+  "timeout_seconds": 900,
+  "timed_out": false,
+  "cwd": "/home/yzh/code/effbench/results/raman-offline-validation-20260909-r1/run"
+}

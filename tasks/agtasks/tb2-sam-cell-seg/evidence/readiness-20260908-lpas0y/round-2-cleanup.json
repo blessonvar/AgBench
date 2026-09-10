@@ -1,0 +1,10 @@
+{
+  "command": [
+    "docker",
+    "rm",
+    "-f",
+    "effbench-sam-ready-lpas0y-2"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 0.868
+}

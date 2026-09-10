@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "--user",
+    "root",
+    "8c527cdce51d4dc306e57dc339ea1401b319c280f734073075af112f2afd7584",
+    "sh",
+    "-c",
+    "mkdir -p /logs/agent /logs/verifier /logs/artifacts && chmod -R a+rX /tests && chmod a+x /tests/test.sh && chmod a+rwx /logs/agent /logs/verifier /logs/artifacts"
+  ],
+  "started_at": "2026-09-09T18:50:07.388398+00:00",
+  "finished_at": "2026-09-09T18:50:07.699728+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.31140168104320765,
+  "timeout_seconds": 120,
+  "timed_out": false,
+  "cwd": "/home/yzh/code/effbench/results/raman-offline-validation-20260909-r1/run"
+}

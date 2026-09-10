@@ -1,0 +1,14 @@
+schema_version: 2
+id: tua-079-fix-mp3-metadata
+instruction: instruction.md
+environments:
+  workspace:
+    description: Pinned tua task environment rooted at /app.
+    build:
+      context: environment
+      dockerfile: Dockerfile.agbench
+    image: agbench/tua-079-fix-mp3-metadata:dev
+    network: bridge
+    workspace: /app
+verifier:
+  node: workspace

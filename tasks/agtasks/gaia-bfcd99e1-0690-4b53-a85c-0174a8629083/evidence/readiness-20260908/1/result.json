@@ -1,0 +1,22 @@
+{
+  "round": 1,
+  "started_at": "2026-09-08T23:44:54.154055+00:00",
+  "container_name": "effbench-gaia-ready-bfcd99e1-e871d45aef2a",
+  "container_id": "4b2704091d0fc206df94e0df910b40589e282f8ae7d60050a0e3ec37e4168108",
+  "private_tests_absent_during_reference": true,
+  "preflight": {
+    "input_sha256": "5bf1a7e3bfa9cb9b65c73803323eb574043297680890a842685430ead3573d36",
+    "openpyxl": "3.1.5",
+    "pdf_pages": 1,
+    "pypdf": "6.18.0",
+    "spreadsheet_rows": 51
+  },
+  "reference_exit_code": 0,
+  "answer": "17",
+  "verifier_exit_code": 0,
+  "reward": 1.0,
+  "negative_reward": 0.0,
+  "status": "passed",
+  "cleanup": "removed",
+  "finished_at": "2026-09-08T23:45:02.800472+00:00"
+}

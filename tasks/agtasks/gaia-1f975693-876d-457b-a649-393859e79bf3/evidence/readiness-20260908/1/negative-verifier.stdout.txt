@@ -1,0 +1,5 @@
+=== STARTING GAIA TEST EXECUTION ===
+Agent answer: 'EFFBENCH_NEGATIVE_CONTROL'
+Expected answer: '132, 133, 134, 197, 245'
+✗ Test failed - answer is incorrect
+=== SCRIPT FINISHED ===

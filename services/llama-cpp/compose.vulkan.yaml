@@ -1,0 +1,94 @@
+name: agbench-llm
+services:
+  llm:
+    image: agbench/llama-cpp:0b5be7e4-vulkan
+    build:
+      context: https://github.com/ggml-org/llama.cpp.git#0b5be7e4a25862bc2777d0c47eae18788a8c963a
+      dockerfile_inline: |
+        FROM ubuntu:26.04 AS build
+        
+        RUN apt-get update && apt-get install -y --no-install-recommends \
+            build-essential cmake ninja-build git libvulkan-dev glslc libssl-dev \
+            && rm -rf /var/lib/apt/lists/*
+        
+        RUN apt-get update && apt-get install -y --no-install-recommends spirv-headers \
+            && rm -rf /var/lib/apt/lists/*
+        
+        COPY . /src
+        WORKDIR /src
+        ARG APP_REVISION=0b5be7e4a25862bc2777d0c47eae18788a8c963a
+        ARG BUILD_JOBS=4
+        RUN cmake -S . -B /build -G Ninja \
+              -DGGML_VULKAN=ON -DGGML_HIP=OFF -DCMAKE_BUILD_TYPE=Release \
+              -DLLAMA_BUILD_TESTS=OFF \
+            && cmake --build /build --target llama-server --parallel "$$BUILD_JOBS"
+        
+        FROM ubuntu:26.04 AS server
+        RUN apt-get update && apt-get install -y --no-install-recommends \
+            libvulkan1 mesa-vulkan-drivers libssl3t64 libgomp1 curl ca-certificates \
+            && dpkg-query -W > /usr/local/share/runtime-packages.txt \
+            && rm -rf /var/lib/apt/lists/*
+        ARG APP_REVISION=0b5be7e4a25862bc2777d0c47eae18788a8c963a
+        LABEL org.opencontainers.image.revision=$$APP_REVISION
+        COPY --from=build /build/bin/ /app/
+        ENV LD_LIBRARY_PATH=/app
+        WORKDIR /app
+        ENTRYPOINT ["/app/llama-server"]
+    container_name: agbench-llm
+    init: true
+    restart: 'no'
+    stop_grace_period: 2m
+    devices:
+    - /dev/kfd:/dev/kfd
+    - ${LLAMA_RENDER_DEVICE:-/dev/dri/renderD128}:/dev/dri/renderD128
+    ports:
+    - 127.0.0.1:${LLAMA_PORT:-8080}:8080
+    volumes:
+    - type: bind
+      source: ${LLAMA_MODEL_ROOT:?Set LLAMA_MODEL_ROOT to the model directory}
+      target: /models
+      read_only: true
+    - type: bind
+      source: ./launch.sh
+      target: /opt/agbench/launch.sh
+      read_only: true
+    entrypoint: ["/bin/sh", "/opt/agbench/launch.sh"]
+    environment:
+      LLAMA_MODEL_FILE: "${LLAMA_MODEL_FILE:?Use agbench serving with a model profile}"
+      LLAMA_MODEL_ALIAS: "${LLAMA_MODEL_ALIAS:?Use agbench serving with a model profile}"
+      LLAMA_DRAFT_FILE: "${LLAMA_DRAFT_FILE:-}"
+      LLAMA_DRAFT_MAX: "${LLAMA_DRAFT_MAX:-2}"
+      LLAMA_CTX_SIZE: "${LLAMA_CTX_SIZE:-65536}"
+      LLAMA_PARALLEL: "${LLAMA_PARALLEL:-64}"
+      LLAMA_CACHE_TYPE_K: "${LLAMA_CACHE_TYPE_K:-q8_0}"
+      LLAMA_CACHE_TYPE_V: "${LLAMA_CACHE_TYPE_V:-q8_0}"
+      LLAMA_GPU_LAYERS: "${LLAMA_GPU_LAYERS:-all}"
+      LLAMA_FLASH_ATTN: "${LLAMA_FLASH_ATTN:-on}"
+      LLAMA_BATCH_SIZE: "${LLAMA_BATCH_SIZE:-2048}"
+      LLAMA_UBATCH_SIZE: "${LLAMA_UBATCH_SIZE:-512}"
+      LLAMA_CHAT_TEMPLATE_KWARGS: "${LLAMA_CHAT_TEMPLATE_KWARGS:-}"
+      LLAMA_FIT: "${LLAMA_FIT:-off}"
+    healthcheck:
+      test:
+      - CMD
+      - curl
+      - --fail
+      - --silent
+      - http://localhost:8080/health
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 5m
+    labels:
+      agbench.role: llm-service
+      agbench.metrics_url: http://127.0.0.1:${LLAMA_PORT:-8080}/metrics
+      agbench.component: llm-inference
+      agbench.engine: llama.cpp
+      agbench.engine.revision: 0b5be7e4a25862bc2777d0c47eae18788a8c963a
+      agbench.model: ${LLAMA_MODEL_ALIAS:?Use agbench serving with a model profile}
+      agbench.backend: vulkan
+    logging:
+      driver: json-file
+      options:
+        max-size: 20m
+        max-file: '3'

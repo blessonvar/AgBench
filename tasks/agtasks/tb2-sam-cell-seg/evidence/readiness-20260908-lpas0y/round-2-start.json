@@ -1,0 +1,28 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "-d",
+    "--name",
+    "effbench-sam-ready-lpas0y-2",
+    "--cpus",
+    "4",
+    "--memory",
+    "8g",
+    "--memory-swap",
+    "8g",
+    "--network",
+    "bridge",
+    "-e",
+    "OMP_NUM_THREADS=4",
+    "-e",
+    "MKL_NUM_THREADS=4",
+    "-e",
+    "OPENBLAS_NUM_THREADS=4",
+    "-e",
+    "NUMEXPR_NUM_THREADS=4",
+    "sha256:09c0ab4966d676058a16caa2e1665e50cdcf0833f3a0155093af8c19ae903054"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 0.818
+}

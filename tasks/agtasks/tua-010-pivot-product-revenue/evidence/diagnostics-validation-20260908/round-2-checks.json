@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "checks": [
+    {
+      "kind": "inputs",
+      "name": "run_evaluation",
+      "actual": null,
+      "expected": null
+    },
+    {
+      "kind": "inputs",
+      "name": "compare_table",
+      "actual": {
+        "path": "/app/BoomerangSales.xlsx",
+        "bytes": 17545,
+        "sha256": "7ece6ea65cf8bfe157a5d8b5140bd071f417430ba76fc69a5da6b1ba534dcb9b"
+      },
+      "expected": {
+        "path": "/tmp/010-pivot-product-revenue/8_BoomerangSales_gt1.xlsx",
+        "bytes": 17545,
+        "sha256": "7ece6ea65cf8bfe157a5d8b5140bd071f417430ba76fc69a5da6b1ba534dcb9b"
+      }
+    },
+    {
+      "kind": "comparison",
+      "name": "pivot_table",
+      "passed": true,
+      "first_difference": null,
+      "actual": {
+        "worksheet;(1, 3):(36, 3);Sheet1": {
+          "selection": [
+            [
+              [
+                null,
+                0
+              ],
+              [
+                null,
+                1
+              ],
+              [
+                null,
+                10
+              ],
+              [
+                null,
+                11
+              ],
+              [
+                null,
+                12
+              ],
+              [
+                null,
+                13
+              ],
+              [
+                null,
+                14
+              ],
+              [
+                null,
+                2
+              ],
+              [
+                null,
+                3
+              ],
+              [
+                null,
+                4
+              ],
+              [
+                null,
+                5
+              ],
+              [
+                null,
+                6
+              ],
+              [
+                null,
+                7
+              ],
+              [
+                null,
+                8
+              ],
+              [
+                null,
+                9
+              ]
+            ]
+          ],
+          "filter_fields": [],
+          "col_fields": [],
+          "row_fields": [
+            0
+          ],
+          "data_fields": [
+            "4;;sum;normal"
+          ]
+        }
+      },
+      "expected": {
+        "worksheet;(1, 3):(36, 3);Sheet1": {
+          "selection": [
+            [
+              [
+                null,
+                0
+              ],
+              [
+                null,
+                1
+              ],
+              [
+                null,
+                10
+              ],
+              [
+                null,
+                11
+              ],
+              [
+                null,
+                12
+              ],
+              [
+                null,
+                13
+              ],
+              [
+                null,
+                14
+              ],
+              [
+                null,
+                2
+              ],
+              [
+                null,
+                3
+              ],
+              [
+                null,
+                4
+              ],
+              [
+                null,
+                5
+              ],
+              [
+                null,
+                6
+              ],
+              [
+                null,
+                7
+              ],
+              [
+                null,
+                8
+              ],
+              [
+                null,
+                9
+              ]
+            ]
+          ],
+          "filter_fields": [],
+          "col_fields": [],
+          "row_fields": [
+            0
+          ],
+          "data_fields": [
+            "4;;sum;normal"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "result",
+      "name": "compare_table",
+      "score": 1.0
+    },
+    {
+      "kind": "result",
+      "name": "run_evaluation",
+      "score": 1.0
+    }
+  ]
+}

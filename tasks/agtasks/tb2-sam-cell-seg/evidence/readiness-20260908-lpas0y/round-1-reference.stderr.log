@@ -1,0 +1,4 @@
+  Running command git clone --filter=blob:none --quiet https://github.com/ChaoningZhang/MobileSAM.git /tmp/pip-req-build-ivl3t31o
+  Running command git rev-parse -q --verify '34bbbfdface3c18e5221aa7de6032d7220c6c6a1^{commit}'
+  34bbbfdface3c18e5221aa7de6032d7220c6c6a1
+  Running command git checkout -q 34bbbfdface3c18e5221aa7de6032d7220c6c6a1

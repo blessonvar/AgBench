@@ -1,0 +1,42 @@
+{
+  "case": "round-3",
+  "container": "effbench-085-js-gold-fd6919befd-round-3",
+  "uses_agent_or_llm": false,
+  "started_at": "2026-09-09T17:45:04.372578+00:00",
+  "reference_network": "offline",
+  "verifier_network": "offline",
+  "container_id": "e917df3f10aed27128adb973004a9aa395c0f089945504db7229904e391c56b5",
+  "private_tests_absent_before_reference": true,
+  "reference_networks": [
+    "none"
+  ],
+  "private_tests_absent_after_reference": true,
+  "verifier_networks": [
+    "none"
+  ],
+  "verification": {
+    "exit_code": 0,
+    "reward": 1.0,
+    "expected_reward": 1.0,
+    "passed": true,
+    "kind": "correctness",
+    "evidence_directory": "verifier",
+    "logs_sha256": {
+      "execute.json": "00f4aca8227ff8226174c70b2a4de8fed3b6f735ef6123f94ae7807f250fb0ee",
+      "execute.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "execute.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export-verifier.json": "d82bedcbba72955846edc82f0675c847b0a5f9fc1890d310491f5d0737d909c1",
+      "export-verifier.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export-verifier.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reward.json": "71e98516221e7ffb4d40985f3df6c1583ab27d42003db24463ee96ec92d2a512",
+      "reward.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reward.stdout.txt": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf",
+      "verifier/checks.json": "af92e4be95a64571dd9a4bb926812b6c67aba028233ae59e60baf5bab39d82ff",
+      "verifier/reward.txt": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf"
+    }
+  },
+  "passed": true,
+  "oom_killed": false,
+  "cleaned_up": true,
+  "finished_at": "2026-09-09T17:45:13.653732+00:00"
+}

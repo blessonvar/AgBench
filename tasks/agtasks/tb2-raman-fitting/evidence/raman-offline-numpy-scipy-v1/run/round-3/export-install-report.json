@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "docker",
+    "cp",
+    "8c527cdce51d4dc306e57dc339ea1401b319c280f734073075af112f2afd7584:/opt/effbench/raman-packages.json",
+    "/home/yzh/code/effbench/results/raman-offline-validation-20260909-r1/run/round-3/raman-packages.json"
+  ],
+  "started_at": "2026-09-09T18:49:59.512373+00:00",
+  "finished_at": "2026-09-09T18:49:59.586394+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.07402421068400145,
+  "timeout_seconds": 120,
+  "timed_out": false,
+  "cwd": "/home/yzh/code/effbench/results/raman-offline-validation-20260909-r1/run"
+}

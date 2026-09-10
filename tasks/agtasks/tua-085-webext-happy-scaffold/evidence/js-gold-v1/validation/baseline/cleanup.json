@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "docker",
+    "rm",
+    "--force",
+    "bc1b6a8710a014bd8e245fdf0f4540c8b41c6b71d69de7f4160a5cd54453b1ca"
+  ],
+  "started_at": "2026-09-09T17:44:17.643424+00:00",
+  "finished_at": "2026-09-09T17:44:18.084588+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.44119440019130707
+}

@@ -1,0 +1,23 @@
+[project]
+name = "agbench-runner"
+version = "0.1.0"
+description = "AgBench benchmark attempt orchestrator."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "nvidia-ml-py>=13.590.44,<14.0",
+    "pyyaml>=6.0,<7.0",
+]
+
+[project.scripts]
+agbench = "agbench_runner.cli:main"
+
+[dependency-groups]
+dev = [
+    "mcp>=1.0,<2.0",
+    "pytest>=9.0,<10.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.10.12,<0.11.0"]
+build-backend = "uv_build"

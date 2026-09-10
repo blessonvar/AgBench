@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "docker",
+    "image",
+    "inspect",
+    "effbench/tua-085-webext-happy-scaffold:dev",
+    "--format",
+    "{{.Id}}"
+  ],
+  "started_at": "2026-09-09T17:44:09.267868+00:00",
+  "finished_at": "2026-09-09T17:44:09.454733+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.18683590926229954
+}

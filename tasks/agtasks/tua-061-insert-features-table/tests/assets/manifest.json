@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "source_commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa",
+  "assets": [
+    {
+      "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/main/libreoffice_impress/39be0d19-634d-4475-8768-09c130f5425d/41_3_Gold.pptx",
+      "resolved_url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/1e112283c4ecb08d6fed8069bca7de74fa2f12aa/libreoffice_impress/39be0d19-634d-4475-8768-09c130f5425d/41_3_Gold.pptx",
+      "path": "files/c57098ee35a09b993d5d6a245e8f5e5f6cbca38ee7e1804eee4b33fa9b4e8bc0.pptx",
+      "sha256": "c57098ee35a09b993d5d6a245e8f5e5f6cbca38ee7e1804eee4b33fa9b4e8bc0",
+      "size_bytes": 352420,
+      "role": "gold",
+      "provenance": {
+        "kind": "pinned_huggingface",
+        "commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa"
+      }
+    }
+  ]
+}

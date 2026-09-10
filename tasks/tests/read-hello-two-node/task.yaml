@@ -1,0 +1,22 @@
+schema_version: 2
+id: read-hello-two-node
+instruction: instruction.md
+environments:
+  node_1:
+    description: Contains the first input file, hello-1.md.
+    build:
+      context: .
+      dockerfile: environment/node-1/Dockerfile
+    image: agbench/read-hello-two-node-1:dev
+    network: none
+    workspace: /workspace
+  node_2:
+    description: Contains the second input file, hello-2.md.
+    build:
+      context: .
+      dockerfile: environment/node-2/Dockerfile
+    image: agbench/read-hello-two-node-2:dev
+    network: none
+    workspace: /workspace
+verifier:
+  node: node_1

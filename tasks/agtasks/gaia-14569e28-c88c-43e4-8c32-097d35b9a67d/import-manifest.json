@@ -1,0 +1,15 @@
+{
+  "network": "none",
+  "notes": "upstream oracle passed the Verifier in three fresh containers",
+  "oracle_validation_passes": 3,
+  "schema_version": 1,
+  "selection_class": "calculation",
+  "source": {
+    "adapter": "harbor-framework/harbor",
+    "adapter_commit": "5c8b5b86936e6db7b8d8ddbc3c3f88b1ff42c062",
+    "repository": "gaia-benchmark/GAIA"
+  },
+  "source_tree_sha256": "fa9f76eeecf6211d67aba68373924de3a650893dfa08da0a95a6a2ea441c0bcc",
+  "status": "ready",
+  "task_id": "14569e28-c88c-43e4-8c32-097d35b9a67d"
+}

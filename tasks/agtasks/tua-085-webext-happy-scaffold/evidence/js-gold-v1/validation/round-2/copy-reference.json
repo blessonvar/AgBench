@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "docker",
+    "cp",
+    "/home/yzh/code/effbench/results/tua085-js-gold-validation-20260909/stage-9IkN58/source/solution",
+    "00a9597782183f079861f35e23f0ee26187a8ce6a0f433cbe2d913c7520bdade:/solution"
+  ],
+  "started_at": "2026-09-09T17:44:57.317078+00:00",
+  "finished_at": "2026-09-09T17:44:57.400019+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.08295737206935883
+}

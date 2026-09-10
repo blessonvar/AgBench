@@ -1,0 +1,63 @@
+{
+  "case": "round-2",
+  "container": "effbench-raman-offline-1ad276ee28-round-2",
+  "uses_agent_or_llm": false,
+  "started_at": "2026-09-09T18:49:33.452446+00:00",
+  "reference_network": "none",
+  "verifier_network": "none",
+  "container_id": "89e02b7d45b612ef6c94050b770d7cc56aa4b9d82d2fd6da5aaadfa3a0c7084e",
+  "private_tests_absent_before_reference": true,
+  "reference_absent_in_image": true,
+  "reference_networks": [
+    "none"
+  ],
+  "input_sha256": "cac96a29e73251e625cb2d17b5079250071b148e6792e0aa349632953dbfa094",
+  "packages": {
+    "versions": {
+      "numpy": "2.3.1",
+      "scipy": "1.16.0"
+    },
+    "wheels": {
+      "numpy": {
+        "version": "2.3.1",
+        "url": "https://files.pythonhosted.org/packages/50/30/af1b277b443f2fb08acf1c55ce9d68ee540043f158630d62cef012750f9f/numpy-2.3.1-cp313-cp313-manylinux_2_28_x86_64.whl",
+        "sha256": "5902660491bd7a48b2ec16c23ccb9124b8abfd9583c5fdfa123fe6b421e03de1"
+      },
+      "scipy": {
+        "version": "1.16.0",
+        "url": "https://files.pythonhosted.org/packages/11/6b/3443abcd0707d52e48eb315e33cc669a95e29fc102229919646f5a501171/scipy-1.16.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "sha256": "1d8747f7736accd39289943f7fe53a8333be7f15a82eea08e4afe47d79568c32"
+      }
+    },
+    "installation_report_sha256": "5b2f4a07c7e335cffbb1125fba1df6c4511997d5cd702d0a974da614282d0406"
+  },
+  "private_tests_absent_after_reference": true,
+  "verifier_networks": [
+    "none"
+  ],
+  "verification": {
+    "exit_code": 0,
+    "reward": 1.0,
+    "expected_reward": 1.0,
+    "passed": true,
+    "kind": "correctness",
+    "evidence_directory": "verifier",
+    "logs_sha256": {
+      "execute.json": "76dccfd976b8b1eb3567266e1859ce7e0aae45023a3ae7c3b1072d5d2bac1bba",
+      "execute.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "execute.stdout.txt": "851c1b643ff447f1d788c40f5db824a4053bd69006e8454116ec80aec25bc158",
+      "export-verifier.json": "150ec2540212007bf5161a9f97f4d677132b14bda38cb7534c82e2026b07e6a4",
+      "export-verifier.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export-verifier.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reward.json": "2b0e5f4559bf38e65b1c9f867ccc28dc571d53ddf9a61fbf4004ba720be81f32",
+      "reward.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reward.stdout.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "verifier/ctrf.json": "7739569854de4d89ee221a4c4c3435ffb0b448a3076cb1370b214ffa3dd76ea9",
+      "verifier/reward.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    }
+  },
+  "passed": true,
+  "oom_killed": false,
+  "cleaned_up": true,
+  "finished_at": "2026-09-09T18:49:48.923479+00:00"
+}

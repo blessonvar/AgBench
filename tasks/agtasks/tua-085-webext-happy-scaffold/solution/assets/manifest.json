@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "source_commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa",
+  "assets": [
+    {
+      "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/main/multi_apps/74d5859f-ed66-4d3e-aa0e-93d7a592ce41/file_1t5Llhn6seDUXVs-eILu6CjwFEQL9Z5Qm.bin",
+      "resolved_url": "https://drive.google.com/uc?export=download&id=1t5Llhn6seDUXVs-eILu6CjwFEQL9Z5Qm",
+      "path": "files/44422f65906887e4f7f726bf2308afaefddc9c8f46f5044cf584d2f615467871.js",
+      "sha256": "44422f65906887e4f7f726bf2308afaefddc9c8f46f5044cf584d2f615467871",
+      "size_bytes": 77,
+      "role": "gold",
+      "provenance": {
+        "kind": "approved_google_drive_recovery",
+        "revision": "tua085-js-gold-v1",
+        "path": "solution/assets/files/44422f65906887e4f7f726bf2308afaefddc9c8f46f5044cf584d2f615467871.js",
+        "sha256": "44422f65906887e4f7f726bf2308afaefddc9c8f46f5044cf584d2f615467871",
+        "source_url": "https://drive.google.com/uc?export=download&id=1t5Llhn6seDUXVs-eILu6CjwFEQL9Z5Qm",
+        "upstream_resolved_url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/1e112283c4ecb08d6fed8069bca7de74fa2f12aa/multi_apps/74d5859f-ed66-4d3e-aa0e-93d7a592ce41/file_1t5Llhn6seDUXVs-eILu6CjwFEQL9Z5Qm.bin",
+        "evidence": "evidence/js-gold-v1/provenance.json"
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/main/multi_apps/74d5859f-ed66-4d3e-aa0e-93d7a592ce41/index.html",
+      "resolved_url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/1e112283c4ecb08d6fed8069bca7de74fa2f12aa/multi_apps/74d5859f-ed66-4d3e-aa0e-93d7a592ce41/index.html",
+      "path": "files/30012d1ee6048d112d7dbd9660926712387795eb5020c72604d2021c721cb29c.html",
+      "sha256": "30012d1ee6048d112d7dbd9660926712387795eb5020c72604d2021c721cb29c",
+      "size_bytes": 230,
+      "role": "gold",
+      "provenance": {
+        "kind": "pinned_huggingface",
+        "commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa"
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/main/multi_apps/74d5859f-ed66-4d3e-aa0e-93d7a592ce41/style.css",
+      "resolved_url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/1e112283c4ecb08d6fed8069bca7de74fa2f12aa/multi_apps/74d5859f-ed66-4d3e-aa0e-93d7a592ce41/style.css",
+      "path": "files/b4257e1e0441b04b45f98193e2f8ca528923f6d45b9f3a22918c38d91704ca90.css",
+      "sha256": "b4257e1e0441b04b45f98193e2f8ca528923f6d45b9f3a22918c38d91704ca90",
+      "size_bytes": 29,
+      "role": "gold",
+      "provenance": {
+        "kind": "pinned_huggingface",
+        "commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa"
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/main/multi_apps/74d5859f-ed66-4d3e-aa0e-93d7a592ce41/file_14YYnhCfRtHQNk8M4fBPaUQeteoFMGBsA.bin",
+      "resolved_url": "https://drive.google.com/uc?export=download&id=14YYnhCfRtHQNk8M4fBPaUQeteoFMGBsA",
+      "path": "files/8d579f0799f3083f291d85dba02399b3458d59085bd2a19aced516becbb62d18.js",
+      "sha256": "8d579f0799f3083f291d85dba02399b3458d59085bd2a19aced516becbb62d18",
+      "size_bytes": 57,
+      "role": "gold",
+      "provenance": {
+        "kind": "approved_google_drive_recovery",
+        "revision": "tua085-js-gold-v1",
+        "path": "solution/assets/files/8d579f0799f3083f291d85dba02399b3458d59085bd2a19aced516becbb62d18.js",
+        "sha256": "8d579f0799f3083f291d85dba02399b3458d59085bd2a19aced516becbb62d18",
+        "source_url": "https://drive.google.com/uc?export=download&id=14YYnhCfRtHQNk8M4fBPaUQeteoFMGBsA",
+        "upstream_resolved_url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/1e112283c4ecb08d6fed8069bca7de74fa2f12aa/multi_apps/74d5859f-ed66-4d3e-aa0e-93d7a592ce41/file_14YYnhCfRtHQNk8M4fBPaUQeteoFMGBsA.bin",
+        "evidence": "evidence/js-gold-v1/provenance.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "round": 2,
+  "started_at": "2026-09-08T23:44:50.365834+00:00",
+  "container_name": "effbench-gaia-ready-1f975693-c3375f1f3665",
+  "container_id": "440f7e3219df2ec5f71a08d9baa1e0e69d6cb1f9b74419db66ba00941a6b1f1e",
+  "private_tests_absent_during_reference": true,
+  "preflight": {
+    "decode": "passed",
+    "duration_seconds": 35.1085,
+    "input_sha256": "200f767e732b49efef5c05d128903ee4d2c34e66fdce7f5593ac123b2e637673",
+    "stream": {
+      "channels": 1,
+      "codec_name": "mp3",
+      "sample_rate": "44100"
+    },
+    "transcription": "not_performed"
+  },
+  "reference_exit_code": 0,
+  "answer": "132, 133, 134, 197, 245",
+  "verifier_exit_code": 0,
+  "reward": 1.0,
+  "negative_reward": 0.0,
+  "status": "passed",
+  "cleanup": "removed",
+  "finished_at": "2026-09-08T23:45:04.648170+00:00"
+}

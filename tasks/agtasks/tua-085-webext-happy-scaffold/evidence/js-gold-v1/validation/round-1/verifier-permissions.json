@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "--user",
+    "root",
+    "92efafe89dac4e28f2c47ce89e48576b40959e442737a8b0e401e8e93fa6f9c2",
+    "sh",
+    "-c",
+    "mkdir -p /logs/agent /logs/verifier /logs/artifacts && chmod -R a+rX /tests && chmod a+x /tests/test.sh && chmod a+rwx /logs/agent /logs/verifier /logs/artifacts"
+  ],
+  "started_at": "2026-09-09T17:44:21.895865+00:00",
+  "finished_at": "2026-09-09T17:44:22.198619+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.3027793988585472
+}

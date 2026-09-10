@@ -1,0 +1,71 @@
+{
+  "network": "none",
+  "notes": "MSI 完整 active image 构建及三轮 fresh-container 原 reference→Verifier 通过,每轮错误答案反例均被拒绝.已备份旧 image 并部署 :dev.验证类型为 solution_path,不代表 Pi Agent E2E.",
+  "oracle_validation_passes": 3,
+  "historical_oracle_validation": {
+    "kind": "hardcoded_answer_smoke",
+    "passes": 3,
+    "validated_at": "2026-09-01",
+    "evidence": "research/workload_panel/evidence/gaia-oracle-validation-20260901.json"
+  },
+  "schema_version": 1,
+  "selection_class": "local_file",
+  "source": {
+    "adapter": "harbor-framework/harbor",
+    "adapter_commit": "5c8b5b86936e6db7b8d8ddbc3c3f88b1ff42c062",
+    "repository": "gaia-benchmark/GAIA"
+  },
+  "source_tree_sha256": "74e38cd0f0f68d2b048f8d580520f8d8ef64f9372efc3e60dc177b0c9fe3333a",
+  "status": "ready",
+  "task_id": "7dd30055-0198-452e-8c25-f73dbe27dcb8",
+  "effbench_revision": {
+    "id": "gaia-pdb-precision-r1",
+    "date": "2026-09-08",
+    "changes": [
+      "预装 hash-locked Biopython",
+      "验证 PDB hash 与 atom parsing",
+      "使用真实距离 reference"
+    ],
+    "approved_correction": {
+      "previous_answer": "1.456",
+      "answer": "1.46",
+      "reason": "保留题意 nearest picometer,以 Angstrom 表示应保留两位小数"
+    },
+    "dependency_lock": "environment/requirements.lock",
+    "assets": "environment/assets.json",
+    "historical_oracle_kind": "hardcoded_answer_smoke",
+    "pending": [],
+    "pre_readiness_validation": {
+      "host_preflight": "passed",
+      "host_reference": "passed",
+      "fixed_column_cross_check": "passed",
+      "fresh_container_rounds": 3,
+      "kind": "reference_to_verifier",
+      "host": "msi",
+      "build_scope": "full_active_dockerfile",
+      "evidence": "evidence/validation-20260908/task-result.json",
+      "image_id": "sha256:75d4c664f557a01a8f48b8faa9d1533dc1dc78fa7353fcd9d3ca51af4318d3ae"
+    },
+    "validation": {
+      "kind": "solution_path",
+      "host": "msi",
+      "status": "passed",
+      "fresh_container_rounds": 3,
+      "positive_passes": 3,
+      "negative_rejections": 3,
+      "build_scope": "full_active_dockerfile_with_cache",
+      "evidence": "evidence/readiness-20260908/task-result.json",
+      "image_id": "sha256:75d4c664f557a01a8f48b8faa9d1533dc1dc78fa7353fcd9d3ca51af4318d3ae",
+      "finished_at": "2026-09-08T23:44:50.562247+00:00"
+    }
+  },
+  "deployment": {
+    "host": "msi",
+    "target_tag": "effbench/gaia-7dd30055-0198-452e-8c25-f73dbe27dcb8:dev",
+    "image_id": "sha256:75d4c664f557a01a8f48b8faa9d1533dc1dc78fa7353fcd9d3ca51af4318d3ae",
+    "previous_image_id": "sha256:f7c6a359f065055d0b2399d74d6ff0fe759001b2bbc49d3074083251ef34abb3",
+    "backup_tag": "effbench/gaia-7dd30055-0198-452e-8c25-f73dbe27dcb8:pre-ready-20260908-hsxzbq",
+    "deployed_image_id": "sha256:75d4c664f557a01a8f48b8faa9d1533dc1dc78fa7353fcd9d3ca51af4318d3ae",
+    "finished_at": "2026-09-08T23:44:50.562247+00:00"
+  }
+}

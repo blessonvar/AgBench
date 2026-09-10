@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "source_commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa",
+  "assets": [
+    {
+      "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/main/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/invoice0123456789-2308.pdf",
+      "resolved_url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/1e112283c4ecb08d6fed8069bca7de74fa2f12aa/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/invoice0123456789-2308.pdf",
+      "path": "files/5dcdb52ccc71ed241a5c8e5dbaeded0c4f04a55afb9a3bf016ccd482d6e3bbc0.pdf",
+      "sha256": "5dcdb52ccc71ed241a5c8e5dbaeded0c4f04a55afb9a3bf016ccd482d6e3bbc0",
+      "size_bytes": 61782,
+      "role": "input_recovery",
+      "provenance": {
+        "kind": "pinned_huggingface",
+        "commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa"
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/main/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/invoice0123456789-2309.pdf",
+      "resolved_url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/1e112283c4ecb08d6fed8069bca7de74fa2f12aa/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/invoice0123456789-2309.pdf",
+      "path": "files/c7d46f7959877d7c2328dab589e50e78067835a4260f42c14c7c215eff64642d.pdf",
+      "sha256": "c7d46f7959877d7c2328dab589e50e78067835a4260f42c14c7c215eff64642d",
+      "size_bytes": 60113,
+      "role": "input_recovery",
+      "provenance": {
+        "kind": "pinned_huggingface",
+        "commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa"
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/main/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/invoice0123456789-2310.pdf",
+      "resolved_url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/1e112283c4ecb08d6fed8069bca7de74fa2f12aa/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/invoice0123456789-2310.pdf",
+      "path": "files/ef7f60c837150b49bb0a44b35491fb6750113ee27e64b7825899b1f1585122f2.pdf",
+      "sha256": "ef7f60c837150b49bb0a44b35491fb6750113ee27e64b7825899b1f1585122f2",
+      "size_bytes": 60105,
+      "role": "input_recovery",
+      "provenance": {
+        "kind": "pinned_huggingface",
+        "commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa"
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/main/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/invoice0123456789-2311.pdf",
+      "resolved_url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/1e112283c4ecb08d6fed8069bca7de74fa2f12aa/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/invoice0123456789-2311.pdf",
+      "path": "files/6c4e360ccf903d419ee81b490189aaa1c047699b82c5fd36c6f6d3193804e755.pdf",
+      "sha256": "6c4e360ccf903d419ee81b490189aaa1c047699b82c5fd36c6f6d3193804e755",
+      "size_bytes": 60091,
+      "role": "input_recovery",
+      "provenance": {
+        "kind": "pinned_huggingface",
+        "commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa"
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/main/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/invoice0123456789-2312.pdf",
+      "resolved_url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/1e112283c4ecb08d6fed8069bca7de74fa2f12aa/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/invoice0123456789-2312.pdf",
+      "path": "files/db1e923997754a453688e60bcda8845a6bb2bb31e60d1997424633ce4e086983.pdf",
+      "sha256": "db1e923997754a453688e60bcda8845a6bb2bb31e60d1997424633ce4e086983",
+      "size_bytes": 23369,
+      "role": "input_recovery",
+      "provenance": {
+        "kind": "pinned_huggingface",
+        "commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa"
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/main/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/Receipt-0123-4567.pdf",
+      "resolved_url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/1e112283c4ecb08d6fed8069bca7de74fa2f12aa/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/Receipt-0123-4567.pdf",
+      "path": "files/2e68601ee2812206fe2619704c9f0aac929b631b6e322413d12c58d69ba0c36c.pdf",
+      "sha256": "2e68601ee2812206fe2619704c9f0aac929b631b6e322413d12c58d69ba0c36c",
+      "size_bytes": 28421,
+      "role": "input_recovery",
+      "provenance": {
+        "kind": "pinned_huggingface",
+        "commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa"
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/main/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/tally_book.xlsx",
+      "resolved_url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/1e112283c4ecb08d6fed8069bca7de74fa2f12aa/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/tally_book.xlsx",
+      "path": "files/4eec560f126c0774ce891bf405f3a63de83e1005d41963f714b5ad2af7ff4a6f.xlsx",
+      "sha256": "4eec560f126c0774ce891bf405f3a63de83e1005d41963f714b5ad2af7ff4a6f",
+      "size_bytes": 5838,
+      "role": "input_recovery",
+      "provenance": {
+        "kind": "pinned_huggingface",
+        "commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa"
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/main/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/projects.tar.xz",
+      "resolved_url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/1e112283c4ecb08d6fed8069bca7de74fa2f12aa/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/projects.tar.xz",
+      "path": "files/adadd814627cf0a9c70d2edd8a034b026decd2f89902498cc173378c33b6d7c2.tar.xz",
+      "sha256": "adadd814627cf0a9c70d2edd8a034b026decd2f89902498cc173378c33b6d7c2",
+      "size_bytes": 3364,
+      "role": "input_recovery",
+      "provenance": {
+        "kind": "pinned_huggingface",
+        "commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa"
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/main/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/old-chapters.tar.xz",
+      "resolved_url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/1e112283c4ecb08d6fed8069bca7de74fa2f12aa/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/old-chapters.tar.xz",
+      "path": "files/ee25951bc798d678253ec3cb7afd87114a6a7e6535499156a23a58ca9a838382.tar.xz",
+      "sha256": "ee25951bc798d678253ec3cb7afd87114a6a7e6535499156a23a58ca9a838382",
+      "size_bytes": 15408,
+      "role": "input_recovery",
+      "provenance": {
+        "kind": "pinned_huggingface",
+        "commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa"
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/main/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/PassThrough.tar.xz",
+      "resolved_url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/1e112283c4ecb08d6fed8069bca7de74fa2f12aa/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/PassThrough.tar.xz",
+      "path": "files/98eb6c3e5ba7a5211bcc54178f45551c08315dc8627849a3e6078d093273c106.tar.xz",
+      "sha256": "98eb6c3e5ba7a5211bcc54178f45551c08315dc8627849a3e6078d093273c106",
+      "size_bytes": 14836,
+      "role": "input_recovery",
+      "provenance": {
+        "kind": "pinned_huggingface",
+        "commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa"
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/main/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/Cheng%20Xiang%20-%20Missing%20You.mp3",
+      "resolved_url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/1e112283c4ecb08d6fed8069bca7de74fa2f12aa/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/Cheng%20Xiang%20-%20Missing%20You.mp3",
+      "path": "files/62f440c40938ac9bfaabfaa6440a70df4e34c46be0929cf64f02e0ef4b42a813.mp3",
+      "sha256": "62f440c40938ac9bfaabfaa6440a70df4e34c46be0929cf64f02e0ef4b42a813",
+      "size_bytes": 6943156,
+      "role": "input_recovery",
+      "provenance": {
+        "kind": "pinned_huggingface",
+        "commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa"
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/main/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/Han%20Baoyi%20-%20Tears%20of%20Dancing%20Girl.mp3",
+      "resolved_url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/1e112283c4ecb08d6fed8069bca7de74fa2f12aa/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/Han%20Baoyi%20-%20Tears%20of%20Dancing%20Girl.mp3",
+      "path": "files/314ef9fea528a60e192a817b040f724d0d1d8b41fa9569542af4eef291d6a445.mp3",
+      "sha256": "314ef9fea528a60e192a817b040f724d0d1d8b41fa9569542af4eef291d6a445",
+      "size_bytes": 6146565,
+      "role": "input_recovery",
+      "provenance": {
+        "kind": "pinned_huggingface",
+        "commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa"
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/main/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/Huang%20An%20-%20I%20Know%20Missing%20is%20Painful.mp3",
+      "resolved_url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/1e112283c4ecb08d6fed8069bca7de74fa2f12aa/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/Huang%20An%20-%20I%20Know%20Missing%20is%20Painful.mp3",
+      "path": "files/4648569c179c71171cbf6e504288a05b56b98f541441f8786bfc1ec6e80d9eed.mp3",
+      "sha256": "4648569c179c71171cbf6e504288a05b56b98f541441f8786bfc1ec6e80d9eed",
+      "size_bytes": 10149612,
+      "role": "input_recovery",
+      "provenance": {
+        "kind": "approved_local_input_repair",
+        "path": "environment/input/original-huang-an.mp3",
+        "sha256": "4648569c179c71171cbf6e504288a05b56b98f541441f8786bfc1ec6e80d9eed",
+        "reason": "保留获批同一原始音频,不缓存 upstream HTML 污染."
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/main/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/Chen%20Shaohua%20-%20Red%20Daughter.mp3",
+      "resolved_url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/1e112283c4ecb08d6fed8069bca7de74fa2f12aa/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/Chen%20Shaohua%20-%20Red%20Daughter.mp3",
+      "path": "files/0d2b573a410b644d99ea81b01342c9c5b481b379eb9912348057fe45853e9bd1.mp3",
+      "sha256": "0d2b573a410b644d99ea81b01342c9c5b481b379eb9912348057fe45853e9bd1",
+      "size_bytes": 4483744,
+      "role": "input_recovery",
+      "provenance": {
+        "kind": "pinned_huggingface",
+        "commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa"
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/main/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/Zhou%20Xuan%20-%20Nights%20in%20Shanghai.mp3",
+      "resolved_url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/1e112283c4ecb08d6fed8069bca7de74fa2f12aa/multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/Zhou%20Xuan%20-%20Nights%20in%20Shanghai.mp3",
+      "path": "files/1ca88340b8af67007cd8f4ea6bf342e2bdf10a397d01755d9b0baccde2665053.mp3",
+      "sha256": "1ca88340b8af67007cd8f4ea6bf342e2bdf10a397d01755d9b0baccde2665053",
+      "size_bytes": 5459617,
+      "role": "input_recovery",
+      "provenance": {
+        "kind": "pinned_huggingface",
+        "commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa"
+      }
+    }
+  ]
+}

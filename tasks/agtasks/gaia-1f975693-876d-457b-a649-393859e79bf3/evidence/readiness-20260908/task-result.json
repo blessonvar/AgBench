@@ -1,0 +1,134 @@
+{
+  "task_id": "1f975693-876d-457b-a649-393859e79bf3",
+  "revision": "gaia-audio-cpu-asr-r1",
+  "kind": "answer_acceptance",
+  "started_at": "2026-09-08T23:43:50.071337+00:00",
+  "host": "msi",
+  "candidate_tag": "effbench-validation/gaia-1f975693:ready-20260908-hsxzbq",
+  "target_tag": "effbench/gaia-1f975693-876d-457b-a649-393859e79bf3:dev",
+  "source_hashes": {
+    "environment/.effbench-mcp/README.md": "b84ab46ecbb70e0f649a7dc304863c240dc9b6f574705c150cfa2d132a41b221",
+    "environment/.effbench-mcp/package.json": "b9e039a61fae13767eec50e26400f6d262fdf28c88125210a41e92220edc9f6d",
+    "environment/.effbench-mcp/pnpm-lock.yaml": "71b62eebe68818339e78ddba5005de77e088433dda12fa88a28a9a2f07e15ee1",
+    "environment/.effbench-mcp/pnpm-workspace.yaml": "40d8bf508ac9d336c9bb7742c40ecac2865c9ffdfa1ec76175a724b23a0fbcc9",
+    "environment/.effbench-mcp/src/main.ts": "59f03f097f46e2ab9f06a8608769225b62f0eeff33cc892d3f997c48fc237e45",
+    "environment/.effbench-mcp/src/server.ts": "2db57665d12688526831e71a0e34cdbfbeb153d58451a9d506743d2e144b0ee9",
+    "environment/.effbench-mcp/tsconfig.json": "a38cad7b37fe143d9d5c22108754502b33da9c2104d8d2969d26e712c93061d2",
+    "environment/Dockerfile": "24e9191c7e61664e709673c63766141931e9bc9e8e13a30003a14565c1ffdc48",
+    "environment/Dockerfile.effbench": "50e0731ba6d6c151140600ce9ca12453b6a7bc2c705a4b24534168e7644f6b30",
+    "environment/asr/README.md": "c0a75292be216bdc9a56352c52e653797823ce4b8dc1c52215b60f4e11c822ec",
+    "environment/asr/TOOLS.md": "c474db73019563ce412c3902846a48a165f5f5530897e9a4d2e72037eaa3c000",
+    "environment/asr/cli.py": "f42ea68bfd585559616d2e112f7548673a9d9fc516ab7d78fb03924837fb8585",
+    "environment/asr/download_model.py": "5e1fad5c10f6a9b8077336b55b2bb32e696ebebde970e6bf87c003e3941070c7",
+    "environment/asr/model.json": "b7fd06dad0d7cce775fad3c53993bd8a29d43aabd5b50dfb304bba49ff035851",
+    "environment/asr/requirements.in": "48a9dbe38bee5d33cbc559fb6922ce5c70753c60295c7447ca8960135826d337",
+    "environment/asr/requirements.lock": "d8cdb76fb94ba11c2bef560b176ca18b1e9e94948a1fe1097c827d8b0bbbccfd",
+    "environment/assets.json": "5b5543e4d08b37ba49fb5ebeec6ae08b2b8db86ecd4a21c4aefea7492cd0d5e5",
+    "environment/preflight.py": "aac287875b2b75986e9472bf631879b74d7940a41d6afb2271341e5c5f9c1a2d",
+    "environment/workspace/1f975693-876d-457b-a649-393859e79bf3.mp3": "200f767e732b49efef5c05d128903ee4d2c34e66fdce7f5593ac123b2e637673",
+    "instruction.md": "74bf90e992ca87e0c15a3099d3ed282c67b46779b0078c40766a7ed1c261ffb9",
+    "solution/solve.sh": "63e0a8f8e9f502dab85eaa7575d661567a9d92fe29468b3b2b12e43e9780e8bd",
+    "task.yaml": "a08f49c45bb8db81ffade436cb28cdce55ae35160ee6d305adfe644f1d8ed29a",
+    "tests/README.md": "478a7d8b91ecd9702d83118414cef4fe1909d1256c7d40a6cddfeee2fba0c49b",
+    "tests/expected_answer.txt": "245661e4b4d4c23250f9353f786ca2fcfb4c8a6ab748b0a6169560a7cd7b080a",
+    "tests/test.sh": "9dafd308aea24587db58dbf78fbbde1341b4ece5aa436602f18e16f5f9b1dd22"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "started_at": "2026-09-08T23:43:53.934918+00:00",
+      "container_name": "effbench-gaia-ready-1f975693-23db666d009e",
+      "container_id": "89e147a12733a38a775fd1898eecaf7b021433fdcfc3bf9b28e14587f248b5f9",
+      "private_tests_absent_during_reference": true,
+      "preflight": {
+        "decode": "passed",
+        "duration_seconds": 35.1085,
+        "input_sha256": "200f767e732b49efef5c05d128903ee4d2c34e66fdce7f5593ac123b2e637673",
+        "stream": {
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "44100"
+        },
+        "transcription": "not_performed"
+      },
+      "asr_transcript_sha256": "988c574eabb628559b46cfab44c8a084920e22eb64aff08829d0c159685399da",
+      "reference_exit_code": 0,
+      "answer": "132, 133, 134, 197, 245",
+      "verifier_exit_code": 0,
+      "reward": 1.0,
+      "negative_reward": 0.0,
+      "status": "passed",
+      "cleanup": "removed",
+      "finished_at": "2026-09-08T23:44:50.364674+00:00"
+    },
+    {
+      "round": 2,
+      "started_at": "2026-09-08T23:44:50.365834+00:00",
+      "container_name": "effbench-gaia-ready-1f975693-c3375f1f3665",
+      "container_id": "440f7e3219df2ec5f71a08d9baa1e0e69d6cb1f9b74419db66ba00941a6b1f1e",
+      "private_tests_absent_during_reference": true,
+      "preflight": {
+        "decode": "passed",
+        "duration_seconds": 35.1085,
+        "input_sha256": "200f767e732b49efef5c05d128903ee4d2c34e66fdce7f5593ac123b2e637673",
+        "stream": {
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "44100"
+        },
+        "transcription": "not_performed"
+      },
+      "reference_exit_code": 0,
+      "answer": "132, 133, 134, 197, 245",
+      "verifier_exit_code": 0,
+      "reward": 1.0,
+      "negative_reward": 0.0,
+      "status": "passed",
+      "cleanup": "removed",
+      "finished_at": "2026-09-08T23:45:04.648170+00:00"
+    },
+    {
+      "round": 3,
+      "started_at": "2026-09-08T23:45:04.649481+00:00",
+      "container_name": "effbench-gaia-ready-1f975693-7348d086e472",
+      "container_id": "b0a934c78897e515d79bdffe90d703e2ec2c83695b124bd00f241b3f62e05c72",
+      "private_tests_absent_during_reference": true,
+      "preflight": {
+        "decode": "passed",
+        "duration_seconds": 35.1085,
+        "input_sha256": "200f767e732b49efef5c05d128903ee4d2c34e66fdce7f5593ac123b2e637673",
+        "stream": {
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "44100"
+        },
+        "transcription": "not_performed"
+      },
+      "reference_exit_code": 0,
+      "answer": "132, 133, 134, 197, 245",
+      "verifier_exit_code": 0,
+      "reward": 1.0,
+      "negative_reward": 0.0,
+      "status": "passed",
+      "cleanup": "removed",
+      "finished_at": "2026-09-08T23:45:18.893340+00:00"
+    }
+  ],
+  "status": "passed",
+  "build_scope": "full_active_dockerfile_with_cache",
+  "model_service_calls": 0,
+  "limits": {
+    "cpus": 2,
+    "memory_bytes": 2147483648,
+    "swap_bytes": 0,
+    "network": "none"
+  },
+  "build_seconds": 3.5829736199229956,
+  "build_exit_code": 0,
+  "image_id": "sha256:50f1fa83e66a26ff4b7c91f013301f94a74724b61c907dc77a0a5be9e46c4806",
+  "previous_image_id": "sha256:1d58b3909e60a1cb57ee66a70f4f3ee62068fef97fe115daa93ea6e1eb1c17ec",
+  "backup_tag": "effbench/gaia-1f975693-876d-457b-a649-393859e79bf3:pre-ready-20260908-hsxzbq",
+  "deployed_image_id": "sha256:50f1fa83e66a26ff4b7c91f013301f94a74724b61c907dc77a0a5be9e46c4806",
+  "oracle_validation_passes": 3,
+  "finished_at": "2026-09-08T23:45:19.706654+00:00"
+}

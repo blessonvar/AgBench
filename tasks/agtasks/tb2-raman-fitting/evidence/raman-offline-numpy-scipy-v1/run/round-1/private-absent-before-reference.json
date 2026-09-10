@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "--user",
+    "root",
+    "14ffb96c2e7cbe7d6a296331328acc2da11d1fd70d08d09074d2b2b356be03a4",
+    "sh",
+    "-c",
+    "if test -e /tests; then rmdir /tests; fi; test ! -e /tests && test ! -e /solution"
+  ],
+  "started_at": "2026-09-09T18:49:11.197673+00:00",
+  "finished_at": "2026-09-09T18:49:11.485467+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.2878200253471732,
+  "timeout_seconds": 120,
+  "timed_out": false,
+  "cwd": "/home/yzh/code/effbench/results/raman-offline-validation-20260909-r1/run"
+}

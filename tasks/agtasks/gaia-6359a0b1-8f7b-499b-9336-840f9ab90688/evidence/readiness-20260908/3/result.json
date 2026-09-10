@@ -1,0 +1,23 @@
+{
+  "round": 3,
+  "started_at": "2026-09-08T23:44:06.753871+00:00",
+  "container_name": "effbench-gaia-ready-6359a0b1-cafd7da9204b",
+  "container_id": "bdc8672f9d9464d0c5befc9391d5373e31a9ef46cd20264e974e8daa2aea3416",
+  "private_tests_absent_during_reference": true,
+  "preflight": {
+    "input_sha256": "c42314d7d18df99117d4dd4aac0e9c8b240186b77637b4370d7444a2b72828d0",
+    "pillow": "12.3.0",
+    "size": [
+      486,
+      442
+    ]
+  },
+  "reference_exit_code": 0,
+  "answer": "39",
+  "verifier_exit_code": 0,
+  "reward": 1.0,
+  "negative_reward": 0.0,
+  "status": "passed",
+  "cleanup": "removed",
+  "finished_at": "2026-09-08T23:44:13.349086+00:00"
+}

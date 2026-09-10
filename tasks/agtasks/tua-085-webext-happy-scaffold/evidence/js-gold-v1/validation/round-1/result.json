@@ -1,0 +1,187 @@
+{
+  "case": "round-1",
+  "container": "effbench-085-js-gold-fd6919befd-round-1",
+  "uses_agent_or_llm": false,
+  "started_at": "2026-09-09T17:44:18.234752+00:00",
+  "reference_network": "offline",
+  "verifier_network": "offline",
+  "container_id": "92efafe89dac4e28f2c47ce89e48576b40959e442737a8b0e401e8e93fa6f9c2",
+  "private_tests_absent_before_reference": true,
+  "reference_networks": [
+    "none"
+  ],
+  "private_tests_absent_after_reference": true,
+  "verifier_networks": [
+    "none"
+  ],
+  "verification": {
+    "exit_code": 0,
+    "reward": 1.0,
+    "expected_reward": 1.0,
+    "passed": true,
+    "kind": "correctness",
+    "evidence_directory": "verifier",
+    "logs_sha256": {
+      "execute.json": "41f6239c4089539c412db5d18df2d40720f3fa40094cf4eaf98cfb78d0063dd0",
+      "execute.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "execute.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export-verifier.json": "20273f21e3aed55307124b4b8b8ce7084c54c1bad449a94ee21c8105225af079",
+      "export-verifier.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export-verifier.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reward.json": "c9e954c916e811a25f0376d000eb461dc96bc6d8dcb63286254ac173c073e2e7",
+      "reward.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reward.stdout.txt": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf",
+      "verifier/checks.json": "af92e4be95a64571dd9a4bb926812b6c67aba028233ae59e60baf5bab39d82ff",
+      "verifier/reward.txt": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf"
+    }
+  },
+  "background_warning": {
+    "exit_code": 0,
+    "reward": 0.0,
+    "expected_reward": 0.0,
+    "passed": true,
+    "kind": "correctness",
+    "evidence_directory": "background-warning",
+    "logs_sha256": {
+      "execute.json": "5761e8407451962fe598a631d2e34b2e86d9ef1c06bb41f7887acf3640442dd6",
+      "execute.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "execute.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export-verifier.json": "9c507d8140b78449532681792ffad8495e8a2f462ebbf9437dd5a70e3c4df5a3",
+      "export-verifier.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export-verifier.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reward.json": "1437b4100fb479c91829e18be7638954c8149040b541c8c514062f96df81e491",
+      "reward.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reward.stdout.txt": "51ff0d2f0d3a5d61edec31785532ea0d570f8c348d58b15b94ff9c2ca6e926a4",
+      "verifier/checks.json": "9d9b0a7d5f32bf5a1d38ad7ef8658d2ce47e40999e8a64bf48051ff91ced1451",
+      "verifier/reward.txt": "51ff0d2f0d3a5d61edec31785532ea0d570f8c348d58b15b94ff9c2ca6e926a4"
+    }
+  },
+  "background_restored": {
+    "exit_code": 0,
+    "reward": 1.0,
+    "expected_reward": 1.0,
+    "passed": true,
+    "kind": "correctness",
+    "evidence_directory": "background-restored",
+    "logs_sha256": {
+      "execute.json": "4ee82e7fd64764d47ca4704870e1951508538b4d37367d88abb26a307ad69934",
+      "execute.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "execute.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export-verifier.json": "41abb758f9f70a959cf5e74b762e5a179750094a5a06909d90da748acced2d2a",
+      "export-verifier.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export-verifier.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reward.json": "3898a5491ee0479d33e581d1da5698d3aae1c644aaec22456c589878ec4fd63f",
+      "reward.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reward.stdout.txt": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf",
+      "verifier/checks.json": "af92e4be95a64571dd9a4bb926812b6c67aba028233ae59e60baf5bab39d82ff",
+      "verifier/reward.txt": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf"
+    }
+  },
+  "popup_warning": {
+    "exit_code": 0,
+    "reward": 0.0,
+    "expected_reward": 0.0,
+    "passed": true,
+    "kind": "correctness",
+    "evidence_directory": "popup-warning",
+    "logs_sha256": {
+      "execute.json": "f537e0031f4fface60d7452e28a1d54c8f1bc33a1113dee9bd0697dad79d159a",
+      "execute.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "execute.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export-verifier.json": "14d097fa173ef7d8a118bf3af692bcabd3d9a0b18a7db713b6f25717fb86833c",
+      "export-verifier.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export-verifier.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reward.json": "aad4b7128fbc81b0ee555e44d2c4482a0e24a942aa283585d0d8d7e6a8a93fa2",
+      "reward.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reward.stdout.txt": "51ff0d2f0d3a5d61edec31785532ea0d570f8c348d58b15b94ff9c2ca6e926a4",
+      "verifier/checks.json": "8448f3cf3f2afd7a852e35515461375243a586aa2f5051f5c6788b3fb0e61eef",
+      "verifier/reward.txt": "51ff0d2f0d3a5d61edec31785532ea0d570f8c348d58b15b94ff9c2ca6e926a4"
+    }
+  },
+  "popup_restored": {
+    "exit_code": 0,
+    "reward": 1.0,
+    "expected_reward": 1.0,
+    "passed": true,
+    "kind": "correctness",
+    "evidence_directory": "popup-restored",
+    "logs_sha256": {
+      "execute.json": "1368880c65a6e7876a58b33f82af73d1ea061b36881ecc96794f30a1b2a5027c",
+      "execute.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "execute.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export-verifier.json": "ea2688bb00c42ab15f9202778fb0d56e71877f476b7658f8e1135c2f04812115",
+      "export-verifier.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export-verifier.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reward.json": "164297739a34f7d68f9800c734b2310777fefbcc4629e27cc84707ed764b755e",
+      "reward.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reward.stdout.txt": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf",
+      "verifier/checks.json": "af92e4be95a64571dd9a4bb926812b6c67aba028233ae59e60baf5bab39d82ff",
+      "verifier/reward.txt": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf"
+    }
+  },
+  "missing_cache": {
+    "exit_code": 2,
+    "reward": null,
+    "expected_reward": null,
+    "passed": true,
+    "kind": "infrastructure_rejection",
+    "evidence_directory": "missing-cache",
+    "logs_sha256": {
+      "execute.json": "be5a108ca9fb6a016dca9368c7e9a08f2773895a6dfc5f1636e4b2a21fc90419",
+      "execute.stderr.txt": "e8d3442e37abdcf42ef2795d64183be16345a96b802ced2cc78130314ba4bd53",
+      "execute.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export-verifier.json": "9b458d3f51e8cebea12aec4c18f58dcdcb5be183b37c0e7afe421e5c520e34e0",
+      "export-verifier.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export-verifier.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reward.json": "a5ba95ffb0cd7ba2aa34a25d81113da67f3f8de5855138e69a870e6165d464ce",
+      "reward.stderr.txt": "ad3858cf5b1b6fbd2dae5dacf144021e1479b2c2d4591c4e9420cb01a777400d",
+      "reward.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verifier/checks.json": "af92e4be95a64571dd9a4bb926812b6c67aba028233ae59e60baf5bab39d82ff"
+    }
+  },
+  "corrupt_cache": {
+    "exit_code": 2,
+    "reward": null,
+    "expected_reward": null,
+    "passed": true,
+    "kind": "infrastructure_rejection",
+    "evidence_directory": "corrupt-cache",
+    "logs_sha256": {
+      "execute.json": "ddc4bd01435f04727f7955e8cf6a87ececec0080ba7dec4fb5f94be7bed2f628",
+      "execute.stderr.txt": "07a60094d7f26bef1271f2bde042540b6a82959fc9905894dcc82eba7a0d2617",
+      "execute.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export-verifier.json": "dfa19d2dfee52fcffa6f49ed35e643a794abaeb10c1f512ccdf00e5b15fc9e60",
+      "export-verifier.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export-verifier.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reward.json": "681fcadc91eceabd43e60cb14bbc2fa8e88eb79a0450860891ea25c68714a7a8",
+      "reward.stderr.txt": "ad3858cf5b1b6fbd2dae5dacf144021e1479b2c2d4591c4e9420cb01a777400d",
+      "reward.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verifier/checks.json": "af92e4be95a64571dd9a4bb926812b6c67aba028233ae59e60baf5bab39d82ff"
+    }
+  },
+  "cache_restored": {
+    "exit_code": 0,
+    "reward": 1.0,
+    "expected_reward": 1.0,
+    "passed": true,
+    "kind": "correctness",
+    "evidence_directory": "cache-restored",
+    "logs_sha256": {
+      "execute.json": "77bf38a697ff3c3edf943a7626b74b8266aa63a2f101d9767af9ba45600d353f",
+      "execute.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "execute.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export-verifier.json": "84790485c5ebc93d33b616ed0bf79f2ae1e1ef9a5253d166df30d061a363146f",
+      "export-verifier.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export-verifier.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reward.json": "69a7e5d2e9058ccb9888b3dc702a44813de33706b3382c0f9c216d3fde6f9b06",
+      "reward.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reward.stdout.txt": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf",
+      "verifier/checks.json": "af92e4be95a64571dd9a4bb926812b6c67aba028233ae59e60baf5bab39d82ff",
+      "verifier/reward.txt": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf"
+    }
+  },
+  "passed": true,
+  "oom_killed": false,
+  "cleaned_up": true,
+  "finished_at": "2026-09-09T17:44:54.981224+00:00"
+}

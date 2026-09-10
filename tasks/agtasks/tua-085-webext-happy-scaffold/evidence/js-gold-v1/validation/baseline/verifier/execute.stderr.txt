@@ -1,0 +1,1 @@
+WARNING:desktopenv.metric.general:Result file path is None, returning 0.0

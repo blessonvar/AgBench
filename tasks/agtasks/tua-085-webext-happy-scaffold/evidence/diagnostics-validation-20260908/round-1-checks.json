@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "checks": [
+    {
+      "kind": "inputs",
+      "name": "check_json",
+      "actual": {
+        "path": "/app/happy-extension/manifest.json",
+        "bytes": 327,
+        "sha256": "f7f6da41145a2f922a23efa02ebf2d1ed58782c8198930f19a0dad53463dcadc"
+      },
+      "expected": {
+        "expect": [
+          {
+            "key": [
+              "name"
+            ],
+            "method": "eq",
+            "ref": "happy-extension"
+          },
+          {
+            "key": [
+              "version"
+            ],
+            "method": "eq",
+            "ref": "0.0.1"
+          },
+          {
+            "key": [
+              "background",
+              "scripts"
+            ],
+            "method": "eq",
+            "ref": [
+              "background_script.js"
+            ]
+          },
+          {
+            "key": [
+              "browser_action",
+              "default_icon"
+            ],
+            "method": "eq",
+            "ref": {
+              "64": "icons/icon.png"
+            }
+          },
+          {
+            "key": [
+              "browser_action",
+              "default_popup"
+            ],
+            "method": "eq",
+            "ref": "browserAction/index.html"
+          },
+          {
+            "key": [
+              "browser_action",
+              "default_title"
+            ],
+            "method": "eq",
+            "ref": "happy-extension"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "metric",
+      "name": "check_json",
+      "score": 1.0,
+      "actual": {
+        "path": "/app/happy-extension/manifest.json",
+        "bytes": 327,
+        "sha256": "f7f6da41145a2f922a23efa02ebf2d1ed58782c8198930f19a0dad53463dcadc"
+      },
+      "expected": {
+        "expect": [
+          {
+            "key": [
+              "name"
+            ],
+            "method": "eq",
+            "ref": "happy-extension"
+          },
+          {
+            "key": [
+              "version"
+            ],
+            "method": "eq",
+            "ref": "0.0.1"
+          },
+          {
+            "key": [
+              "background",
+              "scripts"
+            ],
+            "method": "eq",
+            "ref": [
+              "background_script.js"
+            ]
+          },
+          {
+            "key": [
+              "browser_action",
+              "default_icon"
+            ],
+            "method": "eq",
+            "ref": {
+              "64": "icons/icon.png"
+            }
+          },
+          {
+            "key": [
+              "browser_action",
+              "default_popup"
+            ],
+            "method": "eq",
+            "ref": "browserAction/index.html"
+          },
+          {
+            "key": [
+              "browser_action",
+              "default_title"
+            ],
+            "method": "eq",
+            "ref": "happy-extension"
+          }
+        ]
+      },
+      "first_difference": null
+    },
+    {
+      "kind": "inputs",
+      "name": "diff_text_file",
+      "actual": {
+        "path": "/app/happy-extension/background_script.js",
+        "bytes": 2430,
+        "sha256": "e02841f6b3699dac2088206cf8c54047134c4c8762bb443b035419930fa34a08"
+      },
+      "expected": {
+        "path": "/tmp/085-webext-happy-scaffold/background_script.js",
+        "bytes": 2430,
+        "sha256": "e02841f6b3699dac2088206cf8c54047134c4c8762bb443b035419930fa34a08"
+      }
+    },
+    {
+      "kind": "metric",
+      "name": "diff_text_file",
+      "score": 1.0,
+      "actual": {
+        "path": "/app/happy-extension/background_script.js",
+        "bytes": 2430,
+        "sha256": "e02841f6b3699dac2088206cf8c54047134c4c8762bb443b035419930fa34a08"
+      },
+      "expected": {
+        "path": "/tmp/085-webext-happy-scaffold/background_script.js",
+        "bytes": 2430,
+        "sha256": "e02841f6b3699dac2088206cf8c54047134c4c8762bb443b035419930fa34a08"
+      },
+      "first_difference": null
+    },
+    {
+      "kind": "inputs",
+      "name": "diff_text_file",
+      "actual": {
+        "path": "/app/happy-extension/browserAction/index.html",
+        "bytes": 230,
+        "sha256": "30012d1ee6048d112d7dbd9660926712387795eb5020c72604d2021c721cb29c"
+      },
+      "expected": {
+        "path": "/tmp/085-webext-happy-scaffold/index.html",
+        "bytes": 230,
+        "sha256": "30012d1ee6048d112d7dbd9660926712387795eb5020c72604d2021c721cb29c"
+      }
+    },
+    {
+      "kind": "metric",
+      "name": "diff_text_file",
+      "score": 1.0,
+      "actual": {
+        "path": "/app/happy-extension/browserAction/index.html",
+        "bytes": 230,
+        "sha256": "30012d1ee6048d112d7dbd9660926712387795eb5020c72604d2021c721cb29c"
+      },
+      "expected": {
+        "path": "/tmp/085-webext-happy-scaffold/index.html",
+        "bytes": 230,
+        "sha256": "30012d1ee6048d112d7dbd9660926712387795eb5020c72604d2021c721cb29c"
+      },
+      "first_difference": null
+    },
+    {
+      "kind": "inputs",
+      "name": "diff_text_file",
+      "actual": {
+        "path": "/app/happy-extension/browserAction/style.css",
+        "bytes": 29,
+        "sha256": "b4257e1e0441b04b45f98193e2f8ca528923f6d45b9f3a22918c38d91704ca90"
+      },
+      "expected": {
+        "path": "/tmp/085-webext-happy-scaffold/style.css",
+        "bytes": 29,
+        "sha256": "b4257e1e0441b04b45f98193e2f8ca528923f6d45b9f3a22918c38d91704ca90"
+      }
+    },
+    {
+      "kind": "metric",
+      "name": "diff_text_file",
+      "score": 1.0,
+      "actual": {
+        "path": "/app/happy-extension/browserAction/style.css",
+        "bytes": 29,
+        "sha256": "b4257e1e0441b04b45f98193e2f8ca528923f6d45b9f3a22918c38d91704ca90"
+      },
+      "expected": {
+        "path": "/tmp/085-webext-happy-scaffold/style.css",
+        "bytes": 29,
+        "sha256": "b4257e1e0441b04b45f98193e2f8ca528923f6d45b9f3a22918c38d91704ca90"
+      },
+      "first_difference": null
+    },
+    {
+      "kind": "inputs",
+      "name": "diff_text_file",
+      "actual": {
+        "path": "/app/happy-extension/browserAction/script.js",
+        "bytes": 2419,
+        "sha256": "7130d5f9c6157ae9a802da32a85566fecd133acbcac6331581a51ccb11783cc5"
+      },
+      "expected": {
+        "path": "/tmp/085-webext-happy-scaffold/script.js",
+        "bytes": 2419,
+        "sha256": "7130d5f9c6157ae9a802da32a85566fecd133acbcac6331581a51ccb11783cc5"
+      }
+    },
+    {
+      "kind": "metric",
+      "name": "diff_text_file",
+      "score": 1.0,
+      "actual": {
+        "path": "/app/happy-extension/browserAction/script.js",
+        "bytes": 2419,
+        "sha256": "7130d5f9c6157ae9a802da32a85566fecd133acbcac6331581a51ccb11783cc5"
+      },
+      "expected": {
+        "path": "/tmp/085-webext-happy-scaffold/script.js",
+        "bytes": 2419,
+        "sha256": "7130d5f9c6157ae9a802da32a85566fecd133acbcac6331581a51ccb11783cc5"
+      },
+      "first_difference": null
+    }
+  ]
+}

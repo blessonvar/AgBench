@@ -1,0 +1,33 @@
+version = "1.0"
+
+[task]
+name = "gaia/0bb3b44a-ede5-4db5-a520-4e844b0079c5"
+authors = []
+keywords = []
+
+[metadata]
+author_name = "Harbor Team"
+author_email = "unknown"
+difficulty = "medium"
+category = "reasoning"
+tags = [ "gaia", "level2", "tool-use",]
+source = "gaia-benchmark/GAIA"
+
+[verifier]
+timeout_sec = 300.0
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 300.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+gpus = 0
+allow_internet = true
+mcp_servers = []
+
+[verifier.env]
+
+[solution.env]

@@ -1,0 +1,67 @@
+{
+  "network": "none",
+  "notes": "MSI 完整 active image 构建及三轮 fresh-container 原 reference→Verifier 通过,每轮错误答案反例均被拒绝.已备份旧 image 并部署 :dev.验证类型为 solution_path,不代表 Pi Agent E2E.",
+  "oracle_validation_passes": 3,
+  "historical_oracle_validation": {
+    "kind": "hardcoded_answer_smoke",
+    "passes": 3,
+    "validated_at": "2026-09-01",
+    "evidence": "research/workload_panel/evidence/gaia-oracle-validation-20260901.json"
+  },
+  "schema_version": 1,
+  "selection_class": "calculation",
+  "source": {
+    "adapter": "harbor-framework/harbor",
+    "adapter_commit": "5c8b5b86936e6db7b8d8ddbc3c3f88b1ff42c062",
+    "repository": "gaia-benchmark/GAIA"
+  },
+  "source_tree_sha256": "6b4e8aad9a250c65963ab4506648cf8a3be6e178655bb35eca4839348d52407f",
+  "status": "ready",
+  "task_id": "e142056d-56ab-4352-b091-b56054bd1359",
+  "effbench_revision": {
+    "id": "gaia-prize-empty-boxes-r1",
+    "date": "2026-09-08",
+    "changes": [
+      "题面明确允许空盒",
+      "使用 stdlib maximin 枚举 reference"
+    ],
+    "approved_correction": {
+      "previous_answer": "16000",
+      "answer": "12000",
+      "reason": "允许空盒,one box 至少 2 不解释为 every box 至少 2"
+    },
+    "historical_oracle_kind": "hardcoded_answer_smoke",
+    "pending": [],
+    "pre_readiness_validation": {
+      "host_reference": "passed",
+      "minimum_zero_one_two_cross_check": "passed",
+      "fresh_container_rounds": 3,
+      "kind": "reference_to_verifier",
+      "host": "msi",
+      "build_scope": "full_active_dockerfile",
+      "evidence": "evidence/validation-20260908/task-result.json",
+      "image_id": "sha256:9dce8c1d4eb98a1dec29c84fb9d0ffd83d969633d6dd1cc8ecfe9aef9ae3ff85"
+    },
+    "validation": {
+      "kind": "solution_path",
+      "host": "msi",
+      "status": "passed",
+      "fresh_container_rounds": 3,
+      "positive_passes": 3,
+      "negative_rejections": 3,
+      "build_scope": "full_active_dockerfile_with_cache",
+      "evidence": "evidence/readiness-20260908/task-result.json",
+      "image_id": "sha256:9dce8c1d4eb98a1dec29c84fb9d0ffd83d969633d6dd1cc8ecfe9aef9ae3ff85",
+      "finished_at": "2026-09-08T23:45:46.850717+00:00"
+    }
+  },
+  "deployment": {
+    "host": "msi",
+    "target_tag": "effbench/gaia-e142056d-56ab-4352-b091-b56054bd1359:dev",
+    "image_id": "sha256:9dce8c1d4eb98a1dec29c84fb9d0ffd83d969633d6dd1cc8ecfe9aef9ae3ff85",
+    "previous_image_id": "sha256:9dce8c1d4eb98a1dec29c84fb9d0ffd83d969633d6dd1cc8ecfe9aef9ae3ff85",
+    "backup_tag": "effbench/gaia-e142056d-56ab-4352-b091-b56054bd1359:pre-ready-20260908-hsxzbq",
+    "deployed_image_id": "sha256:9dce8c1d4eb98a1dec29c84fb9d0ffd83d969633d6dd1cc8ecfe9aef9ae3ff85",
+    "finished_at": "2026-09-08T23:45:46.850717+00:00"
+  }
+}

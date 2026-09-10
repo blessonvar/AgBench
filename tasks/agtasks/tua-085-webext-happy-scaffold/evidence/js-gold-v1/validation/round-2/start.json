@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "docker",
+    "run",
+    "--detach",
+    "--name",
+    "effbench-085-js-gold-fd6919befd-round-2",
+    "--label",
+    "effbench.validation=fd6919befd",
+    "--label",
+    "effbench.validation_revision=tua085-js-gold-v1",
+    "--cpus",
+    "2",
+    "--memory",
+    "4g",
+    "--memory-swap",
+    "4g",
+    "--network",
+    "none",
+    "--log-driver",
+    "json-file",
+    "--log-opt",
+    "max-size=10m",
+    "--log-opt",
+    "max-file=2",
+    "sha256:987ebe80d5d516f32924b6dee759217cb66ce914d361fdee49e99a63dc8e9a91"
+  ],
+  "started_at": "2026-09-09T17:44:54.983437+00:00",
+  "finished_at": "2026-09-09T17:44:55.638470+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.6550763323903084
+}

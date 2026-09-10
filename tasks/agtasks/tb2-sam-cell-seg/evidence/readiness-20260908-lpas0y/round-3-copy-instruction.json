@@ -1,0 +1,10 @@
+{
+  "command": [
+    "docker",
+    "cp",
+    "/home/yzh/code/effbench/results/readiness-deploy-20260908/sam/validation-20260908-lPAS0Y/stage/task/instruction.md",
+    "effbench-sam-ready-lpas0y-3:/app/instruction.md"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 0.116
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "checks": [
+    {
+      "kind": "inputs",
+      "name": "run_evaluation",
+      "actual": null,
+      "expected": null
+    },
+    {
+      "kind": "inputs",
+      "name": "compare_table",
+      "actual": {
+        "path": "/app/WeeklySales.xlsx",
+        "bytes": 9162,
+        "sha256": "5add57623a183f18267bd53129a9638ef30d5553665946395e8c5ee590e0ce51"
+      },
+      "expected": {
+        "path": "/tmp/026-sales-cogs-column-chart/13_WeeklySales_gt1.xlsx",
+        "bytes": 9818,
+        "sha256": "8bc85b93043c2e2efdfe8ba83fe227dd495f0732c62ba883844ff17c1be88f2b"
+      }
+    },
+    {
+      "kind": "comparison",
+      "name": "chart",
+      "passed": false,
+      "first_difference": {
+        "property": "$['Sheet1!$B$2:$B$11,Sheet1!$A$2:$A$11;Sheet1!$C$2:$C$11,Sheet1!$A$2:$A$11']",
+        "actual": "<missing>",
+        "expected": {
+          "title": "Sales & COGS",
+          "type": "barChart"
+        }
+      },
+      "actual": {},
+      "expected": {
+        "Sheet1!$B$2:$B$11,Sheet1!$A$2:$A$11;Sheet1!$C$2:$C$11,Sheet1!$A$2:$A$11": {
+          "title": "Sales & COGS",
+          "type": "barChart"
+        }
+      }
+    },
+    {
+      "kind": "result",
+      "name": "compare_table",
+      "score": 0.0
+    },
+    {
+      "kind": "result",
+      "name": "run_evaluation",
+      "score": 0.0
+    }
+  ]
+}

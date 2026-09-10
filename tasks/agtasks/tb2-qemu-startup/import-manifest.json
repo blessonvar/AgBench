@@ -1,0 +1,40 @@
+{
+  "blockers": [],
+  "generated_files": {
+    "README.md": "4d0bd67e4e21eba8fdbb31469548453bdd7bb1ef7e1486d73de58ca64271b89d",
+    "environment/.effbench-mcp/README.md": "b84ab46ecbb70e0f649a7dc304863c240dc9b6f574705c150cfa2d132a41b221",
+    "environment/.effbench-mcp/package.json": "b9e039a61fae13767eec50e26400f6d262fdf28c88125210a41e92220edc9f6d",
+    "environment/.effbench-mcp/pnpm-lock.yaml": "71b62eebe68818339e78ddba5005de77e088433dda12fa88a28a9a2f07e15ee1",
+    "environment/.effbench-mcp/pnpm-workspace.yaml": "40d8bf508ac9d336c9bb7742c40ecac2865c9ffdfa1ec76175a724b23a0fbcc9",
+    "environment/.effbench-mcp/src/main.ts": "59f03f097f46e2ab9f06a8608769225b62f0eeff33cc892d3f997c48fc237e45",
+    "environment/.effbench-mcp/src/server.ts": "2db57665d12688526831e71a0e34cdbfbeb153d58451a9d506743d2e144b0ee9",
+    "environment/.effbench-mcp/tsconfig.json": "a38cad7b37fe143d9d5c22108754502b33da9c2104d8d2969d26e712c93061d2",
+    "environment/Dockerfile.effbench": "7f8da6074e948c7541f81759d5870fbf9947f2e8a55c14d15e522da0e016df0e",
+    "mcp/README.md": "b84ab46ecbb70e0f649a7dc304863c240dc9b6f574705c150cfa2d132a41b221",
+    "mcp/package.json": "b9e039a61fae13767eec50e26400f6d262fdf28c88125210a41e92220edc9f6d",
+    "mcp/pnpm-lock.yaml": "71b62eebe68818339e78ddba5005de77e088433dda12fa88a28a9a2f07e15ee1",
+    "mcp/pnpm-workspace.yaml": "40d8bf508ac9d336c9bb7742c40ecac2865c9ffdfa1ec76175a724b23a0fbcc9",
+    "mcp/src/main.ts": "59f03f097f46e2ab9f06a8608769225b62f0eeff33cc892d3f997c48fc237e45",
+    "mcp/src/server.ts": "2db57665d12688526831e71a0e34cdbfbeb153d58451a9d506743d2e144b0ee9",
+    "mcp/tsconfig.json": "a38cad7b37fe143d9d5c22108754502b33da9c2104d8d2969d26e712c93061d2",
+    "task.yaml": "fd8ccb4071926146f2fff95cfc086dcaab9ee732b32095fcb819870af355b1e3",
+    "tests/README.md": "32ddb7d8a04ea73b4a570b0f5d7d2ac2a3e30fb295057c99c6371a48d349d206",
+    "tests/test.sh": "31f7b4bc2794fbac16ee1abbea50d9c48da8015ccaf3e89bd4a10cbe8ddadac0",
+    "tests/test.upstream.sh": "7b4dbbad13e2e71c82f2f6000ac9afbdc0df7916817ebe71272f667a8bf20d04"
+  },
+  "preserved": [
+    "instruction.md",
+    "task.toml",
+    "solution/",
+    "tests assertions/data; official test.sh retained as test.upstream.sh when adapted",
+    "environment/ (except generated adapter files)"
+  ],
+  "schema_version": 1,
+  "source": {
+    "commit": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
+    "repository": "harbor-framework/terminal-bench-2",
+    "tree_sha256": "b0a4abb6db86613335f9387caaf60a971c51ef333b5e7c7dd970ec9aa4aaa609"
+  },
+  "status": "ready",
+  "task_id": "qemu-startup"
+}

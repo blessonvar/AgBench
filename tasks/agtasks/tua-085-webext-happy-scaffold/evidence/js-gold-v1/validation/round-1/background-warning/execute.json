@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "92efafe89dac4e28f2c47ce89e48576b40959e442737a8b0e401e8e93fa6f9c2",
+    "bash",
+    "/tests/test.sh"
+  ],
+  "started_at": "2026-09-09T17:44:27.483061+00:00",
+  "finished_at": "2026-09-09T17:44:31.623202+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 4.140165236778557
+}

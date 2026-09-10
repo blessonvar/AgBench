@@ -1,0 +1,65 @@
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  111.1kB
+Step 1/17 : FROM node:24-bookworm-slim AS effbench_mcp_builder
+ ---> ba849c60be29
+Step 2/17 : WORKDIR /opt/effbench/workload-mcp
+ ---> Using cache
+ ---> d250422bcb43
+Step 3/17 : COPY .effbench-mcp/package.json .effbench-mcp/pnpm-lock.yaml .effbench-mcp/pnpm-workspace.yaml ./
+ ---> Using cache
+ ---> 80327720482e
+Step 4/17 : RUN corepack enable && pnpm install --frozen-lockfile
+ ---> Using cache
+ ---> 68484e663fc0
+Step 5/17 : COPY .effbench-mcp/tsconfig.json ./
+ ---> Using cache
+ ---> 08ddb4adaeb1
+Step 6/17 : COPY .effbench-mcp/src ./src
+ ---> Using cache
+ ---> ded6d1e3f090
+Step 7/17 : RUN pnpm build && pnpm prune --prod
+ ---> Using cache
+ ---> 3736b4b5d65c
+Step 8/17 : FROM python:3.11-slim-bookworm
+ ---> 0bee7276f83e
+Step 9/17 : WORKDIR /app
+ ---> Using cache
+ ---> 5dd606323e3a
+Step 10/17 : RUN apt-get update && apt-get install -y --no-install-recommends     curl     && rm -rf /var/lib/apt/lists/*
+ ---> Using cache
+ ---> bb50f00e4710
+Step 11/17 : COPY workspace/ /app/files/
+ ---> Using cache
+ ---> 5fecb4792b79
+Step 12/17 : COPY requirements.lock assets.json preflight.py /opt/effbench/input-check/
+ ---> 6e241ff06dcf
+Step 13/17 : RUN python3 -m pip install --no-cache-dir --only-binary=:all: --require-hashes         -r /opt/effbench/input-check/requirements.lock     && python3 /opt/effbench/input-check/preflight.py         > /opt/effbench/input-check/result.json
+ ---> Running in ba9a317b0c04
+Collecting pillow==12.3.0 (from -r /opt/effbench/input-check/requirements.lock (line 3))
+  Downloading pillow-12.3.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.9/6.9 MB 28.1 MB/s eta 0:00:00
+Installing collected packages: pillow
+Successfully installed pillow-12.3.0
+[91mWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+[0m[91m
+[notice] A new release of pip is available: 24.0 -> 26.2.1
+[notice] To update, run: pip install --upgrade pip
+[0m ---> Removed intermediate container ba9a317b0c04
+ ---> 9926ce951790
+Step 14/17 : COPY --from=effbench_mcp_builder /usr/local/bin/node /usr/local/bin/node
+ ---> 1c291fe21baa
+Step 15/17 : COPY --from=effbench_mcp_builder /opt/effbench/workload-mcp /opt/effbench/workload-mcp
+ ---> eb9da96069c0
+Step 16/17 : ENV EFFBENCH_WORKSPACE_ROOT=/app
+ ---> Running in 0d4072badd76
+ ---> Removed intermediate container 0d4072badd76
+ ---> d00762e028ef
+Step 17/17 : CMD ["sleep", "infinity"]
+ ---> Running in 6cabd088c565
+ ---> Removed intermediate container 6cabd088c565
+ ---> d59f46ce8f03
+Successfully built d59f46ce8f03
+Successfully tagged effbench-validation/gaia-6359a0b1:20260908t220500-o42igc

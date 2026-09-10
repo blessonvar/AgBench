@@ -1,0 +1,13 @@
+packages:
+  - agents/*
+  - agents/*/mcp
+  - runtime/*
+  - mcp/pi-extension
+
+catalog:
+  "@earendil-works/pi-coding-agent": 0.84.1
+
+allowBuilds:
+  "@google/genai": false
+  esbuild: true
+  protobufjs: false

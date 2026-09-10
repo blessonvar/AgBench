@@ -1,0 +1,64 @@
+name: agbench-llm
+
+services:
+  llm:
+    image: agbench/llama-cpp:0b5be7e4-cuda12.8.1-sm120
+    build:
+      context: https://github.com/ggml-org/llama.cpp.git#0b5be7e4a25862bc2777d0c47eae18788a8c963a
+      dockerfile: .devops/cuda.Dockerfile
+      target: server
+      args:
+        CUDA_VERSION: 12.8.1
+        CUDA_DOCKER_ARCH: "${CUDA_DOCKER_ARCH:-120}"
+        APP_VERSION: b10703
+        APP_REVISION: 0b5be7e4a25862bc2777d0c47eae18788a8c963a
+    container_name: agbench-llm
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 2m
+    gpus: all
+    ports:
+      - "127.0.0.1:${LLAMA_PORT:-8080}:8080"
+    volumes:
+      - type: bind
+        source: ${LLAMA_MODEL_ROOT:?Set LLAMA_MODEL_ROOT to the model directory}
+        target: /models
+        read_only: true
+      - type: bind
+        source: ./launch.sh
+        target: /opt/agbench/launch.sh
+        read_only: true
+    entrypoint: ["/bin/sh", "/opt/agbench/launch.sh"]
+    environment:
+      LLAMA_MODEL_FILE: "${LLAMA_MODEL_FILE:?Use agbench serving with a model profile}"
+      LLAMA_MODEL_ALIAS: "${LLAMA_MODEL_ALIAS:?Use agbench serving with a model profile}"
+      LLAMA_DRAFT_FILE: "${LLAMA_DRAFT_FILE:-}"
+      LLAMA_DRAFT_MAX: "${LLAMA_DRAFT_MAX:-2}"
+      LLAMA_CTX_SIZE: "${LLAMA_CTX_SIZE:-65536}"
+      LLAMA_PARALLEL: "${LLAMA_PARALLEL:-8}"
+      LLAMA_CACHE_TYPE_K: "${LLAMA_CACHE_TYPE_K:-q8_0}"
+      LLAMA_CACHE_TYPE_V: "${LLAMA_CACHE_TYPE_V:-q8_0}"
+      LLAMA_GPU_LAYERS: "${LLAMA_GPU_LAYERS:-all}"
+      LLAMA_FLASH_ATTN: "${LLAMA_FLASH_ATTN:-on}"
+      LLAMA_BATCH_SIZE: "${LLAMA_BATCH_SIZE:-2048}"
+      LLAMA_UBATCH_SIZE: "${LLAMA_UBATCH_SIZE:-512}"
+      LLAMA_CHAT_TEMPLATE_KWARGS: "${LLAMA_CHAT_TEMPLATE_KWARGS:-}"
+      LLAMA_FIT: "${LLAMA_FIT:-}"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 5m
+    labels:
+      agbench.role: llm-service
+      agbench.metrics_url: http://127.0.0.1:${LLAMA_PORT:-8080}/metrics
+      agbench.component: llm-inference
+      agbench.engine: llama.cpp
+      agbench.engine.revision: 0b5be7e4a25862bc2777d0c47eae18788a8c963a
+      agbench.model: ${LLAMA_MODEL_ALIAS:?Use agbench serving with a model profile}
+    logging:
+      driver: json-file
+      options:
+        max-size: 20m
+        max-file: "3"

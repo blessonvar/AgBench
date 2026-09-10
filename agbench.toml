@@ -1,0 +1,3 @@
+schema_version = 1
+name = "AgBench"
+model_profile = "models/qwen-q6-deepseek-flash.yaml"

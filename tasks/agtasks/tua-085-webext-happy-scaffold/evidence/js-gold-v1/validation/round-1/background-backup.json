@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "docker",
+    "exec",
+    "92efafe89dac4e28f2c47ce89e48576b40959e442737a8b0e401e8e93fa6f9c2",
+    "cp",
+    "/app/happy-extension/background_script.js",
+    "/app/happy-extension/background_script.js.effbench-saved"
+  ],
+  "started_at": "2026-09-09T17:44:26.905662+00:00",
+  "finished_at": "2026-09-09T17:44:27.193834+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.2881912374868989
+}

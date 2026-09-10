@@ -1,0 +1,10 @@
+{
+  "command": [
+    "docker",
+    "image",
+    "inspect",
+    "effbench/tb2-sam-cell-seg:dev"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 0.216
+}

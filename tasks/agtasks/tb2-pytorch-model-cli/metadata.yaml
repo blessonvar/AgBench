@@ -1,0 +1,9 @@
+schema_version: 1
+id: tb2-pytorch-model-cli
+source:
+  benchmark: terminal_bench_2
+  task_id: pytorch-model-cli
+  provenance: import-manifest.json
+category: complex_terminal_problem_solving
+selection_class: mixed_long_horizon
+resource_profile: mixed_long_horizon

@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "docker",
+    "inspect",
+    "--format",
+    "{\"id\":{{json .Id}},\"image\":{{json .Image}},\"labels\":{{json .Config.Labels}},\"state\":{{json .State}},\"networks\":{{json .NetworkSettings.Networks}}}",
+    "d99d9ffa95dbd4f5a84944dd7751b3e0bcc91ce5bb5f11ad24a2636890c488ba"
+  ],
+  "started_at": "2026-09-09T18:24:00.732888+00:00",
+  "finished_at": "2026-09-09T18:24:00.802558+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.06969907786697149,
+  "timeout_seconds": 120,
+  "cwd": "/home/yzh/code/effbench/results/raman-network-validation-20260909-r1"
+}

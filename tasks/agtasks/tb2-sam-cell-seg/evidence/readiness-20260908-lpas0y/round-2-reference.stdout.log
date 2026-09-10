@@ -1,0 +1,57 @@
+Get:1 http://deb.debian.org/debian trixie InRelease [140 kB]
+Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9673 kB]
+Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [4412 B]
+Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [252 kB]
+Fetched 10.2 MB in 6s (1793 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+git is already the newest version (1:2.47.3-0+deb13u1).
+curl is already the newest version (8.14.1-2+deb13u4).
+libgl1 is already the newest version (1.7.0-1+b2).
+0 upgraded, 0 newly installed, 0 to remove and 6 not upgraded.
+Looking in indexes: https://pypi.org/simple, https://download.pytorch.org/whl/cpu
+Collecting git+https://github.com/ChaoningZhang/MobileSAM.git@34bbbfdface3c18e5221aa7de6032d7220c6c6a1
+  Cloning https://github.com/ChaoningZhang/MobileSAM.git (to revision 34bbbfdface3c18e5221aa7de6032d7220c6c6a1) to /tmp/pip-req-build-kv_z1pjy
+  Resolved https://github.com/ChaoningZhang/MobileSAM.git to commit 34bbbfdface3c18e5221aa7de6032d7220c6c6a1
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: torch==2.5.1+cpu in /opt/effbench/verifier/lib/python3.11/site-packages (2.5.1+cpu)
+Requirement already satisfied: torchvision==0.20.1+cpu in /opt/effbench/verifier/lib/python3.11/site-packages (0.20.1+cpu)
+Requirement already satisfied: pandas==2.3.2 in /opt/effbench/verifier/lib/python3.11/site-packages (2.3.2)
+Requirement already satisfied: timm==1.0.19 in /opt/effbench/verifier/lib/python3.11/site-packages (1.0.19)
+Requirement already satisfied: opencv-python==4.12.0.88 in /opt/effbench/verifier/lib/python3.11/site-packages (4.12.0.88)
+Requirement already satisfied: filelock in /opt/effbench/verifier/lib/python3.11/site-packages (from torch==2.5.1+cpu) (3.32.5)
+Requirement already satisfied: typing-extensions>=4.8.0 in /opt/effbench/verifier/lib/python3.11/site-packages (from torch==2.5.1+cpu) (4.16.0)
+Requirement already satisfied: networkx in /opt/effbench/verifier/lib/python3.11/site-packages (from torch==2.5.1+cpu) (3.6.1)
+Requirement already satisfied: jinja2 in /opt/effbench/verifier/lib/python3.11/site-packages (from torch==2.5.1+cpu) (3.1.6)
+Requirement already satisfied: fsspec in /opt/effbench/verifier/lib/python3.11/site-packages (from torch==2.5.1+cpu) (2026.7.0)
+Requirement already satisfied: sympy==1.13.1 in /opt/effbench/verifier/lib/python3.11/site-packages (from torch==2.5.1+cpu) (1.13.1)
+Requirement already satisfied: numpy in /opt/effbench/verifier/lib/python3.11/site-packages (from torchvision==0.20.1+cpu) (2.2.6)
+Requirement already satisfied: pillow!=8.3.*,>=5.3.0 in /opt/effbench/verifier/lib/python3.11/site-packages (from torchvision==0.20.1+cpu) (12.3.0)
+Requirement already satisfied: python-dateutil>=2.8.2 in /opt/effbench/verifier/lib/python3.11/site-packages (from pandas==2.3.2) (2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in /opt/effbench/verifier/lib/python3.11/site-packages (from pandas==2.3.2) (2026.3.post1)
+Requirement already satisfied: tzdata>=2022.7 in /opt/effbench/verifier/lib/python3.11/site-packages (from pandas==2.3.2) (2026.3)
+Requirement already satisfied: pyyaml in /opt/effbench/verifier/lib/python3.11/site-packages (from timm==1.0.19) (6.0.3)
+Requirement already satisfied: huggingface_hub in /opt/effbench/verifier/lib/python3.11/site-packages (from timm==1.0.19) (1.30.0)
+Requirement already satisfied: safetensors in /opt/effbench/verifier/lib/python3.11/site-packages (from timm==1.0.19) (0.8.0)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /opt/effbench/verifier/lib/python3.11/site-packages (from sympy==1.13.1->torch==2.5.1+cpu) (1.3.0)
+Requirement already satisfied: six>=1.5 in /opt/effbench/verifier/lib/python3.11/site-packages (from python-dateutil>=2.8.2->pandas==2.3.2) (1.17.0)
+Requirement already satisfied: click<9.0.0,>=8.4.2 in /opt/effbench/verifier/lib/python3.11/site-packages (from huggingface_hub->timm==1.0.19) (8.5.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.5.2 in /opt/effbench/verifier/lib/python3.11/site-packages (from huggingface_hub->timm==1.0.19) (1.6.0)
+Requirement already satisfied: httpx<1,>=0.23.0 in /opt/effbench/verifier/lib/python3.11/site-packages (from huggingface_hub->timm==1.0.19) (0.28.1)
+Requirement already satisfied: packaging>=20.9 in /opt/effbench/verifier/lib/python3.11/site-packages (from huggingface_hub->timm==1.0.19) (26.3)
+Requirement already satisfied: tqdm>=4.42.1 in /opt/effbench/verifier/lib/python3.11/site-packages (from huggingface_hub->timm==1.0.19) (4.70.0)
+Requirement already satisfied: anyio in /opt/effbench/verifier/lib/python3.11/site-packages (from httpx<1,>=0.23.0->huggingface_hub->timm==1.0.19) (4.15.1)
+Requirement already satisfied: certifi in /opt/effbench/verifier/lib/python3.11/site-packages (from httpx<1,>=0.23.0->huggingface_hub->timm==1.0.19) (2026.7.22)
+Requirement already satisfied: httpcore==1.* in /opt/effbench/verifier/lib/python3.11/site-packages (from httpx<1,>=0.23.0->huggingface_hub->timm==1.0.19) (1.0.9)
+Requirement already satisfied: idna in /opt/effbench/verifier/lib/python3.11/site-packages (from httpx<1,>=0.23.0->huggingface_hub->timm==1.0.19) (3.19)
+Requirement already satisfied: h11>=0.16 in /opt/effbench/verifier/lib/python3.11/site-packages (from httpcore==1.*->httpx<1,>=0.23.0->huggingface_hub->timm==1.0.19) (0.16.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /opt/effbench/verifier/lib/python3.11/site-packages (from jinja2->torch==2.5.1+cpu) (3.0.3)

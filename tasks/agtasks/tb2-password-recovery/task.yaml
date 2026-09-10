@@ -1,0 +1,14 @@
+schema_version: 2
+id: tb2-password-recovery
+instruction: instruction.md
+environments:
+  workspace:
+    description: Pinned Terminal-Bench 2 password-recovery environment at /app.
+    build:
+      context: environment
+      dockerfile: Dockerfile.agbench
+    image: agbench/tb2-password-recovery:dev
+    network: none
+    workspace: /app
+verifier:
+  node: workspace

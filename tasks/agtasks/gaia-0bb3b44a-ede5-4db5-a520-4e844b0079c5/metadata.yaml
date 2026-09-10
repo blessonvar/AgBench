@@ -1,0 +1,9 @@
+schema_version: 1
+id: gaia-0bb3b44a-ede5-4db5-a520-4e844b0079c5
+source:
+  benchmark: gaia
+  task_id: 0bb3b44a-ede5-4db5-a520-4e844b0079c5
+  provenance: import-manifest.json
+category: calculation_tool_use
+selection_class: calculation
+resource_profile: null

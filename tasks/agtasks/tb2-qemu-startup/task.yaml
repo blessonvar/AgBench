@@ -1,0 +1,14 @@
+schema_version: 2
+id: tb2-qemu-startup
+instruction: instruction.md
+environments:
+  workspace:
+    description: Pinned Terminal-Bench 2 qemu-startup environment at /app.
+    build:
+      context: environment
+      dockerfile: Dockerfile.agbench
+    image: agbench/tb2-qemu-startup:dev
+    network: none
+    workspace: /app
+verifier:
+  node: workspace

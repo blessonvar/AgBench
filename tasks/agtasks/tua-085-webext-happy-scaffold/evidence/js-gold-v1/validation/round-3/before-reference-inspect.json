@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "docker",
+    "inspect",
+    "--format",
+    "{\"id\":{{json .Id}},\"image\":{{json .Image}},\"labels\":{{json .Config.Labels}},\"state\":{{json .State}},\"networks\":{{json .NetworkSettings.Networks}}}",
+    "e917df3f10aed27128adb973004a9aa395c0f089945504db7229904e391c56b5"
+  ],
+  "started_at": "2026-09-09T17:45:06.580920+00:00",
+  "finished_at": "2026-09-09T17:45:06.647571+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.06667603924870491
+}

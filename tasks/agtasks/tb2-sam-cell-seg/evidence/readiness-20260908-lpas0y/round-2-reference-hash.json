@@ -1,0 +1,12 @@
+{
+  "command": [
+    "docker",
+    "exec",
+    "effbench-sam-ready-lpas0y-2",
+    "sha256sum",
+    "/solution/solve.sh",
+    "/app/instruction.md"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 0.317
+}

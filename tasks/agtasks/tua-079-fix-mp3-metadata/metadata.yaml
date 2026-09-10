@@ -1,0 +1,9 @@
+schema_version: 1
+id: tua-079-fix-mp3-metadata
+source:
+  benchmark: tua_bench
+  task_id: 079-fix-mp3-metadata
+  provenance: import-manifest.json
+category: multimedia_processing
+selection_class: multimedia_design
+resource_profile: null
