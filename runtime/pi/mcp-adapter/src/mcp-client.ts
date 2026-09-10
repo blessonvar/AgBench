@@ -12,7 +12,7 @@ import type {
 
 
 const GATEWAY_BRIDGE =
-	"/opt/agbench/mcp/pi-extension/gateway-stdio.mjs";
+	"/opt/agbench/runtime/pi/mcp-adapter/gateway-stdio.mjs";
 
 /** An initialized task environment MCP connection. */
 export interface McpNodeConnection {

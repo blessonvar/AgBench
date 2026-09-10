@@ -22,11 +22,10 @@ test("assignment preserves explicit task nodes and accepts empty incremental con
     assert.equal(validateAssignment({ ...value, input_refs: [{ ...reference, path: "/workspace/./result.txt" }] }, nodes).input_refs[0].path, reference.path);
 });
 
-test("protocol rejects old Worker fields,missing fields,whitespace goals and oversized context", () => {
+test("protocol rejects old Worker fields,missing fields,whitespace goals", () => {
     for (const value of [
         { ...assignment(), write: true }, { ...assignment(), dependencies: [] },
         { goal: "Goal only" }, { ...assignment(), goal: "   " },
-        { ...assignment(), instructions: "x".repeat(16001) },
         { ...assignment(), input_refs: [{ path: reference.path }] },
     ]) assert.throws(() => validateAssignment(value, nodes));
 });
@@ -51,13 +50,11 @@ test("all handoff statuses support observation-only reports without inventing ar
     }
 });
 
-test("reports require exact compact structure without coercion or copied large output", () => {
+test("reports require exact compact structure without coercion", () => {
     for (const value of [
         { ...report(), status: "success" }, { ...report(), status: { toString: () => "completed" } },
         { ...report(), result: "Legacy protocol" }, { ...report(), summary: " " },
         { ...report(), unresolved: "Issue" }, { ...report(), unresolved: [" "] },
-        { ...report(), evidence: Array(33).fill(reference) },
-        { ...report(), unresolved: Array(16).fill("x".repeat(1100)) },
     ]) assert.throws(() => validateStageReport(value, nodes));
 });
 
@@ -89,19 +86,10 @@ test("task node identities come from the current validated runtime configuration
 });
 
 
-test("report string limits remain enforced at execution despite grammar-friendly tool declarations", () => {
-    for (const [field, limit] of [["summary", 4000], ["unresolved", 2000]] as const) {
-        const value = (length: number) => ({ ...report(), [field]: field === "summary" ? "x".repeat(length) : ["x".repeat(length)] });
-        assert.doesNotThrow(() => validateStageReport(value(limit), nodes));
-        assert.throws(() => validateStageReport(value(limit + 1), nodes));
-    }
-    const knownNodes = new Set(["n".repeat(128), "n".repeat(129)]);
-    for (const validate of [validateAssignment, validateStageReport]) {
-        const value = (node: string, path: string) => validate === validateAssignment
-            ? { ...assignment(), input_refs: [{ node, path }] }
-            : { ...report(), artifacts: [{ node, path }] };
-        assert.doesNotThrow(() => validate(value("n".repeat(128), "/" + "a".repeat(4095)), knownNodes));
-        assert.throws(() => validate(value("n".repeat(129), reference.path), knownNodes));
-        assert.throws(() => validate(value("n".repeat(128), "/" + "a".repeat(4096)), knownNodes));
-    }
+test("message size guidance does not reject long assignments or stage handoffs", () => {
+    const input = { ...assignment(), goal: "x".repeat(4001), instructions: "x".repeat(24001), input_refs: Array(33).fill(reference) };
+    assert.deepEqual(validateAssignment(input, nodes), input);
+    const output = { ...report(), summary: "x".repeat(16001), evidence: Array(33).fill(reference), unresolved: Array(17).fill("x".repeat(2001)) };
+    assert.deepEqual(validateStageReport(output, nodes), output);
+    assert.deepEqual(stageReportFromEvent(event({ type: STAGE_REPORT_TYPE, schema_version: 1, report: output }), nodes), output);
 });

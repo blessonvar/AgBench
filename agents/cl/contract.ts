@@ -1,8 +1,8 @@
 import { Type, type Static } from "typebox";
 import { posix } from "node:path";
-import { loadMcpRuntimeConfig } from "../../mcp/pi-extension/src/node-config.ts";
+import { loadMcpRuntimeConfig } from "../../runtime/pi/mcp-adapter/src/node-config.ts";
 
-// Keep string caps in validators and descriptions: bounded strings expand llama.cpp tool grammars excessively.
+// Message size is guidance; validators enforce structure and task references.
 const ArtifactReference = Type.Object({
     node: Type.String({ minLength: 1, description: "Node ID in the current task environment, at most 128 characters." }),
     path: Type.String({ minLength: 1, description: "Absolute POSIX path to a file or directory inside the referenced node, at most 4096 characters." }),
@@ -10,19 +10,19 @@ const ArtifactReference = Type.Object({
 
 /** Complete execution stage assigned by Cloud; file contents are read from references as needed. */
 export const ExecuteLocalParameters = Type.Object({
-    goal: Type.String({ minLength: 1, maxLength: 4000, description: "Concrete goal to accomplish in this stage." }),
-    input_refs: Type.Array(ArtifactReference, { maxItems: 32, description: "Node/path references to input files; use an empty array when there are none." }),
-    instructions: Type.String({ maxLength: 16000, description: "Necessary incremental context and execution constraints; do not copy the full history or file contents." }),
-    output_contract: Type.String({ minLength: 1, maxLength: 4000, description: "Stage acceptance criteria, permitted modification scope, and delivery paths." }),
+    goal: Type.String({ minLength: 1, description: "Concrete goal to accomplish in this stage." }),
+    input_refs: Type.Array(ArtifactReference, { description: "Node/path references to input files; use an empty array when there are none." }),
+    instructions: Type.String({ description: "Necessary incremental context and execution constraints; do not copy the full history or file contents." }),
+    output_contract: Type.String({ minLength: 1, description: "Stage acceptance criteria, permitted modification scope, and delivery paths." }),
 }, { additionalProperties: false });
 
 /** Compact report explicitly returning control from Local; completed refers only to the current stage. */
 export const StageReportParameters = Type.Object({
     status: Type.Union([Type.Literal("completed"), Type.Literal("blocked"), Type.Literal("needs_decision")]),
     summary: Type.String({ minLength: 1, description: "Brief results and check conclusions, at most 4000 characters; do not copy full output or logs." }),
-    artifacts: Type.Array(ArtifactReference, { maxItems: 32, description: "References to deliverables written directly to the task filesystem." }),
-    evidence: Type.Array(ArtifactReference, { maxItems: 32, description: "References to files containing detailed check results or execution records." }),
-    unresolved: Type.Array(Type.String({ minLength: 1, description: "Unresolved item, at most 2000 characters." }), { maxItems: 16 }),
+    artifacts: Type.Array(ArtifactReference, { description: "References to deliverables written directly to the task filesystem." }),
+    evidence: Type.Array(ArtifactReference, { description: "References to files containing detailed check results or execution records." }),
+    unresolved: Type.Array(Type.String({ minLength: 1, description: "Unresolved item, at most 2000 characters." })),
 }, { additionalProperties: false });
 
 /** File reference within a task node; does not imply that the file exists or its contents have been verified. */
@@ -42,17 +42,17 @@ function record(value: unknown, fields: readonly string[], label: string): Recor
     return result;
 }
 
-function text(value: unknown, label: string, maximum: number, allowEmpty = false): string {
-    if (typeof value !== "string" || value.length > maximum || (!allowEmpty && !value.trim())) throw new Error(`Invalid ${label}.`);
+function text(value: unknown, label: string, allowEmpty = false): string {
+    if (typeof value !== "string" || (!allowEmpty && !value.trim())) throw new Error(`Invalid ${label}.`);
     return value;
 }
 
 function refs(value: unknown, nodeIds: ReadonlySet<string>, label: string): ArtifactRef[] {
-    if (!Array.isArray(value) || value.length > 32) throw new Error(`Invalid ${label}: expected at most 32 references.`);
+    if (!Array.isArray(value)) throw new Error(`Invalid ${label}: expected an array of references.`);
     return value.map((item, index) => {
         const ref = record(item, ["node", "path"], `${label}[${index}]`);
-        const node = text(ref.node, "reference node", 128);
-        const path = text(ref.path, "reference path", 4096);
+        const node = text(ref.node, "reference node");
+        const path = text(ref.path, "reference path");
         if (!nodeIds.has(node)) throw new Error(`Unknown task node: ${node}`);
         if (!posix.isAbsolute(path) || path.includes("\\") || /[\u0000-\u001f\u007f]/.test(path)
             || path.split("/").includes("..")) throw new Error("Reference path must be an absolute POSIX path without parent traversal.");
@@ -73,10 +73,10 @@ function refs(value: unknown, nodeIds: ReadonlySet<string>, label: string): Arti
 export function validateAssignment(value: unknown, nodeIds: ReadonlySet<string>): Assignment {
     const item = record(value, ["goal", "input_refs", "instructions", "output_contract"], "execute_local assignment");
     return {
-        goal: text(item.goal, "goal", 4000),
+        goal: text(item.goal, "goal"),
         input_refs: refs(item.input_refs, nodeIds, "input_refs"),
-        instructions: text(item.instructions, "instructions", 16000, true),
-        output_contract: text(item.output_contract, "output_contract", 4000),
+        instructions: text(item.instructions, "instructions", true),
+        output_contract: text(item.output_contract, "output_contract"),
     };
 }
 
@@ -84,20 +84,19 @@ export function validateAssignment(value: unknown, nodeIds: ReadonlySet<string>)
  * @param value Unvalidated report_stage arguments or transport report.
  * @param nodeIds Public node IDs for this task.
  * @returns Validated report; artifacts/evidence may be empty, and Cloud checks their contents as needed.
- * @throws Throws Error for invalid fields, lengths, nodes, or paths.
+ * @throws Throws Error for invalid fields, nodes, or paths.
  */
 export function validateStageReport(value: unknown, nodeIds: ReadonlySet<string>): StageReport {
     const item = record(value, ["status", "summary", "artifacts", "evidence", "unresolved"], "stage report");
     if (typeof item.status !== "string" || !["completed", "blocked", "needs_decision"].includes(item.status)) throw new Error("Invalid stage report status.");
-    if (!Array.isArray(item.unresolved) || item.unresolved.length > 16) throw new Error("Invalid unresolved: expected at most 16 items.");
+    if (!Array.isArray(item.unresolved)) throw new Error("Invalid unresolved: expected an array.");
     const report: StageReport = {
         status: item.status as StageReport["status"],
-        summary: text(item.summary, "summary", 4000),
+        summary: text(item.summary, "summary"),
         artifacts: refs(item.artifacts, nodeIds, "artifacts"),
         evidence: refs(item.evidence, nodeIds, "evidence"),
-        unresolved: item.unresolved.map((entry) => text(entry, "unresolved item", 2000)),
+        unresolved: item.unresolved.map((entry) => text(entry, "unresolved item")),
     };
-    if (JSON.stringify(report).length > 16000) throw new Error("Stage report exceeds 16000 characters; keep detailed evidence in files.");
     return report;
 }
 

@@ -46,3 +46,6 @@ MCP Dockerfile COPY/filter paths 和 measurement policy ID,即可独立演进,�
 `proposal_ready` 只表示候选方案已经交付,不表示通过任务检查或 Verifier.
 协议说明见 [Local Executor And Cloud Specialist](prompts/README.md),真实 Pi 测试见
 [LC Integration Tests](../../tests/integration/agents/lc/README.md).
+
+消息长度和 evidence/observation/action 数量仅由 prompts 引导,不设 Schema 或 runtime 上限.
+artifact 数量,文件名长度和内容大小同样仅由 prompts 引导.仍校验结构,node/path boundary,ASCII basename,重复文件名及 byte/hash receipts;实际写入受文件系统和可用资源约束.

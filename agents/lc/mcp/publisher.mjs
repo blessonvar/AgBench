@@ -1,14 +1,11 @@
-/** Publish bounded Cloud proposals in task-local storage without granting arbitrary writes. */
+/** Publish Cloud proposals in task-local storage without granting arbitrary writes. */
 import { createHash } from "node:crypto";
 import { constants } from "node:fs";
 import { mkdtemp, open, realpath, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { isAbsolute, join, relative } from "node:path";
 
-const MAX_FILES = 16;
-const MAX_FILE_BYTES = 1024 * 1024;
-const MAX_TOTAL_BYTES = 4 * MAX_FILE_BYTES;
-const SAFE_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
+const SAFE_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 
 /**
  * Create the LC internal publisher. Files outlive the MCP connection and remain until task cleanup.
@@ -18,17 +15,17 @@ const SAFE_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
 export function createArtifactPublisher(workspaceRoot) {
   return {
     name: "publish_help_artifacts",
-    description: "Internal LC artifact publication. Store bounded proposal files in task-local temporary storage; never select or overwrite task output paths.",
+    description: "Internal LC artifact publication. Store proposal files in task-local temporary storage; never select or overwrite task output paths.",
     parameters: {
       type: "object", additionalProperties: false, required: ["files"],
       properties: {
         files: {
-          type: "array", minItems: 1, maxItems: MAX_FILES,
+          type: "array", minItems: 1,
           items: {
             type: "object", additionalProperties: false, required: ["name", "content"],
             properties: {
-              name: { type: "string", minLength: 1, maxLength: 128, pattern: SAFE_NAME.source },
-              content: { type: "string", maxLength: MAX_FILE_BYTES },
+              name: { type: "string", minLength: 1, pattern: SAFE_NAME.source },
+              content: { type: "string" },
             },
           },
         },
@@ -71,17 +68,16 @@ function validateFiles(args) {
   if (!args || typeof args !== "object" || Array.isArray(args) || Object.keys(args).some(key => key !== "files")) {
     throw new Error("Expected an object containing only files");
   }
-  if (!Array.isArray(args.files) || args.files.length < 1 || args.files.length > MAX_FILES) {
-    throw new Error(`Expected between 1 and ${MAX_FILES} artifact files`);
+  if (!Array.isArray(args.files) || args.files.length < 1) {
+    throw new Error("Expected at least one artifact file");
   }
   const names = new Set();
-  let total = 0;
   return args.files.map(file => {
     if (!file || typeof file !== "object" || Array.isArray(file) || Object.keys(file).some(key => key !== "name" && key !== "content")) {
       throw new Error("Each artifact must contain only name and content");
     }
     if (typeof file.name !== "string" || !SAFE_NAME.test(file.name)) {
-      throw new Error("Artifact name must be a safe ASCII basename of 1 to 128 characters");
+      throw new Error("Artifact name must be a safe ASCII basename with a leading letter or digit");
     }
     if (names.has(file.name)) throw new Error(`Duplicate artifact name: ${file.name}`);
     names.add(file.name);
@@ -89,9 +85,6 @@ function validateFiles(args) {
       throw new Error("Artifact content must be well-formed UTF-8 text");
     }
     const content = Buffer.from(file.content, "utf8");
-    if (content.length > MAX_FILE_BYTES) throw new Error(`Artifact exceeds ${MAX_FILE_BYTES} UTF-8 bytes`);
-    total += content.length;
-    if (total > MAX_TOTAL_BYTES) throw new Error(`Artifacts exceed ${MAX_TOTAL_BYTES} total UTF-8 bytes`);
     return { name: file.name, content };
   });
 }

@@ -8,5 +8,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["src/**/*.ts", "tests/**/*.ts", "../../tests/unit/agbench/mcp/**/*.mts"]
+  "include": ["src/**/*.ts", "tests/**/*.ts", "../../../tests/unit/agbench/mcp/**/*.mts"]
 }

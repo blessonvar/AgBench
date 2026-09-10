@@ -13,7 +13,7 @@ Runner 执行任务,调用任务自带 Verifier,保存 reward,events,tokens,timi
 | `tasks/` | task declarations,instructions,environment images 和 Verifiers |
 | `models/` | local/cloud model profiles,由 `agbench.toml` 统一选择 |
 | `benchmarks/` | 正式 panel manifest |
-| `mcp/pi-extension/` | Pi 到 Host MCP gateway 的 tool adapter |
+| `runtime/pi/mcp-adapter/` | Pi 到 Host MCP gateway 的 tool adapter |
 | `services/llama-cpp/` | CUDA 和 Vulkan 模型服务构建配置 |
 | `tests/` | Unit,Contract 和真实边界 Integration Tests |
 | `docs/` | 配置和 artifact contract |

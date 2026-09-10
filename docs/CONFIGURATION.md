@@ -77,8 +77,8 @@ Cloud credential 仍单独通过 Host environment 或 `uv run --env-file .env` �
 ## Device Variables
 
 - `LLAMA_MODEL_ROOT`:模型目录,示例值为 `.data/models`;相对路径按项目根目录解析,也支持绝对路径.代码没有回退值.只读挂载为 `/models`.
-- `LLAMA_CTX_SIZE`:shared KV pool capacity;独立于 profile 中每个 Agent 的 context limit.
-- `LLAMA_PARALLEL`:slots,未设置时 CUDA=8,Vulkan=64.
+- `LLAMA_CTX_SIZE`:shared KV pool capacity;未设置时 CUDA=65536,Vulkan=524288 (8 * 65536).独立于 profile 中每个 Agent 的 context limit.设备文件中的显式值覆盖 backend 默认值.
+- `LLAMA_PARALLEL`:slots,两个 backend 未设置时均为 8.
 - `LLAMA_CACHE_TYPE_K`,`LLAMA_CACHE_TYPE_V`:KV precision,默认 q8_0.
 - `LLAMA_BATCH_SIZE`,`LLAMA_UBATCH_SIZE`,`LLAMA_GPU_LAYERS`,`LLAMA_FLASH_ATTN`,`LLAMA_FIT`:serving 执行参数.
 - `LLAMA_PORT`,`LOCAL_LLM_BASE_URL`:Host port 与 Agent endpoint;endpoint 可省略,默认从 port 推导;远端服务才需要显式设置.

@@ -3,10 +3,10 @@ import test from "node:test";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { Client } from "../../../../mcp/pi-extension/node_modules/@modelcontextprotocol/sdk/dist/esm/client/index.js";
-import registerMcpTools from "../../../../mcp/pi-extension/src/extension.js";
+import { Client } from "../../../../runtime/pi/mcp-adapter/node_modules/@modelcontextprotocol/sdk/dist/esm/client/index.js";
+import registerMcpTools from "../../../../runtime/pi/mcp-adapter/src/extension.js";
 import { executionRequestOptions, mapToolContent } from
-	"../../../../mcp/pi-extension/src/tool-execution.js";
+	"../../../../runtime/pi/mcp-adapter/src/tool-execution.js";
 
 test("explicit bash timeout outlives execution and does not inherit SDK 60s", () => {
 	assert.equal(executionRequestOptions("bash", { timeout: 90 }).timeout, 95000);

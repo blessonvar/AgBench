@@ -18,7 +18,7 @@
 - Private Verifier cache:11 个 TUA 的 29 个 assets 和 CLI MNIST test split 固定在私有 tests,
   仅替换检索层;缺失/损坏先报 infrastructure error,不生成 task reward=0.
 
-实现入口见[MCP Adapter](../mcp/pi-extension/README.md),[Runner](../runner/README.md),
+实现入口见[MCP Adapter](../runtime/pi/mcp-adapter/README.md),[Runner](../runner/README.md),
 各 workload 的 README,`import-manifest.json`和环境asset manifests.
 Local Revisions (Effbench source: `research/workload_panel/local-revisions.json`)固定可重放的源码hash,
 fresh import必须匹配原始source digest,且不能继承旧revision的ready状态.

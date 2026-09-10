@@ -8,8 +8,8 @@
 node --experimental-strip-types --test tests/unit/agbench/agents/cl/*.test.mts
 ```
 
-- `protocol.test.mts`: assignment/report 的 exact fields,compact limits,显式 node/path references,
-  private Verifier 路径拒绝与仅接收可信 tool result marker 的边界;模型 Schema 简化后仍严格执行字符串长度上限.
+- `protocol.test.mts`: assignment/report 的 exact fields,消息大小仅为指导,显式 node/path references,
+  private Verifier 路径拒绝与仅接收可信 tool result marker 的边界;长消息和超过建议数量的引用仍可通过交接.
 - `executor.test.mts`: 七个环境工具加 `report_stage` 的权限,禁止递归,完整阶段交接,
   下一阶段 guard 重置与混合 report batch 在任何副作用前整体拒绝.
 

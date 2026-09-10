@@ -18,7 +18,7 @@ from agbench_runner.workload import BuildConfig, EnvironmentNode, Workload, Veri
 
 IMAGE = os.environ.get("AGBENCH_TEST_MCP_GATEWAY_IMAGE")
 ROOT = Path(__file__).parents[4]
-BRIDGE = ROOT / "mcp/pi-extension/gateway-stdio.mjs"
+BRIDGE = ROOT / "runtime/pi/mcp-adapter/gateway-stdio.mjs"
 
 
 async def _request(process, document):

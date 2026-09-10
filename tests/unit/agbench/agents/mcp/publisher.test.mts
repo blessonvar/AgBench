@@ -51,17 +51,14 @@ test("LC publisher preserves UTF-8 bytes and hashes without changing task output
   assert.equal(await readFile(artifact.path, "utf8"), content);
 });
 
-test("LC publisher rejects invalid names, duplicates, malformed text and byte limits before writing", async t => {
+test("LC publisher rejects invalid names, duplicates, malformed text before writing", async t => {
   const { publisher, storage } = await fixture(t);
-  for (const name of ["", ".", "..", ".hidden", "../escape", "/absolute", "a/b", "a\\b", "a\u0000b", "a".repeat(129)]) {
+  for (const name of ["", ".", "..", ".hidden", "../escape", "/absolute", "a/b", "a\\b", "a\u0000b"]) {
     await assert.rejects(publish(publisher, [{ name, content: "text" }]), /safe ASCII basename/);
   }
-  await assert.rejects(publish(publisher, []), /between 1 and 16/);
-  await assert.rejects(publish(publisher, Array.from({ length: 17 }, (_, i) => ({ name: `a${i}`, content: "" }))), /between 1 and 16/);
+  await assert.rejects(publish(publisher, []), /at least one/);
   await assert.rejects(publish(publisher, [{ name: "same", content: "a" }, { name: "same", content: "b" }]), /Duplicate/);
   await assert.rejects(publish(publisher, [{ name: "bad", content: "\ud800" }]), /well-formed UTF-8/);
-  await assert.rejects(publish(publisher, [{ name: "large", content: "\u03bb".repeat(524289) }]), /1048576 UTF-8 bytes/);
-  await assert.rejects(publish(publisher, Array.from({ length: 5 }, (_, i) => ({ name: `a${i}`, content: "x".repeat(1024 * 1024) }))), /4194304 total UTF-8 bytes/);
   await assert.rejects(publisher.execute("test", { files: [{ name: "a", content: "", path: "/output.txt" }] }), /only name and content/);
   await assert.rejects(publisher.execute("test", { files: [{ name: "a", content: "" }], directory: "/workspace" }), /only files/);
   assert.deepEqual(await readdir(storage), []);
@@ -114,4 +111,20 @@ test("LC MCP publications survive disconnect and can be read through a new serve
     assert.equal(text(await second.callTool({ name: "read", arguments: { path } })), "exact published bytes\n");
     assert.deepEqual(await readdir(workspace), []);
   } finally { await second.close(); }
+});
+
+
+test("LC publisher accepts artifacts beyond former quotas and preserves exact receipts", async t => {
+  const { publisher } = await fixture(t);
+  const files = Array.from({ length: 17 }, (_, i) => ({
+    name: i === 0 ? "a".repeat(129) : `part-${i}`,
+    content: i < 4 ? "x".repeat(1048577) : "small",
+  }));
+  const artifacts = await publish(publisher, files);
+  assert.equal(artifacts.length, files.length);
+  for (const [i, artifact] of artifacts.entries()) {
+    assert.equal(artifact.bytes, Buffer.byteLength(files[i].content));
+    assert.equal(artifact.sha256, createHash("sha256").update(files[i].content).digest("hex"));
+    assert.equal(await readFile(artifact.path, "utf8"), files[i].content);
+  }
 });

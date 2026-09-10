@@ -334,7 +334,7 @@ def main(argv: list[str] | None = None) -> int:
             )
             benchmark_extension = (
                 repository_root
-                / "mcp/pi-extension/src/extension.ts"
+                / "runtime/pi/mcp-adapter/src/extension.ts"
             )
 
             result = asyncio.run(

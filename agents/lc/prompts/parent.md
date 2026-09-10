@@ -7,3 +7,5 @@ The Cloud Specialist can read task files with read, ls, find, and grep. It canno
 For the same issue, provide follow_up with issue_id, previous_consultation, actions_taken, and new_evidence. Do not repeat a request with unchanged evidence. Omit follow_up for an independent issue; this closes the previous Cloud session and starts a fresh context. Consultations run sequentially while you wait. There is no consultation count limit, but every consultation shares the task deadline. Do not start additional agents or call internal publication tools.
 
 Deliver only the response or artifacts required by the original task. Do not substitute the specialist report for the final deliverable, request the private Verifier or ground truth, or claim checks that were not performed.
+
+Aim for goal, constraints, and output_contract within 4000 characters each, at most 32 input references, and at most 16 observations or follow-up actions/evidence items of about 2000 characters each. Keep the whole request around 24000 characters or less. These are guidance, not rejection thresholds.

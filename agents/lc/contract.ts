@@ -1,43 +1,43 @@
 import { Type, type Static } from "typebox";
 import { Check } from "typebox/value";
 import { posix } from "node:path";
-import { loadMcpRuntimeConfig } from "../../mcp/pi-extension/src/node-config.ts";
+import { loadMcpRuntimeConfig } from "../../runtime/pi/mcp-adapter/src/node-config.ts";
 
-const Text = (maximum: number) => Type.String({ minLength: 1, maxLength: maximum, pattern: "\\S" });
-const Reference = Type.Object({ node: Text(128), path: Text(4096) }, { additionalProperties: false });
-const References = Type.Array(Reference, { maxItems: 32 });
-const Notes = Type.Array(Text(2000), { maxItems: 16 });
-const FileName = Type.String({ pattern: "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$", minLength: 1, maxLength: 128 });
-const FileContent = Type.String({ maxLength: 1048576 });
+const Text = () => Type.String({ minLength: 1, pattern: "\\S" });
+const Reference = Type.Object({ node: Text(), path: Text() }, { additionalProperties: false });
+const References = Type.Array(Reference);
+const Notes = Type.Array(Text());
+const FileName = Type.String({ pattern: "^[A-Za-z0-9][A-Za-z0-9._-]*$", minLength: 1 });
+const FileContent = Type.String();
 const Status = Type.Union(["proposal_ready", "needs_evidence", "blocked"].map(value => Type.Literal(value)));
-const ReportFields = { status: Status, summary: Text(4000), evidence: References, next_actions: Notes, unresolved: Notes };
+const ReportFields = { status: Status, summary: Text(), evidence: References, next_actions: Notes, unresolved: Notes };
 
 /** Focused Local help request; follow_up refers only to the currently retained Cloud issue. */
 export const ConsultCloudParameters = Type.Object({
     reason: Type.Union(["difficult_problem", "repeated_failure", "conflicting_evidence", "no_progress", "unresolved_decision"].map(value => Type.Literal(value))),
-    goal: Text(4000), input_refs: References,
+    goal: Text(), input_refs: References,
     observations: Notes,
-    constraints: Type.String({ maxLength: 4000 }), output_contract: Text(4000),
+    constraints: Type.String(), output_contract: Text(),
     follow_up: Type.Optional(Type.Object({
-        issue_id: Text(128), previous_consultation: Text(128),
-        actions_taken: Type.Array(Text(2000), { minItems: 1, maxItems: 16 }),
-        new_evidence: Type.Array(Text(2000), { minItems: 1, maxItems: 16 }),
+        issue_id: Text(), previous_consultation: Text(),
+        actions_taken: Type.Array(Text(), { minItems: 1 }),
+        new_evidence: Type.Array(Text(), { minItems: 1 }),
     }, { additionalProperties: false })),
 }, { additionalProperties: false });
 
 /** Cloud handoff input; file bodies go to task-node storage rather than the Local conversation. */
 export const HelpSubmissionParameters = Type.Object({
     ...ReportFields,
-    artifacts: Type.Array(Type.Object({ node: Text(128), name: FileName, content: FileContent }, { additionalProperties: false }), { maxItems: 16 }),
+    artifacts: Type.Array(Type.Object({ node: Text(), name: FileName, content: FileContent }, { additionalProperties: false })),
 }, { additionalProperties: false });
 
 const HelpReportParameters = Type.Object({
     ...ReportFields,
     artifacts: Type.Array(Type.Object({
-        node: Text(128), path: Text(4096), name: FileName,
-        bytes: Type.Integer({ minimum: 0, maximum: 1048576 }),
+        node: Text(), path: Text(), name: FileName,
+        bytes: Type.Integer({ minimum: 0 }),
         sha256: Type.String({ pattern: "^[a-f0-9]{64}$" }),
-    }, { additionalProperties: false }), { maxItems: 16 }),
+    }, { additionalProperties: false })),
 }, { additionalProperties: false });
 
 /** Validated focused help request, with an optional evidence-bearing follow-up. */
@@ -63,7 +63,6 @@ function validateReference<T extends { node: string; path: string }>(ref: T, nod
 
 function validateReportBase<T extends HelpSubmission | HelpReport>(report: T, nodes: ReadonlySet<string>): T {
     const result = { ...report, evidence: report.evidence.map(ref => validateReference(ref, nodes)) };
-    if (JSON.stringify({ ...result, artifacts: [] }).length > 16000) throw new Error("Help summary exceeds 16000 characters; store detailed results in artifacts.");
     return result;
 }
 
@@ -71,12 +70,11 @@ function validateReportBase<T extends HelpSubmission | HelpReport>(report: T, no
  * @param value Untrusted consult_cloud arguments.
  * @param nodes Public task node identities.
  * @returns A normalized request, without reading files or establishing semantic progress.
- * @throws Error for invalid fields, references, or an oversized assignment.
+ * @throws Error for invalid fields or references.
  */
 export function validateConsultation(value: unknown, nodes: ReadonlySet<string>): Consultation {
     if (!Check(ConsultCloudParameters, value)) throw new Error("Invalid consult_cloud request.");
     const request = { ...value, input_refs: value.input_refs.map(ref => validateReference(ref, nodes)) };
-    if (JSON.stringify(request).length > 24000) throw new Error("Consultation exceeds 24000 characters; use focused evidence and file references.");
     return request;
 }
 
@@ -84,23 +82,18 @@ export function validateConsultation(value: unknown, nodes: ReadonlySet<string>)
  * @param value Untrusted submit_help arguments.
  * @param nodes Public task node identities.
  * @returns Validated submission, preserving candidate file content exactly.
- * @throws Error for invalid fields, nodes, duplicate filenames, or UTF-8 byte limits.
+ * @throws Error for invalid fields, nodes, or duplicate filenames.
  */
 export function validateHelpSubmission(value: unknown, nodes: ReadonlySet<string>): HelpSubmission {
     if (!Check(HelpSubmissionParameters, value)) throw new Error("Invalid submit_help report.");
     const report = validateReportBase(value, nodes);
-    let bytes = 0;
     const names = new Set<string>();
     for (const file of report.artifacts) {
         if (!nodes.has(file.node)) throw new Error(`Unknown task node: ${file.node}`);
         const key = `${file.node}/${file.name}`;
         if (names.has(key)) throw new Error("Duplicate artifact name on one node.");
         names.add(key);
-        const size = Buffer.byteLength(file.content, "utf8");
-        if (size > 1048576) throw new Error("Artifact exceeds 1 MiB of UTF-8 content.");
-        bytes += size;
     }
-    if (bytes > 4194304) throw new Error("Help artifacts exceed 4 MiB of UTF-8 content.");
     return report;
 }
 
@@ -108,7 +101,7 @@ export function validateHelpSubmission(value: unknown, nodes: ReadonlySet<string
  * @param value Untrusted handoff report.
  * @param nodes Public task node identities.
  * @returns Normalized report; receipt syntax does not prove task correctness.
- * @throws Error for invalid fields, paths, duplicate receipts, or oversized reports.
+ * @throws Error for invalid fields, paths, or duplicate receipts.
  */
 export function validateHelpReport(value: unknown, nodes: ReadonlySet<string>): HelpReport {
     if (!Check(HelpReportParameters, value)) throw new Error("Invalid published help report.");
@@ -116,7 +109,6 @@ export function validateHelpReport(value: unknown, nodes: ReadonlySet<string>): 
     report.artifacts = report.artifacts.map(ref => validateReference(ref, nodes));
     const paths = report.artifacts.map(ref => `${ref.node}/${ref.path}`);
     if (new Set(paths).size !== paths.length) throw new Error("Duplicate artifact receipt.");
-    if (JSON.stringify(report).length > 16000) throw new Error("Help report exceeds 16000 characters; shorten the handoff.");
     return report;
 }
 

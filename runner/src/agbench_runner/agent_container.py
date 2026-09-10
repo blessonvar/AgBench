@@ -14,7 +14,7 @@ CONTAINER_MCP_CONFIG = (
     f"{CONTAINER_RUNTIME_DIRECTORY}/mcp-nodes.json"
 )
 CONTAINER_BENCHMARK_EXTENSION = (
-    "/opt/agbench/mcp/pi-extension/src/extension.ts"
+    "/opt/agbench/runtime/pi/mcp-adapter/src/extension.ts"
 )
 CONTAINER_PI_WRAPPER = (
     "/opt/agbench/runtime/pi/container/pi-wrapper.mjs"

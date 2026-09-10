@@ -135,7 +135,7 @@ node_modules/.bin/pi \
   --no-skills \
   --no-prompt-templates \
   --no-builtin-tools \
-  --extension /opt/agbench/mcp/pi-extension/src/extension.ts
+  --extension /opt/agbench/runtime/pi/mcp-adapter/src/extension.ts
 ```
 
 ## Public Entry Points

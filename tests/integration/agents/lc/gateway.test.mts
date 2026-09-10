@@ -40,8 +40,8 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { publishHelpArtifacts } from "/opt/agbench/agents/lc/artifacts.ts";
-import { connectMcpNode } from "/opt/agbench/mcp/pi-extension/src/mcp-client.ts";
-import { loadMcpRuntimeConfigFromEnvironment } from "/opt/agbench/mcp/pi-extension/src/node-config.ts";
+import { connectMcpNode } from "/opt/agbench/runtime/pi/mcp-adapter/src/mcp-client.ts";
+import { loadMcpRuntimeConfigFromEnvironment } from "/opt/agbench/runtime/pi/mcp-adapter/src/node-config.ts";
 export default async function gatewayProbe() {
     assert.equal(process.cwd(), "/opt/agbench");
     const fixture = JSON.parse(readFileSync("/run/lc-gateway/fixture.json", "utf8"));

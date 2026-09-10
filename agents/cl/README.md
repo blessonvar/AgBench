@@ -31,8 +31,8 @@ Cloud 工具为 `read/ls/find/grep/execute_local`;Local 工具为 `read/bash/edi
 环境工具在 task containers 中执行;`execute_local` 和 `report_stage` 属于本 architecture 的协作协议.
 Cloud 一次下发完整阶段,不逐条调度 shell commands.详细产物和 evidence 直接保存在 task filesystem,
 报告只返回简短摘要及 `{node,path}` 引用.Cloud 按需检查原文件,不能仅凭 completed 宣称 task 正确.
-字符串长度上限由 runtime validators 强制执行,在 tool description 中提示;不把这些上限展开为
-模型的 JSON Schema `maxLength`,避免 llama.cpp 的 grammar complexity limit 拒绝整个请求.
+消息长度和引用/条目数量仅由 prompts 引导,Schema 和 runtime 不强制大小上限.
+仍校验字段结构,非空内容,status 和 node/path boundary.
 
 每个 attempt 最多一个 Local process,阶段之间保留对话并启用 Pi auto-compaction;
 这不保证 inference service 保留 KV cache.任何时刻只运行一个 Local stage,不复用其他 attempt 的 session.

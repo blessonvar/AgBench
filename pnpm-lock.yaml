@@ -169,7 +169,7 @@ importers:
         specifier: 1.25.2
         version: 1.25.2(hono@4.13.5)(zod@4.5.2)
 
-  mcp/pi-extension:
+  runtime/pi/mcp-adapter:
     dependencies:
       '@earendil-works/pi-coding-agent':
         specifier: 'catalog:'

@@ -6,7 +6,7 @@ import { Type } from "../../../../../runtime/pi/node_modules/typebox/build/index
 import { createAssistantMessageEventStream } from "../../../../../runtime/pi/node_modules/@earendil-works/pi-ai/dist/index.js";
 import registerCloudSpecialist from "../../../../../agents/lc/specialist.ts";
 import { publishHelpArtifacts } from "../../../../../agents/lc/artifacts.ts";
-import { loadMcpRuntimeConfigFromEnvironment } from "../../../../../mcp/pi-extension/src/node-config.ts";
+import { loadMcpRuntimeConfigFromEnvironment } from "../../../../../runtime/pi/mcp-adapter/src/node-config.ts";
 
 /** Exercise real Pi and task MCP processes with deterministic, offline Cloud responses. */
 export default async function scripted(pi: any): Promise<void> {

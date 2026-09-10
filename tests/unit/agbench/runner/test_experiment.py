@@ -81,8 +81,8 @@ def test_experiment_keeps_slots_filled_and_writes_artifacts(
     monkeypatch.setattr(module, "ResourceCollector", Collector)
     monkeypatch.setattr(module, "load_workload", lambda path: object())
     monkeypatch.setattr(module, "run_attempt", run_attempt)
-    (tmp_path / "mcp/pi-extension/src").mkdir(parents=True)
-    (tmp_path / "mcp/pi-extension/src/extension.ts").write_text(
+    (tmp_path / "runtime/pi/mcp-adapter/src").mkdir(parents=True)
+    (tmp_path / "runtime/pi/mcp-adapter/src/extension.ts").write_text(
         "", encoding="utf-8"
     )
     output = tmp_path / "results"

@@ -124,7 +124,7 @@ nodes/pages都消耗同一预算,不逐层重置.超时后的process cleanup可�
 要求Host与container使用同一Linux kernel的CLOCK_MONOTONIC,不支持独立time namespace.
 `startup_timeout_seconds`写入attempt和experiment metadata,绝对deadline记录在spawn event.
 Agent prompt deadline和Verifier deadline独立计时;startup设置不改变tool execution timeout.
-MCP执行预算和typed content规则见[MCP Adapter](../mcp/pi-extension/README.md#key-invariants).
+MCP执行预算和typed content规则见[MCP Adapter](../runtime/pi/mcp-adapter/README.md#key-invariants).
 部署此contract时必须同时更新Runner并重建Agent images,随后重新创建长期Agent services;
 仅更新Host代码不会改变旧image中的wrapper/extension.
 

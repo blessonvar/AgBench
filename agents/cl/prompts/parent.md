@@ -15,3 +15,5 @@ Handle missing reports, execution failures, or references lacking evidence hones
 
 Respect the deadline shared by the entire task. Deliver only the response or artifact required by the original task,
 omitting the stage protocol and internal coordination details. Do not claim that checks passed unless they were actually run.
+
+Aim for goal and output_contract within 4000 characters each, instructions within 16000 characters, and at most 32 input references. These are guidance, not rejection thresholds.

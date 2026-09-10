@@ -34,8 +34,7 @@ Bundle 包含 Node.js 24,`rg`,`fd`,dynamic loader 和依赖库.它依赖同 CPU 
 七个工具为 `read/bash/edit/write/ls/find/grep`.参数和行为复用 Pi,包括范围读取,输出截断和 cancellation.
 Workspace root 只决定相对路径解析,不是文件访问 sandbox;实际文件权限由 task container 隔离.
 LC 另外声明内部 `publish_help_artifacts`,由 Cloud extension 的 `submit_help` 调用,不直接暴露给角色模型.
-输入为 `files: [{name,content}]`,仅接受 1..16 个 ASCII basename 文件,每文件最多 1 MiB UTF-8 bytes,
-总计最多 4 MiB.不允许指定目录或覆盖路径.返回 text JSON `artifacts: [{path,name,bytes,sha256}]`.
+输入为 `files: [{name,content}]`,接受非空 ASCII basename 文件列表,不设应用层文件数量,名称长度或内容大小上限.不允许指定目录或覆盖路径.返回 text JSON `artifacts: [{path,name,bytes,sha256}]`.
 Schema 和运行时校验位于 `publisher.mjs:createArtifactPublisher`.
 
 Publisher 在 task container 的 `os.tmpdir()` 下分配独立目录,以 exclusive/no-follow 方式创建文件.

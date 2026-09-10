@@ -17,11 +17,13 @@ pnpm --dir runtime/pi image:build --dry-run
 新增 architecture 使用自己的 `mcp/Dockerfile`,build context 为项目根目录;无需修改架构 registry.
 `--dry-run` 显示实际 Docker commands.同一 image 声明不同 Dockerfile 时拒绝构建.
 
-`Dockerfile` 通过 npm 安装项目 `packageManager` 声明的 pnpm 版本,然后构建 `agbench/pi:dev`,在 `/opt/agbench` 保留 `agents/`,`runtime/` 和 `mcp/` 布局.
+`Dockerfile` 通过 npm 安装项目 `packageManager` 声明的 pnpm 版本,然后构建 `agbench/pi:dev`,在 `/opt/agbench` 保留 `agents/` 和 `runtime/` 布局.
 Pi executable 为 `runtime/pi/node_modules/.bin/pi`.Architecture YAML 的相对 extension path
 从 `/opt/agbench` 解析.新 architecture 的 workspace dependencies 需更新 lockfile 并重建 image.
 
 ## Public Entry Points
+
+- [mcp-adapter/](mcp-adapter/README.md):共享 Pi MCP tool 注册,node 路由和 Host gateway 连接.
 
 - `build-images.mjs:imageBuildCommands`:从 project root 发现 architecture declarations 并生成去重的 Docker build commands.
 

@@ -257,7 +257,7 @@ async def run_experiment(
         "output_directory": str(output),
     })
     schedule_path = output / "schedule.jsonl"
-    benchmark_extension = root / "mcp/pi-extension/src/extension.ts"
+    benchmark_extension = root / "runtime/pi/mcp-adapter/src/extension.ts"
     pending: asyncio.Queue[QueueEntry] = asyncio.Queue()
     for entry in queue:
         pending.put_nowait(entry)

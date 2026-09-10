@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 // Mock the ESM SDK loaded by the adapter, not the separate CJS conditional export.
-import { Client } from "../../../../mcp/pi-extension/node_modules/@modelcontextprotocol/sdk/dist/esm/client/index.js";
+import { Client } from "../../../../runtime/pi/mcp-adapter/node_modules/@modelcontextprotocol/sdk/dist/esm/client/index.js";
 
 import { consumeStartupDeadline, startupRequestOptions } from
-	"../../../../mcp/pi-extension/src/startup-deadline.js";
-import { connectMcpNode, discoverMcpNodeTools } from "../../../../mcp/pi-extension/src/mcp-client.js";
+	"../../../../runtime/pi/mcp-adapter/src/startup-deadline.js";
+import { connectMcpNode, discoverMcpNodeTools } from "../../../../runtime/pi/mcp-adapter/src/mcp-client.js";
 
 const gateway = { transport: "unix" as const, socket: "/unused", token: "fixture" };
 const node = { id: "workspace", description: "fixture" };

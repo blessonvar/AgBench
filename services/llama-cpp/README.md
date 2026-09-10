@@ -13,7 +13,8 @@ uv run --project runner agbench serving up --backend cuda
 curl --fail http://127.0.0.1:8080/health
 ```
 
-Vulkan 替换 `--backend cuda` 为 `--backend vulkan`.两个服务不同时启动.
+Vulkan 替换 `--backend cuda` 为 `--backend vulkan`.两个服务不同时启动.默认均为 8 slots;shared KV pool 默认 CUDA=65536,Vulkan=524288 tokens.
+设备文件中的显式 `LLAMA_CTX_SIZE` 或 `LLAMA_PARALLEL` 覆盖对应默认值.
 `--device-env PATH` 选择设备文件,模型由 `agbench.toml` 的 model_profile 统一选择.
 直接调用 Compose 不会读取 YAML profile,通常应使用上述 CLI.
 

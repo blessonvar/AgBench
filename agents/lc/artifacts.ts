@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { posix } from "node:path";
-import { loadMcpRuntimeConfigFromEnvironment, type McpRuntimeConfig, type McpGatewayConfig, type McpNodeConfig } from "../../mcp/pi-extension/src/node-config.ts";
+import { loadMcpRuntimeConfigFromEnvironment, type McpRuntimeConfig, type McpGatewayConfig, type McpNodeConfig } from "../../runtime/pi/mcp-adapter/src/node-config.ts";
 import type { HelpReport, HelpSubmission } from "./contract.ts";
 
 interface PublicationConnection {
@@ -20,7 +20,7 @@ export interface ArtifactPublisherDependencies {
 const dependencies: ArtifactPublisherDependencies = {
     loadConfig: loadMcpRuntimeConfigFromEnvironment,
     async connect(gateway, node, deadlineNs) {
-        const { connectMcpNode } = await import("../../mcp/pi-extension/src/mcp-client.ts");
+        const { connectMcpNode } = await import("../../runtime/pi/mcp-adapter/src/mcp-client.ts");
         return connectMcpNode(gateway, node, deadlineNs);
     },
 };
@@ -65,7 +65,7 @@ function receipts(result: unknown, files: HelpSubmission["artifacts"], node: str
         if (!file) throw new Error("Artifact publisher returned an unknown or duplicate filename.");
         requested.delete(file.name);
         const path = item.path;
-        if (typeof path !== "string" || !posix.isAbsolute(path) || path.length > 4096 || path.includes("\\")
+        if (typeof path !== "string" || !posix.isAbsolute(path) || path.includes("\\")
             || /[\u0000-\u001f\u007f]/.test(path) || path.split("/").some((part) => part === ".." || part === ".")
             || posix.normalize(path) !== path || posix.basename(path) !== file.name || paths.has(path)
             || ["/tests", "/logs/verifier"].some((root) => path === root || path.startsWith(`${root}/`))) {
