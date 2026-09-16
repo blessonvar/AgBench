@@ -12,16 +12,19 @@ const FileContent = Type.String();
 const Status = Type.Union(["proposal_ready", "needs_evidence", "blocked"].map(value => Type.Literal(value)));
 const ReportFields = { status: Status, summary: Text(), evidence: References, next_actions: Notes, unresolved: Notes };
 
+/** Local assessment of an actual execution-time check; not the private Verifier outcome. */
+export const ReportCheckParameters = Type.Object({
+    status: Type.Union([Type.Literal("passed"), Type.Literal("failed")]),
+    summary: Text(), input_refs: Type.Optional(References),
+}, { additionalProperties: false });
+
 /** Focused Local help request; follow_up refers only to the currently retained Cloud issue. */
 export const ConsultCloudParameters = Type.Object({
-    reason: Type.Union(["difficult_problem", "repeated_failure", "conflicting_evidence", "no_progress", "unresolved_decision"].map(value => Type.Literal(value))),
-    goal: Text(), input_refs: References,
-    observations: Notes,
-    constraints: Type.String(), output_contract: Text(),
+    question: Text(),
+    context: Type.Optional(Type.String()),
+    input_refs: Type.Optional(References),
     follow_up: Type.Optional(Type.Object({
         issue_id: Text(), previous_consultation: Text(),
-        actions_taken: Type.Array(Text(), { minItems: 1 }),
-        new_evidence: Type.Array(Text(), { minItems: 1 }),
     }, { additionalProperties: false })),
 }, { additionalProperties: false });
 
@@ -40,7 +43,7 @@ const HelpReportParameters = Type.Object({
     }, { additionalProperties: false })),
 }, { additionalProperties: false });
 
-/** Validated focused help request, with an optional evidence-bearing follow-up. */
+/** Focused reasoning request, with optional context, file references, and follow-up identity. */
 export type Consultation = Static<typeof ConsultCloudParameters>;
 /** Unpublished candidate files and the Cloud's declared outcome. */
 export type HelpSubmission = Static<typeof HelpSubmissionParameters>;
@@ -74,8 +77,19 @@ function validateReportBase<T extends HelpSubmission | HelpReport>(report: T, no
  */
 export function validateConsultation(value: unknown, nodes: ReadonlySet<string>): Consultation {
     if (!Check(ConsultCloudParameters, value)) throw new Error("Invalid consult_cloud request.");
-    const request = { ...value, input_refs: value.input_refs.map(ref => validateReference(ref, nodes)) };
+    const request = { ...value, context: value.context ?? "", input_refs: (value.input_refs ?? []).map(ref => validateReference(ref, nodes)) };
     return request;
+}
+
+/** Validate a Local check report and its public file references.
+ * @param value Reported check status and actual observations.
+ * @param nodes Public task node identities.
+ * @returns Normalized report; its semantic truth remains Local-reported.
+ * @throws Error for invalid fields or private/unknown references.
+ */
+export function validateCheckReport(value: unknown, nodes: ReadonlySet<string>) {
+    if (!Check(ReportCheckParameters, value)) throw new Error("Invalid report_check request.");
+    return { ...value, input_refs: (value.input_refs ?? []).map(ref => validateReference(ref, nodes)) };
 }
 
 /** Validate Cloud output before publishing any files.

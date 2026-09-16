@@ -12,3 +12,5 @@ results
 
 services/llama-cpp/device.env
 .data
+
+legacy

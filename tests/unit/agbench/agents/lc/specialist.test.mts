@@ -127,3 +127,14 @@ test("publication keeps other tools and duplicate submissions blocked until it s
     release();
     assert.equal((await pending).terminate, true);
 });
+
+test("each consultation accepts a normal handoff without a completion decision", async () => {
+    const f = fixture();
+    for (let turn = 0; turn < 2; turn++) {
+        f.emit("before_agent_start", { prompt: "Inspect the remaining uncertainty" });
+        const result = await f.tool.execute(`help-${turn}`, submission());
+        assert.equal(result.terminate, true);
+        assert.equal(Object.hasOwn(result.details.report, "completion_decision"), false);
+    }
+    assert.equal(f.publications.length, 2);
+});

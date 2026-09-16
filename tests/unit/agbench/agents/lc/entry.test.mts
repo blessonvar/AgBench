@@ -10,7 +10,7 @@ import test from "node:test";
 import extension from "../../../../../agents/lc/extension.ts";
 import { HELP_REPORT_TYPE } from "../../../../../agents/lc/contract.ts";
 
-const request = { reason: "unresolved_decision", goal: "Choose the parser fix", input_refs: [], observations: [], constraints: "", output_contract: "Return a patch" };
+const request = { question: "Which parser fix should I apply?" };
 const report = { status: "needs_evidence", summary: "Run the parser fixture", artifacts: [], evidence: [], next_actions: ["Capture parser output"], unresolved: [] };
 
 test("LC entry lazily launches Flash RPC with its own Cloud permissions, MCP, thinking, and issue context", async t => {
@@ -46,17 +46,19 @@ test("LC entry lazily launches Flash RPC with its own Cloud permissions, MCP, th
         return proc;
     }) as any);
     syncBuiltinESMExports();
-    const hooks = new Map<string, Function[]>(); let tool: any;
-    extension({ on(name: string, fn: Function) { hooks.set(name, [...(hooks.get(name) ?? []), fn]); }, registerTool(value: any) { tool = value; } } as any);
+    const hooks = new Map<string, Function[]>(); const registered: string[] = []; let tool: any;
+    extension({ on(name: string, fn: Function) { hooks.set(name, [...(hooks.get(name) ?? []), fn]); }, registerTool(value: any) { registered.push(value.name); if (value.name === "consult_cloud") tool = value; }, setActiveTools() {} } as any);
     t.after(async () => {
         try { for (const hook of hooks.get("session_shutdown") ?? []) await hook(); }
         finally { spawn.mock.restore(); syncBuiltinESMExports(); process.env = previous; rmSync(directory, { recursive: true, force: true }); }
     });
     assert.equal(invocations.length, 0);
+    assert.deepEqual(new Set(registered), new Set(["consult_cloud", "run_check", "report_check"]));
     const context = { cwd: directory, abort() {} };
     const first = await tool.execute("first", request, undefined, undefined, context);
     assert.equal(first.isError, false, first.content[0].text); assert.equal(first.details.organization.cloudTokens, 7);
-    const second = await tool.execute("second", { ...request, follow_up: { issue_id: first.details.issue_id, previous_consultation: first.details.consultation_id, actions_taken: ["Run parser"], new_evidence: ["exit 1"] } }, undefined, undefined, context);
+    assert.equal(first.details.organization.consultationPolicy, "review-v7");
+    const second = await tool.execute("second", { ...request, follow_up: { issue_id: first.details.issue_id, previous_consultation: first.details.consultation_id } }, undefined, undefined, context);
     assert.equal(second.isError, false); assert.equal(invocations.length, 1); assert.equal(second.details.organization.cloudTokens, 14);
     const invocation = invocations[0];
     assert.equal(invocation.args[invocation.args.indexOf("--mode") + 1], "rpc");

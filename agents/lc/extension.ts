@@ -4,9 +4,9 @@ import { fileURLToPath } from "node:url";
 import { createPersistentChild } from "../../runtime/pi/persistent-child.ts";
 import { registerLocalCloud } from "./controller.ts";
 
-/** Register LC-owned Local control and a lazy Cloud specialist for each issue.
+/** Register LC-owned Local control and a lazy Cloud specialist retained within each task.
  * @param pi Extension API of the Local parent session.
- * @returns No return value; Cloud starts only when consult_cloud is admitted.
+ * @returns No return value; Cloud starts on an admitted consultation or a mandatory review.
  * @throws Prevents loading if architecture prompts or configuration are invalid.
  */
 export default function extension(pi: ExtensionAPI): void {

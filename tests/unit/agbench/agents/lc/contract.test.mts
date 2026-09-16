@@ -1,19 +1,39 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { validateConsultation, validateHelpSubmission, validateHelpReport, helpReportFromEvent, HELP_REPORT_TYPE } from "../../../../../agents/lc/contract.ts";
+import { validateConsultation, validateCheckReport, validateHelpSubmission, validateHelpReport, helpReportFromEvent, HELP_REPORT_TYPE } from "../../../../../agents/lc/contract.ts";
 
 const nodes = new Set(["workspace", "data"]);
-const request = { reason: "unresolved_decision", goal: "Choose an algorithm", input_refs: [], observations: [], constraints: "", output_contract: "Give a concrete candidate" };
+const request = { question: "Which algorithm fits this problem?", context: "", input_refs: [] };
 const submission = { status: "proposal_ready", summary: "Candidate ready", artifacts: [{ node: "workspace", name: "fix.patch", content: "original bytes\n" }], evidence: [], next_actions: [], unresolved: [] };
 
-test("requests allow early help but reject ambiguous nodes, private paths, malformed follow-ups", () => {
-    assert.deepEqual(validateConsultation(request, nodes), request);
-    for (const path of ["relative", "/app/../tests/a", "/tests/a", "/logs/verifier/a", "/app/a\u0000"]) {
+test("question-only consultations normalize optional fields without inventing evidence", () => {
+    assert.deepEqual(validateConsultation({ question: request.question }, nodes), request);
+    assert.deepEqual(validateConsultation({ ...request, context: "Preserve the public API" }, nodes),
+        { ...request, context: "Preserve the public API" });
+    for (const value of [{}, { question: "" }, { question: " \n " }, { question: 1 },
+        { ...request, context: [] }, { ...request, input_refs: null }, { ...request, reason: "difficult_problem" }]) {
+        assert.throws(() => validateConsultation(value, nodes));
+    }
+});
+
+test("clarification follow-ups need only current reference IDs and have no text-size quotas", () => {
+    const follow_up = { issue_id: "issue-1", previous_consultation: "consultation-1" };
+    assert.deepEqual(validateConsultation({ question: "Why is that algorithm suitable?", follow_up }, nodes),
+        { question: "Why is that algorithm suitable?", context: "", input_refs: [], follow_up });
+    for (const value of [{ issue_id: "issue-1" }, { ...follow_up, previous_consultation: " " },
+        { ...follow_up, actions_taken: [] }, { ...follow_up, new_evidence: [] }]) {
+        assert.throws(() => validateConsultation({ ...request, follow_up: value }, nodes));
+    }
+    assert.doesNotThrow(() => validateConsultation({ question: "a".repeat(4001), context: "a".repeat(40001) }, nodes));
+});
+
+test("consultation references still reject unknown nodes and private or malformed paths", () => {
+    assert.deepEqual(validateConsultation({ ...request, input_refs: [{ node: "data", path: "/app//input.csv" }] }, nodes).input_refs,
+        [{ node: "data", path: "/app/input.csv" }]);
+    for (const path of ["relative", "/app/../tests/a", "/tests", "/tests/a", "/logs/verifier", "/logs/verifier/a", "/app/a\u0000"]) {
         assert.throws(() => validateConsultation({ ...request, input_refs: [{ node: "workspace", path }] }, nodes));
     }
     assert.throws(() => validateConsultation({ ...request, input_refs: [{ node: "missing", path: "/app/a" }] }, nodes));
-    assert.throws(() => validateConsultation({ ...request, follow_up: { issue_id: "issue-1" } }, nodes));
-    assert.doesNotThrow(() => validateConsultation({ ...request, goal: "a".repeat(4001), observations: Array(17).fill("a".repeat(2001)) }, nodes));
 });
 
 test("candidate validation preserves bytes without artifact size quotas", () => {
@@ -45,4 +65,19 @@ test("long handoff text and large artifact lists are preserved", () => {
     const published = { ...value, artifacts: [] };
     assert.deepEqual(validateHelpReport(published, nodes), published);
     assert.doesNotThrow(() => validateHelpSubmission({ ...submission, artifacts: Array.from({ length: 17 }, (_, i) => ({ node: "workspace", name: `part-${i}`, content: "x" })) }, nodes));
+});
+
+
+test("execution-time check reports validate outcomes and preserve public evidence references", () => {
+    const passed = { status: "passed", summary: "Observed values satisfy the expected bound" };
+    assert.deepEqual(validateCheckReport(passed, nodes), { ...passed, input_refs: [] });
+    const failed = { status: "failed", summary: "Expected two records, observed three", input_refs: [{ node: "data", path: "/app//output.json" }] };
+    assert.deepEqual(validateCheckReport(failed, nodes), { ...failed, input_refs: [{ node: "data", path: "/app/output.json" }] });
+    for (const value of [{}, { ...passed, status: "verified" }, { ...passed, summary: " " }, { ...passed, input_refs: null },
+        { ...passed, reward: 1 }, { ...failed, input_refs: [{ node: "missing", path: "/app/output" }] }]) {
+        assert.throws(() => validateCheckReport(value, nodes));
+    }
+    for (const path of ["relative", "/app/../tests/a", "/tests/a", "/logs/verifier/reward.txt"]) {
+        assert.throws(() => validateCheckReport({ ...failed, input_refs: [{ node: "data", path }] }, nodes));
+    }
 });

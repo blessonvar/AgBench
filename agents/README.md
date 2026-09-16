@@ -38,8 +38,12 @@ bundle,只读挂载到 task container 的 `/opt/agbench/mcp`,在 task 声明的 
 Agent container 不直接访问 task filesystem,也不获得 Docker authority.
 
 MCP inventory 由 architecture 的 `agent.yaml:mcp.tools` 声明,角色权限由其 controller 实施.
-四个 MCP 均提供七个 Pi task tools,LC 另有仅供内部调用的 artifact publisher.CL 使用 Cloud 只读规划与单个持续 Local Executor,
-LC 使用 Local Executor 与按需只读 Cloud Specialist,通过 task-node 文件交付候选方案.工具 cwd 不构成额外路径 sandbox;文件可见性由 task container 边界决定.模型和 API credentials 不进入 MCP bundle.
+四个 MCP 均提供七个 Pi task tools,LC 另有仅供内部调用的 artifact publisher.
+CL 使用 Cloud 只读规划与单个持续 Local Executor.LC 的 `review-v7` 从首轮允许 Local 执行和按需咨询,
+在 Local output length 或显式检查失败后自动请求只读 Cloud review,返回推理建议或 task-node 候选文件.
+LC extension 的 `run_check` 经现有 MCP `bash` 执行检查,`report_check` 记录 exit-zero 等语义结果;
+未显式报告的语义失败不保证被识别.检查与 review 都保留原 deadline 和 model thinking 设置.
+工具 cwd 不构成额外路径 sandbox;文件可见性由 task container 边界决定.模型和 API credentials 不进入 MCP bundle.
 相对 extension paths 以 container `runtime.working_directory` 为基准,当前为 `/opt/agbench`.
 公开 YAML contract 见 [Configuration](../docs/CONFIGURATION.md),角色限制见 [Organizations](../docs/AGENT-ORGANIZATIONS.md).
 
@@ -67,3 +71,6 @@ uv run --env-file .env --project runner agbench run \
 
 修改实现或 prompts 后重建 image;有独立依赖环境时也可在 YAML 指定自定义 image.
 Tests 集中于 `tests/`,应覆盖真实 extension 加载,角色权限和通信行为.
+
+LC 同一 task 自动复用 Cloud history;输出 length review 与必要 Local compaction 可重叠,恢复等待两者完成.
+Local 可直接结束任务;交付前仍有具体疑问时可按需咨询 Cloud,不设置强制最终 review.私有 Verifier 始终不开放.

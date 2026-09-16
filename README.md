@@ -17,6 +17,7 @@ Runner 执行任务,调用任务自带 Verifier,保存 reward,events,tokens,timi
 | `services/llama-cpp/` | CUDA 和 Vulkan 模型服务构建配置 |
 | `tests/` | Unit,Contract 和真实边界 Integration Tests |
 | `docs/` | 配置和 artifact contract |
+| `legacy/` | 本地旧架构与控制配置归档,不参与正式执行或构建 |
 
 `research/`,`analysis/`,`results/`,`.agbench/` 和 `.data/` 不纳入 Git.研究过程,跨实验汇总与绘图不属于公开 runtime.
 

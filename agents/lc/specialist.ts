@@ -58,7 +58,9 @@ export default function registerCloudSpecialist(
         if (missing.length) throw new Error(`LC Cloud Specialist is missing read tools: ${missing.join(", ")}`);
         pi.setActiveTools(ALLOWED_TOOLS);
     });
-    pi.on("before_agent_start", () => { report = undefined; mixedSubmissionBatch = false; });
+    pi.on("before_agent_start", () => {
+        report = undefined; mixedSubmissionBatch = false;
+    });
     pi.on("message_end", (event) => {
         if (event.message.role !== "assistant") return;
         const calls = event.message.content.filter((item) => item.type === "toolCall");

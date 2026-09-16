@@ -27,3 +27,7 @@ services/llama-cpp/device.env
 
 # Preserve imported task evidence required by the source manifest.
 !/tasks/agtasks/**/evidence/**/*.log
+
+# Local-only historical architectures and control state.
+/legacy/*
+!/legacy/README.md
