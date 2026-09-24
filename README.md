@@ -1,8 +1,21 @@
 # AgBench
 
-AgBench compares four Agent organizations on 60 tasks from GAIA, TUA-Bench, and Terminal-Bench 2.
-It runs tasks in Docker, applies private verifiers after Agent execution, and records rewards,
-tokens, timing, and resource observations.
+AgBench is a benchmark for evaluating agent systems across configurable devices, deployment
+architectures, and workload concurrency levels. It provides 60 tasks from GAIA, TUA-Bench, and
+Terminal-Bench 2, with isolated Docker environments, task-specific verifiers, and measurements of
+task outcomes, model usage, execution time, and system resources. Users can run the provided agent
+architectures or integrate their own.
+
+## Benchmark Overview
+
+![AgBench workflow: 60 tasks across eight categories, device and architecture configurations, isolated agent execution on shared resources, and measurement of success, performance, cloud API cost, and data exposure.](docs/assets/benchmark-overview.png)
+
+AgBench evaluates tasks under controlled combinations of devices, deployment architectures, and
+workload concurrency levels. Tasks execute in isolated environments while sharing device resources.
+Task-specific verifiers and execution traces support analysis of task success, end-to-end performance,
+cloud API cost, and data sent to cloud models.
+
+The repository includes four agent architectures as starting points for evaluation and customization.
 
 | Architecture | Dir | Execution |
 | --- | --- | --- |
