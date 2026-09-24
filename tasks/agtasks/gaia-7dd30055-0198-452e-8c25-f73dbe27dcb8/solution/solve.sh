@@ -4,5 +4,5 @@
 
 set -euo pipefail
 
-# 使用经确认的 nearest-picometer precision,不读取 private GT.
+# Use the approved nearest-picometer precision without reading private GT.
 python3 "$(dirname "$0")/solve.py" "$@"

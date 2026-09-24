@@ -8,7 +8,7 @@
 
       set -euo pipefail
 
-# 私有缓存失败属于 infrastructure error,必须在旧 score=0 fallback 前退出.
+# Private-cache failures are infrastructure errors; exit before the old score=0 fallback.
 rm -f /logs/verifier/reward.txt
 python3 /tests/verifier_assets.py --check
 

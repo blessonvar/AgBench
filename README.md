@@ -1,92 +1,223 @@
 # AgBench
 
-AgBench 在隔离 Docker task environments 中比较 Agent organizations 的 correctness 和执行行为.
-Runner 执行任务,调用任务自带 Verifier,保存 reward,events,tokens,timing 和原始资源采样.
+AgBench compares four Agent organizations on 60 tasks from GAIA, TUA-Bench, and Terminal-Bench 2.
+It runs tasks in Docker, applies private verifiers after Agent execution, and records rewards,
+tokens, timing, and resource observations.
 
-## Repository Map
+| Architecture | Dir | Execution |
+| --- | --- | --- |
+| LO: Local-Only  | `agent\sl` | One Agent using a local model |
+| CO: Cloud-Only  | `agent\sc` | One Agent using a cloud model |
+| HCL: Hybrid Cloud-Led  | `agent\cl` | Cloud Planner coordinating a persistent Local Executor |
+| HLL: Hybrid Local-Led | `agent\lc` | Local Agent with on-demand Cloud assistance and review |
 
-| Directory | Responsibility |
-| --- | --- |
-| `runner/` | Python CLI,attempt lifecycle,并发调度和原始测量 |
-| `agents/` | 四种独立 Agent architectures,MCP tools,协作实现和 prompts |
-| `runtime/pi/` | 共享 Pi dependency,provider 和 process transport |
-| `tasks/` | task declarations,instructions,environment images 和 Verifiers |
-| `models/` | local/cloud model profiles,由 `agbench.toml` 统一选择 |
-| `benchmarks/` | 正式 panel manifest |
-| `runtime/pi/mcp-adapter/` | Pi 到 Host MCP gateway 的 tool adapter |
-| `services/llama-cpp/` | CUDA 和 Vulkan 模型服务构建配置 |
-| `tests/` | Unit,Contract 和真实边界 Integration Tests |
-| `docs/` | 配置和 artifact contract |
-| `legacy/` | 本地旧架构与控制配置归档,不参与正式执行或构建 |
-
-`research/`,`analysis/`,`results/`,`.agbench/` 和 `.data/` 不纳入 Git.研究过程,跨实验汇总与绘图不属于公开 runtime.
+Start with the cloud-only smoke task below; it needs no local inference GPU. See
+[Agents](agents/README.md) for policies and custom architectures.
 
 ## Requirements
 
-使用 Linux,Docker Engine,支持 Git build context 和 `dockerfile_inline` 的 Docker Compose,
-Python 3.14+,uv,Node.js 24 和 pnpm 12.0.0.本地推理另需匹配的 GPU driver 和 GGUF 模型;
-云端调用需自行提供 provider credential.首次安装和 image build 需要网络.
+Use Linux, Docker Engine with Compose, Python 3.14+, uv, Node.js 24, and pnpm 12.0.0.
+Compose must support the supplied GPU settings, Git build contexts, and `dockerfile_inline`.
+The current user must be able to run Docker. Installation, image builds, and model downloads need
+network access. Cloud examples call a real provider using your credentials.
+
+```bash
+docker info
+docker compose version
+uv --version
+node --version
+```
+
+Local inference additionally requires host GPU setup. AgBench does not install host drivers:
+
+| Backend | Prepare on the host | Provided by the image build |
+| --- | --- | --- |
+| NVIDIA / CUDA | Compatible NVIDIA driver, NVIDIA Container Toolkit, Docker GPU runtime configuration | CUDA build dependencies and llama.cpp |
+| AMD / Vulkan | Supported kernel, amdgpu driver/firmware, accessible GPU device nodes | Vulkan loader, Mesa drivers, build dependencies, llama.cpp |
+
+Host `nvcc` is not required for these Docker builds; the Vulkan route does not require a full ROCm SDK.
+Follow [GPU Setup](services/llama-cpp/README.md#host-gpu-setup) before starting local inference.
 
 ## Quick Start
 
-先准备 Node.js 和 pnpm,然后从 clone 的项目根目录安装依赖并构建 Agent 与各 architecture MCP images:
+Open a shell in the cloned repository root. Use `umask 0002` in setup and experiment launch scripts
+so public MCP bundles are readable across task UIDs. Keep credentials private.
+
+Install dependencies and build the shared Agent image plus all four MCP images:
 
 ```bash
+umask 0002
 npm install --global pnpm@12.0.0
-```
-
-Docker 构建会按对应 `package.json` 的 `packageManager` 字段安装 pnpm.
-
-```bash
 pnpm install --frozen-lockfile
 uv sync --project runner --group dev
 pnpm --dir runtime/pi image:build
 cp .env.example .env
-# 在 .env 中填写 DEEPSEEK_API_KEY.
-uv run --env-file .env --project runner agbench run \
-  tasks/tests/read-hello/task.yaml \
-  --agent agents/sc/agent.yaml --build
+chmod 600 .env
 ```
 
-默认输出为 `.agbench/runs/<attempt-id>/`.命令需从项目目录执行,或在 CLI subcommand 前传入
-`--project-root /path/to/AgBench`.显式传入的 Agent/task 路径相对 cwd;panel 内 task paths 相对 panel 文件.
-项目定位依据 `agbench.toml`,不依赖 Python package 安装位置.
+Edit `.env` and fill in `DEEPSEEK_API_KEY`. The supplied profile uses DeepSeek V4 Flash with high
+thinking. Do not overwrite an existing `.env` when revisiting setup. Run a cloud-only smoke task:
 
-## Local Setup And Full Panel
+```bash
+uv run --env-file .env --project runner agbench run \
+  tasks/tests/read-hello/task.yaml --agent agents/sc/agent.yaml \
+  --attempt-id smoke-sc-01 --build
+```
 
-Local 实验先准备设备文件,示例中 `LLAMA_MODEL_ROOT=.data/models` 指定项目内的模型目录,可自行修改.所有 AgBench CLI 入口自动加载该文件:
+`--build` builds the task environment; Agent/MCP images were built separately above.
+Use a new attempt ID when repeating a run. Inspect the result:
+
+```bash
+cat .agbench/runs/smoke-sc-01/attempt.json
+cat .agbench/runs/smoke-sc-01/verifier/reward.txt
+cat .agbench/runs/smoke-sc-01/final-response.txt
+```
+
+A successful smoke task has status `completed` and reward `1`. `completed` alone does not guarantee a
+correct answer. `metrics.json` contains per-attempt metrics; `events.jsonl` contains the Agent trace.
+Host/container resource sampling is managed by `experiment run`, not a standalone `run`.
+See [Troubleshooting](#troubleshooting) if the task fails.
+
+## Local Inference
+
+Complete the common setup above and [host GPU setup](services/llama-cpp/README.md#host-gpu-setup).
+SC does not need these steps; SL, CL, and LC do.
 
 ```bash
 cp services/llama-cpp/device.env.example services/llama-cpp/device.env
-uv run models/download.py
-uv run --project runner agbench serving up --backend cuda
 ```
 
-AMD 换成 `--backend vulkan`.服务健康后先运行 smoke;完整 panel 的 task images 可独立构建:
+Review configuration **before downloading or building**:
+
+| Setting | Where | Supplied configuration |
+| --- | --- | --- |
+| Models and compatibility | Profile selected by `agbench.toml` | Qwen3.8 27B Q6 with MTP draft; DeepSeek V4 Flash |
+| Model storage | `device.env`: `LLAMA_MODEL_ROOT` | `.data/models`, relative to this project |
+| CUDA compilation target | `device.env`: `CUDA_DOCKER_ARCH` | `120`; change for the actual NVIDIA GPU |
+| AMD render device | `device.env`: `LLAMA_RENDER_DEVICE` | `/dev/dri/renderD128`; verify the actual device |
+| Shared KV pool | `device.env`: `LLAMA_CTX_SIZE` | CUDA 65536; Vulkan 524288 tokens |
+| Serving slots | `device.env`: `LLAMA_PARALLEL` | 8; independent of experiment concurrency |
+
+These defaults target the original experiment hardware, not every GPU. Choose a model and KV capacity
+that fit your device; the Vulkan pool can consume substantial memory. Profiles specify per-Agent
+context/output limits separately from the serving pool. See [Models](models/README.md) and
+[Configuration](docs/CONFIGURATION.md) to customize these settings.
+
+Download models, inspect serving configuration, and start **one** backend:
+
+```bash
+uv run models/download.py --dry-run
+uv run models/download.py
+uv run --project runner agbench serving config --backend cuda
+uv run --project runner agbench serving up --backend cuda
+curl --fail http://127.0.0.1:8080/health
+```
+
+For AMD, replace `cuda` with `vulkan` in both serving commands. Adjust the health-check port if you
+changed `LLAMA_PORT`. Model loading can take time; continue only when `/health` succeeds. Both backends
+build pinned llama.cpp source in Docker; no precompiled local llama.cpp checkout is needed.
+
+```bash
+uv run --project runner agbench run tasks/tests/read-hello/task.yaml \
+  --agent agents/sl/agent.yaml --attempt-id smoke-sl-01 --build
+```
+
+Check the result as above, using `smoke-sl-01`. For an existing compatible external inference service,
+set `LOCAL_LLM_BASE_URL` in the device file and skip local model download/deployment.
+
+## Run The Full Panel
+
+Build all 60 task images first. The dry run only lists builds; the next command performs them:
 
 ```bash
 uv run --project runner agbench panel build --dry-run
 uv run --project runner agbench panel build
 ```
 
-`panel build` 不调用模型、不运行 Verifier.之后启动所选 Agent service 再执行 experiment,
-完整命令见 [Configuration](docs/CONFIGURATION.md#quick-start).
-
-## Agent Organizations
-
-[Agent Catalog](agents/README.md) 提供 Single-Local,Single-Cloud,Cloud-Local 和 Local-Cloud
-的 YAML 入口.四种组织的角色与工具边界见 [Organizations](docs/AGENT-ORGANIZATIONS.md).
-本地服务见 [llama.cpp](services/llama-cpp/README.md),并发实验见 [Runner](runner/README.md).
-
-## Validation
+Choose an architecture and start its Agent service. This example runs SC; substitute `sl`, `cl`, or
+`lc` after the required local inference setup. Keep the same architecture for start, run, and stop:
 
 ```bash
-uv run --project runner pytest tests/unit/agbench/runner tests/contract/agents
+uv run --env-file .env --project runner agbench agent-service start --agent agents/sc/agent.yaml
+uv run --env-file .env --project runner agbench experiment run \
+  --experiment-id sc-c1-01 --agent agents/sc/agent.yaml \
+  --selection benchmarks/panel-60.yaml --output-directory results/sc-c1-01 \
+  --concurrency 1 --seed 42 --timeout 7200 --verifier-timeout 900 --interval-ms 100
+uv run --env-file .env --project runner agbench agent-service stop --agent agents/sc/agent.yaml
+```
+
+Use new experiment IDs/output directories for subsequent runs. Set `--concurrency` to 1, 2, 4, or 8
+for the intended matrix; reuse the seed for paired task order. Service startup and image builds occur
+before measurement. `experiment run` does not build missing images or start the Agent service.
+
+Results are under `results/sc-c1-01/`: `schedule.jsonl` records outcomes, `queue.json` records order,
+`resources.jsonl` records resource samples, and `CONFIGURATION.md` records run settings. Individual
+attempt artifacts are under `runs/`. See [Artifacts](docs/ARTIFACTS.md) for reward and metric semantics.
+Stop local inference when finished, using the backend you started:
+
+```bash
+uv run --project runner agbench serving down --backend cuda
+```
+
+## Troubleshooting
+
+| Symptom | First check |
+| --- | --- |
+| Docker access or GPU startup fails | Run the checks in [GPU Setup](services/llama-cpp/README.md#host-gpu-setup). |
+| Authentication fails | Fill in `.env`; use `--env-file .env` for cloud service startup and execution. |
+| Local connection fails | Check `/health`, endpoint/port, and `docker logs agbench-llm`. |
+| Local model runs out of memory | Review model size, shared KV capacity, and simultaneous requests. |
+| MCP permission denied | Check the public bundle permissions below. |
+| Attempt fails or receives reward 0 | Read `attempt.json`, `events.jsonl`, and files under `verifier/`; inspect status and reward. |
+| Service no longer matches configuration | Stop and recreate it after profile, declaration, or image changes. |
+
+### File Permissions
+
+The Runner extracts public tools into `<output>/cache/mcp/<hash>/files` and mounts them read-only in
+task containers. Different task UIDs need read/execute access. Start with `umask 0002`; changing it
+later does not repair existing cache roots. For an affected public bundle only:
+
+```bash
+ls -ld /path/to/experiment/cache/mcp/*/files
+chmod 775 "/path/to/experiment/cache/mcp/<hash>/files"
+```
+
+Do not recursively open experiment logs, credentials, or connection configuration. Keep `.env` private.
+
+## Repository Map
+
+| Directory | Responsibility |
+| --- | --- |
+| `runner/` | CLI, scheduling, task lifecycle, and measurement |
+| `agents/` | Four independent architectures, prompts, and MCP tools |
+| `runtime/pi/` | Shared Pi dependencies, providers, and process transport |
+| `tasks/agtasks/` | 60 formal tasks, data, verifiers, sources, and release hashes |
+| `tasks/tests/` | Development and smoke tasks |
+| `models/` | Model profiles and standalone downloader |
+| `services/llama-cpp/` | CUDA/Vulkan serving templates |
+| `benchmarks/` | Formal panel manifest |
+| `tests/`, `docs/` | Software tests and configuration/artifact contracts |
+
+Run commands from the project root. For another working directory, pass `--project-root /path/to/AgBench`
+before the subcommand. Explicit Agent/task paths remain relative to the working directory; panel paths
+are relative to the panel file. See [Runner](runner/README.md) for more CLI details.
+
+## Validation And Release Scope
+
+```bash
+uv run --project runner pytest tests/unit/agbench/runner tests/contract/agents tests/contract/tasks
 node --experimental-strip-types --test \
   tests/unit/agbench/agents/*/*.test.mts tests/unit/agbench/runtime/pi/*.test.mts
 ```
 
-Integration Tests 所需 Docker images 和环境变量见对应 test directory README.
-公开 artifact contract 见 [Artifacts](docs/ARTIFACTS.md).导入 task 的原始许可和 provenance 随 task 保留.
+[Validation](docs/VALIDATION.md) lists prerequisites, coverage, and remaining limitations. Passing software tests does not establish full image/model acceptance on a new machine.
+[Release Boundary](docs/RELEASE-BOUNDARY.md) lists excluded artifacts and remaining release decisions.
 
-模型与设备分层配置见 [Configuration](docs/CONFIGURATION.md),模型服务由 `agbench serving` 显式管理.
+## License
+
+AgBench's original code and documentation are licensed under the [MIT License](LICENSE).
+Imported benchmark tasks, datasets, assets, and third-party code retain their respective licenses
+and are not relicensed by AgBench. See [Task Sources](tasks/agtasks/SOURCES.md) and the notices
+included with each task or asset. In particular, the retained
+[TUA-Bench license](tasks/agtasks/LICENSE.tua-bench) is CC BY-NC 4.0 and restricts commercial use
+of the material it covers.

@@ -1,15 +1,13 @@
 # Read Hello Two Node
 
-Two-node smoke workload.Agent 必须调用同一个 `read` tool,并通过 required `node` argument 分别
-选择 `node_1` 和 `node_2`,读取两个隔离文件后按指定顺序返回内容.
-
-## Responsibility Boundary
-
-本 workload 验证 multi-node routing 下的 observable result.Verifier 只比较 final
-response,不会替代 Runner 对 node routing,parent-child trace 或 container isolation 的检查.
-Agent 结束后,Runner 将 private tests 注入 `node_1` 并在该 container 中执行 Verifier.
+Read `hello-1.md` from `node_1` and `hello-2.md` from `node_2`, returning their contents in that order.
+The same read tool uses required node routing. The verifier checks only the final response, not routing,
+trace ancestry, or container isolation, and is injected into node_1 after execution.
 
 ## Quick Start
+
+Run from the repository root after setting `umask 0002` and configuring models/credentials. The first
+example runs an attempt; the temporary-file example exercises only the verifier.
 
 ```bash
 uv run --project runner agbench run \
@@ -17,8 +15,6 @@ uv run --project runner agbench run \
   --agent agents/sc/agent.yaml \
   --build
 ```
-
-本地验证 Verifier:
 
 ```bash
 tmp_dir="$(mktemp -d)"
@@ -28,10 +24,9 @@ AGBENCH_VERIFIER_LOG_DIR="$tmp_dir/logs" \
 tasks/tests/read-hello-two-node/tests/test.sh
 ```
 
-## Public Entry Points
+## Public Entry Points And Boundaries
 
-- `task.yaml`:声明两个隔离 environment nodes,工作目录和 `node_1` Verifier target.
-- `instruction.md`:Agent instruction 和 result ordering.
-- `.dockerignore`:排除 local environment,cache 和 private Verifier files.
-- `environment/node-1/` 与 `environment/node-2/`:两个 task container images.
-- `tests/test.sh`:Verifier entry point.
+`task.yaml` declares nodes, workspaces, and the verifier target. `instruction.md` defines the Agent
+request. `environment/` contains independent task Dockerfiles; `.dockerignore` excludes private tests
+and local caches where present. `tests/test.sh` is the Harbor entry point. No other task's images or
+files are required. The selected architecture supplies MCP tools; the Runner supplies isolation.

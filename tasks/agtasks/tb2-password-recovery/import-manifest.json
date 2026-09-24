@@ -1,40 +1,9 @@
 {
-  "blockers": [],
-  "generated_files": {
-    "README.md": "aea5631f8ea256de00c5af7ff4348a4f8efc748451c7af8b770aa16cc5e79b5a",
-    "environment/.effbench-mcp/README.md": "b84ab46ecbb70e0f649a7dc304863c240dc9b6f574705c150cfa2d132a41b221",
-    "environment/.effbench-mcp/package.json": "b9e039a61fae13767eec50e26400f6d262fdf28c88125210a41e92220edc9f6d",
-    "environment/.effbench-mcp/pnpm-lock.yaml": "71b62eebe68818339e78ddba5005de77e088433dda12fa88a28a9a2f07e15ee1",
-    "environment/.effbench-mcp/pnpm-workspace.yaml": "40d8bf508ac9d336c9bb7742c40ecac2865c9ffdfa1ec76175a724b23a0fbcc9",
-    "environment/.effbench-mcp/src/main.ts": "59f03f097f46e2ab9f06a8608769225b62f0eeff33cc892d3f997c48fc237e45",
-    "environment/.effbench-mcp/src/server.ts": "2db57665d12688526831e71a0e34cdbfbeb153d58451a9d506743d2e144b0ee9",
-    "environment/.effbench-mcp/tsconfig.json": "a38cad7b37fe143d9d5c22108754502b33da9c2104d8d2969d26e712c93061d2",
-    "environment/Dockerfile.effbench": "938390f2a83d9d47d66086b54607e630c8cf24d41b3dfc9f514fa371928540cf",
-    "mcp/README.md": "b84ab46ecbb70e0f649a7dc304863c240dc9b6f574705c150cfa2d132a41b221",
-    "mcp/package.json": "b9e039a61fae13767eec50e26400f6d262fdf28c88125210a41e92220edc9f6d",
-    "mcp/pnpm-lock.yaml": "71b62eebe68818339e78ddba5005de77e088433dda12fa88a28a9a2f07e15ee1",
-    "mcp/pnpm-workspace.yaml": "40d8bf508ac9d336c9bb7742c40ecac2865c9ffdfa1ec76175a724b23a0fbcc9",
-    "mcp/src/main.ts": "59f03f097f46e2ab9f06a8608769225b62f0eeff33cc892d3f997c48fc237e45",
-    "mcp/src/server.ts": "2db57665d12688526831e71a0e34cdbfbeb153d58451a9d506743d2e144b0ee9",
-    "mcp/tsconfig.json": "a38cad7b37fe143d9d5c22108754502b33da9c2104d8d2969d26e712c93061d2",
-    "task.yaml": "7ccf2ca6c39dd649de0ba3b5ce98209a2dbf279b5f0d98975060b49fb1d9789f",
-    "tests/README.md": "37320d09a67677e9b1bee31c7b18bd554318c5453df5218d87154effc8bb0c5a",
-    "tests/test.sh": "31f7b4bc2794fbac16ee1abbea50d9c48da8015ccaf3e89bd4a10cbe8ddadac0",
-    "tests/test.upstream.sh": "4770437ea96c3cc84684b4f99d55fb148fcac09f9ea1e8ef49de487716e6c334"
-  },
-  "preserved": [
-    "instruction.md",
-    "task.toml",
-    "solution/",
-    "tests assertions/data; official test.sh retained as test.upstream.sh when adapted",
-    "environment/ (except generated adapter files)"
-  ],
-  "schema_version": 1,
+  "schema_version": 2,
+  "task_id": "password-recovery",
   "source": {
     "commit": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
     "repository": "harbor-framework/terminal-bench-2",
     "tree_sha256": "1f351ae9991e3628e0affe8b20adfb5f76e51c12f0a6c914a913d838df701f05"
-  },
-  "status": "ready",
-  "task_id": "password-recovery"
+  }
 }

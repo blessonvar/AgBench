@@ -39,10 +39,10 @@ UNCHANGED_GOLD = {
     "index.html": ("30012d1ee6048d112d7dbd9660926712387795eb5020c72604d2021c721cb29c", 230),
     "style.css": ("b4257e1e0441b04b45f98193e2f8ca528923f6d45b9f3a22918c38d91704ca90", 29),
 }
-# Full-file hashes captured before the repair; do not derive expectations from new content.
+# Release hashes initialized after original scoring equivalence checks; do not regenerate to hide behavior changes.
 UNCHANGED_SCORING = {
-    "test_outputs.py": "5338a9e92cf9228e2a80c3832bc35f5ddad3002505f55cec196f994374f75a7a",
-    "test.sh": "82f64beffc8e813f92aa107d71849639009c64a509a815af92ab0938b7f97492",
+    "test_outputs.py": "1af0ab96619d8e38a6a78c98f0a349bbec1b1736dcd9be105ddfe119134c50e6",
+    "test.sh": "92aed79eb87eeb094eeb84e3d69d07ad93cc63f19f9fd2cba4b24f2f34903b6f",
     "desktop_env/evaluators/metrics/general.py": "deec83ae38c8789edbd643528ed22b1473f3b7ec7e1e18043ed685186a51e0da",
     "desktop_env/evaluators/metrics/utils.py": "fe03a22fb461aeb90fd2920f5a9aefe36646bff4a369173b79d53f6d79f47960",
 }

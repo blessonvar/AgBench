@@ -1,73 +1,19 @@
 {
-  "network": "bridge",
-  "notes": "私有Verifier缓存已在MSI通过新离线三轮原reference和负例回归.原评分不变,旧readiness保留为历史evidence;不是Agent E2E.",
-  "oracle_validation_passes": 3,
-  "active_asset_revision": "mp3-inputs-v1-20260908",
-  "asset_manifest": "environment/audio-inputs.json",
-  "input_validation_evidence": "evidence/input-preflight-20260908.json",
-  "reference_validation_kind": "input_edit_reference_to_verifier",
-  "local_revision_validation": {
-    "status": "validated",
-    "date": "2026-09-09",
-    "host": "msi",
-    "evidence": "evidence/verifier-cache-20260909/task-result.json",
-    "image_id": "sha256:03bca97835ac95b518d12e93cdd574bcaec3e3d5c4fc9bc6c7b0e8c911c5047a",
-    "image_tag": "effbench/tua-079-fix-mp3-metadata:dev",
-    "offline_reference_verifier": "passed",
-    "fresh_container_rounds": 3,
-    "reference_validation_kind": "input_edit_reference_to_verifier",
-    "reference_rewards": [
-      1,
-      1,
-      1
-    ],
-    "baseline_reward": 0,
-    "verifier_network": "offline",
-    "reference_network": "bridge",
-    "missing_cache": "nonzero_exit_without_reward",
-    "corrupt_cache": "nonzero_exit_without_reward",
-    "agent_e2e": "not_run"
-  },
-  "historical_oracle_validation": {
-    "date": "2026-09-01",
-    "passes": 3,
-    "scope": "旧输入 revision,不能证明原 MP3 音频有效性",
-    "evidence": "research/workload_panel/evidence/tua-oracle-validation-20260901.json"
-  },
-  "schema_version": 1,
-  "selection_class": "multimedia_design",
+  "schema_version": 2,
+  "task_id": "079-fix-mp3-metadata",
   "source": {
     "commit": "3497fd320abcafaf4797424192c891a593fd7964",
     "repository": "facebookresearch/TUA-Bench"
   },
   "source_tree_sha256": "221e0492d55a5b8407ee7b99b66dc25f1fdeb49c37a6be1074357d902ce840fa",
-  "status": "ready",
-  "task_id": "079-fix-mp3-metadata",
-  "pre_offline_verifier_validation": {
-    "status": "ready",
-    "oracle_validation_passes": 3,
-    "local_revision_validation": {
-      "host": "msi",
-      "date": "2026-09-08",
-      "build_scope": "full_active_dockerfile",
-      "fresh_container_rounds": 3,
-      "network": "none",
-      "blank_metadata_negative_passes": 3,
-      "decoded_pcm_preservation_passes": 3,
-      "agent_e2e": "not_run",
-      "evidence": "evidence/deployment-20260908-eiib2j/task-result.json",
-      "image_id": "sha256:03bca97835ac95b518d12e93cdd574bcaec3e3d5c4fc9bc6c7b0e8c911c5047a",
-      "deployed_tag": "effbench/tua-079-fix-mp3-metadata:dev",
-      "previous_image_backup_tag": "effbench/tua-079-fix-mp3-metadata:before-20260908-eiib2j"
-    },
-    "reference_validation_kind": "input_edit_reference_to_verifier"
-  },
+  "reference_validation_kind": "input_edit_reference_to_verifier",
+  "active_asset_revision": "mp3-inputs-v1-20260908",
+  "asset_manifest": "environment/audio-inputs.json",
   "verifier_assets_revision": {
     "id": "tua-private-verifier-assets-v1",
     "manifest": "tests/assets/manifest.json",
     "source_commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa",
     "score_semantics": "unchanged",
-    "runtime_network": "none",
-    "validation": "passed"
+    "runtime_network": "none"
   }
 }

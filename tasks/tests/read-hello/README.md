@@ -1,19 +1,14 @@
 # Read Hello
 
-Single-node smoke workload.Agent 按 instruction 使用 Pi `read` tool 在 `workspace` node 中取得
-`hello.md` 内容,并原样返回.工具由所选 Agent architecture 提供,Verifier 只判断
-final response,不根据 action sequence 强制 Agent 必须调用 `read`.
-
-## Responsibility Boundary
-
-本 workload 只验证 final response 与 private ground truth 是否一致.它不根据 tool call
-sequence 判定 correctness.MCP routing,container isolation 和 timing 由 Benchmark Runner
-及 integration tests 验证.Agent 结束后,Runner 将 private tests 注入 `workspace` node 并在
-同一 container 中执行 Verifier.
+Read `hello.md` in node `workspace` and return its original content. The private verifier compares
+final text, ignoring trailing line endings; it does not prove a particular tool call sequence. Runner
+routing, isolation, and timing require separate tests. Private tests are injected into workspace only
+after Agent completion.
 
 ## Quick Start
 
-从 repository root 运行完整 attempt:
+Run from the repository root after setting `umask 0002` and configuring models/credentials. The first
+example runs an attempt; the temporary-file example exercises only the verifier.
 
 ```bash
 uv run --project runner agbench run \
@@ -21,8 +16,6 @@ uv run --project runner agbench run \
   --agent agents/sc/agent.yaml \
   --build
 ```
-
-本地验证 Verifier:
 
 ```bash
 tmp_dir="$(mktemp -d)"
@@ -32,10 +25,9 @@ AGBENCH_VERIFIER_LOG_DIR="$tmp_dir/logs" \
 tasks/tests/read-hello/tests/test.sh
 ```
 
-## Public Entry Points
+## Public Entry Points And Boundaries
 
-- `task.yaml`:声明 `workspace` environment,工作目录和 shared Verifier target.
-- `instruction.md`:Agent instruction.
-- `.dockerignore`:排除 local environment,cache 和 private Verifier files.
-- `environment/workspace/Dockerfile`:Task container image.
-- `tests/test.sh`:Verifier entry point.
+`task.yaml` declares nodes, workspaces, and the verifier target. `instruction.md` defines the Agent
+request. `environment/` contains independent task Dockerfiles; `.dockerignore` excludes private tests
+and local caches where present. `tests/test.sh` is the Harbor entry point. No other task's images or
+files are required. The selected architecture supplies MCP tools; the Runner supplies isolation.

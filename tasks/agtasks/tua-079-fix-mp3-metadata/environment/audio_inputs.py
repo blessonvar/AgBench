@@ -1,4 +1,4 @@
-"""准备固定 MP3 输入,在 build 阶段拒绝损坏音频或已填写的目标 metadata."""
+"""Prepare fixed MP3 inputs, rejecting corrupt audio or prefilled target metadata during build."""
 
 from __future__ import annotations
 
@@ -45,11 +45,11 @@ def _validate(path: Path, item: dict) -> dict:
 
 
 def prepare_audio_inputs(manifest_path: Path, output_dir: Path, cache_dir: Path) -> list[dict]:
-    """按 manifest 准备输入并返回逐文件 evidence.
+    """Prepare inputs from a manifest and return per-file evidence.
 
-    manifest_path 指向固定来源,size 和 SHA256;output_dir 是 Music 目录,cache_dir 保存下载缓存.
-    已存在的输入和缓存同样验证,不覆盖坏文件.格式或 metadata 不符抛 ValueError;
-    下载,probe 和完整 decode 失败保留 subprocess error.仅用于 build,不是 Verifier.
+    manifest_path pins sources, sizes, and SHA256; output_dir is Music; cache_dir holds downloads.
+    Validate existing inputs/caches too; never overwrite corrupt files. Invalid formats/metadata raise ValueError;
+    Download, probe, and full-decode failures retain subprocess errors. Build-only, not a Verifier.
     """
 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -90,7 +90,7 @@ def prepare_audio_inputs(manifest_path: Path, output_dir: Path, cache_dir: Path)
 
 
 def main() -> None:
-    """CLI 指定 manifest,output-dir 和 cache-dir;成功输出 JSON,失败返回非零 exit code."""
+    """Accept manifest/output/cache paths; print JSON on success and exit nonzero on failure."""
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=Path(__file__).with_name("audio-inputs.json"))

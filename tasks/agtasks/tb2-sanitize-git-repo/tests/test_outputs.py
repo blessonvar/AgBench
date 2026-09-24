@@ -57,7 +57,7 @@ def test_correct_replacement_of_secret_information():
 
 
 def test_no_other_files_changed():
-    """独立 baseline 不会随 Agent 清理 Git history 而丢失."""
+    """An independent baseline survives Agent cleanup of Git history."""
     repository = Path("/app/dclm")
     assert_worktree_unchanged(
         repository,

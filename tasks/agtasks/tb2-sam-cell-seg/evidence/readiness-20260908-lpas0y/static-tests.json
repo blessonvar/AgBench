@@ -1,6 +1,0 @@
-{
-  "command": "UV_CACHE_DIR=/tmp/effbench-sam-uv-cache uv run --project runner pytest tests/unit/research/terminal_bench_2_selection -q",
-  "exit_code": 0,
-  "result": "37 passed in 0.29s",
-  "scope": "验证当前 ready manifest 的三轮 evidence linkage,SAM CLI contract,原 reference/hidden bytes 与 fresh-import staged/0 boundary."
-}

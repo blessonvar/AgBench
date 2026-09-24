@@ -1,78 +1,20 @@
 {
-  "blockers": [],
-  "generated_files": {
-    "README.md": "4eb2aec55c0c53e5c8e548f11ac82464d6ff1d49797ebba051fee430cbad1b12",
-    "evidence/verifier-cache-20260909/README.md": "8830c0be57ddcf4a73c093b10cd80fb2f240b2816d4aac4ee8216563c8c921d1",
-    "evidence/verifier-cache-20260909/task-result.json": "d7a45bad6c54cf338aa097fa6be12ea3135ebf213033b83d219f7b87b52b8168",
-    "environment/.effbench-mcp/README.md": "b84ab46ecbb70e0f649a7dc304863c240dc9b6f574705c150cfa2d132a41b221",
-    "environment/.effbench-mcp/package.json": "b9e039a61fae13767eec50e26400f6d262fdf28c88125210a41e92220edc9f6d",
-    "environment/.effbench-mcp/pnpm-lock.yaml": "71b62eebe68818339e78ddba5005de77e088433dda12fa88a28a9a2f07e15ee1",
-    "environment/.effbench-mcp/pnpm-workspace.yaml": "40d8bf508ac9d336c9bb7742c40ecac2865c9ffdfa1ec76175a724b23a0fbcc9",
-    "environment/.effbench-mcp/src/main.ts": "59f03f097f46e2ab9f06a8608769225b62f0eeff33cc892d3f997c48fc237e45",
-    "environment/.effbench-mcp/src/server.ts": "2db57665d12688526831e71a0e34cdbfbeb153d58451a9d506743d2e144b0ee9",
-    "environment/.effbench-mcp/tsconfig.json": "a38cad7b37fe143d9d5c22108754502b33da9c2104d8d2969d26e712c93061d2",
-    "environment/Dockerfile.effbench": "c2d3883d833cae6970e68fd56b005586c8c74cb63f76a5a27521f90a30b1a42a",
-    "mcp/README.md": "b84ab46ecbb70e0f649a7dc304863c240dc9b6f574705c150cfa2d132a41b221",
-    "mcp/package.json": "b9e039a61fae13767eec50e26400f6d262fdf28c88125210a41e92220edc9f6d",
-    "mcp/pnpm-lock.yaml": "71b62eebe68818339e78ddba5005de77e088433dda12fa88a28a9a2f07e15ee1",
-    "mcp/pnpm-workspace.yaml": "40d8bf508ac9d336c9bb7742c40ecac2865c9ffdfa1ec76175a724b23a0fbcc9",
-    "mcp/src/main.ts": "59f03f097f46e2ab9f06a8608769225b62f0eeff33cc892d3f997c48fc237e45",
-    "mcp/src/server.ts": "2db57665d12688526831e71a0e34cdbfbeb153d58451a9d506743d2e144b0ee9",
-    "mcp/tsconfig.json": "a38cad7b37fe143d9d5c22108754502b33da9c2104d8d2969d26e712c93061d2",
-    "task.yaml": "9ebdc2d1f1655276dc8435184a221d878edf5b802b991f757d399bfd00df6a01",
-    "tests/README.md": "623c7eeb0918b75e153e59cb478a233f6886694f66cb93773743915e2f2ae2ae",
-    "tests/test.sh": "738748b144513687346eecf65f8c85a8bf50d5be88f404ce1d9714a89dc17a2e",
-    "tests/test.upstream.sh": "43fb67e537c7adc2df11c2367f47c876cb5d16a7c1ae16d0339c3a3364bb2b06",
-    "tests/mnist_assets.py": "324b573e0b45f15f2b5e84c8b3aa86928c1b64fae6666783ed44c62c6aca955e",
-    "tests/test_outputs.py": "a5b87782a655484e99b973cb1e8645a3e04e04609c5a8f6c801817512a7a456c",
-    "tests/private_mnist.py": "7d3889236fc285bc7f54bfa39d26428f32d291969a43454cb33e30d2a8540bcc",
-    "tests/upstream_test_outputs.py": "370702c57a4e0c85f70ee37a5c357ae3a5df8480a275bb6263b0376f2f6c093b",
-    "tests/assets/manifest.json": "717ad52cec6d00e5eba5eedc272be97f9de105dc0746b3bd71db1cfbe6179ab2",
-    "tests/assets/README.md": "2a97137f2a9411309c450b53657109ae0ab12a505e42eabad55325fb12a580bd",
-    "tests/assets/MNIST/raw/t10k-images-idx3-ubyte": "0fa7898d509279e482958e8ce81c8e77db3f2f8254e26661ceb7762c4d494ce7",
-    "tests/assets/MNIST/raw/t10k-labels-idx1-ubyte": "ff7bcfd416de33731a308c3f266cc351222c34898ecbeaf847f06e48f7ec33f2"
-  },
-  "preserved": [
-    "instruction.md",
-    "task.toml",
-    "solution/",
-    "tests assertions/data; official test.sh retained as test.upstream.sh when adapted",
-    "environment/ (except generated adapter files)"
-  ],
-  "schema_version": 1,
+  "schema_version": 2,
+  "task_id": "pytorch-model-cli",
   "source": {
     "commit": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
     "repository": "harbor-framework/terminal-bench-2",
     "tree_sha256": "132381bd628acec26ebaecd73cdafc3f30dc36c08ef9283adc5fc8547569e3e7"
   },
-  "status": "ready",
-  "task_id": "pytorch-model-cli",
-  "oracle_validation_passes": 3,
-  "historical_validation": {
-    "status": "ready",
-    "kind": "upstream_assertions_with_image_mnist_cache",
-    "notes": "旧 manifest 未独立记录 oracle_validation_passes,不为新 revision 推断或继承次数."
-  },
   "local_revision": {
     "id": "private-mnist-test-v1",
-    "date": "2026-09-09",
     "changes": [
-      "Verifier 改用晚注入的私有 MNIST test IDX,不使用可变 /app/data",
-      "仅 test split,download=False,不修改原 scoring assertions",
-      "坏 assets 在 pytest 前非零退出且不产生 reward"
+      "Use late-injected private MNIST test IDX files for the Verifier instead of mutable /app/data.",
+      "Use only the test split with download=False, preserving original scoring assertions.",
+      "Invalid assets cause a nonzero exit before pytest without producing a reward."
     ],
     "assets": "tests/assets/manifest.json",
-    "validation": {
-      "unit_tests": 17,
-      "host_asset_preflight": "passed",
-      "msi_reference_verifier": "passed",
-      "oracle_validation_passes": 3,
-      "controls_passed": 3,
-      "evidence": "evidence/verifier-cache-20260909/task-result.json",
-      "image_id": "sha256:bb00d670e4713169c76863ec2ea45b7b8fcaf951db533000a97d48b2ecafa418"
-    },
     "agent_visible_environment": "unchanged",
     "reference": "unchanged"
-  },
-  "notes": "当前 ready/3 来自 private-mnist-test-v1 的三个 MSI fresh-container 离线 Verifier 回归,不继承旧次数. Source identity 和旧评分保持不变,不回写历史结果."
+  }
 }

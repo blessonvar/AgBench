@@ -1,32 +1,41 @@
-# Terminal-Bench 2 password-recovery
+# tb2-password-recovery
 
-本 workload 从 pinned `terminal-bench-2` commit `69671fbaac6d67a7ef0dfec016cc38a64ef7a77c` 确定性 staged.
-Upstream `instruction.md`,`task.toml`,`environment/`,`solution/` 和 `tests/` 保持原始语义;
-`task.yaml`,`Dockerfile.effbench` 和 workload-local MCP 是 Effbench adapter.
-`tests/test.upstream.sh` 保留official bootstrap;`tests/test.sh`只移除runtime dependency downloads并执行相同assertions.
+Password recovery.
 
-## Import Status
-
-Status: `ready`.
-
-- None.
-
-`blocked` workload 必须先解决 `import-manifest.json` 中的 blockers,并用 upstream oracle
-重新验证,不得通过修改 assertions 或降低 reward boundary 解除阻塞.
+Source: `terminal_bench_2`, task `password-recovery`.
+Paper category: `complex_terminal_problem_solving`. Runtime network: `none`.
+See [Task Sources](../SOURCES.md) for attribution and license boundaries.
 
 ## Quick Start
 
+After [project setup](../../../README.md#quick-start), run from the project root:
+
 ```bash
-uv run --project runner effbench run \
-  workloads/terminal-bench-2/password-recovery/task.yaml \
-  --agent agents/pi-native/agent-deepseek.yaml \
-  --build
+umask 0002
+uv run --env-file .env --project runner agbench run \
+  tasks/agtasks/tb2-password-recovery/task.yaml --agent agents/sc/agent.yaml --build
 ```
+
+Use another architecture's `agent.yaml` after configuring its model/service requirements.
+Builds may download dependencies even when task runtime networking is disabled.
 
 ## Public Entry Points
 
-- `task.yaml`:Effbench workload declaration.
-- `environment/Dockerfile.effbench`:保留 upstream build 并注入 pinned Pi native MCP runtime.
-- `mcp/`:workload-local `read`,`bash`,`edit`,`write` MCP source.
-- `tests/test.sh`:未削弱的 Harbor-compatible Verifier.
-- `import-manifest.json`:source digest,generated file hashes,status 和 blockers.
+- `task.yaml`: Runtime declaration, build context, workspace, and network policy.
+- `instruction.md`: Agent-visible task and required outputs.
+- `environment/Dockerfile.agbench`: Active environment build entry point.
+- `tests/test.sh`: Private Harbor-compatible verifier, injected after Agent execution.
+- `solution/`: Reference implementation for dedicated validation, not Agent execution.
+- `metadata.yaml`: Stable ID, source benchmark, paper category, and resource profile.
+- `import-manifest.json`: Upstream source identity and retained task adaptations.
+
+## Boundaries
+
+The environment build context excludes private tests and reference solutions. The selected Agent
+architecture provides tools. Input assets, instructions, and verifier conditions define this task;
+do not change them to improve a model's score. A reference may use a fixed answer or gold artifact,
+which does not demonstrate independent Agent solving.
+
+See [Task Adaptations](../../../docs/WORKLOAD-REPAIRS.md) for retained corrections and limitations,
+and [Private Verifier Assets](../../../docs/VERIFIER-ASSETS.md) for cache isolation.
+[Release inventory](../release-manifest.json) records file integrity, not image or model acceptance.

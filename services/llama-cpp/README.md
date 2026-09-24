@@ -1,38 +1,79 @@
 # Local Inference Service
 
-CUDA 和 Vulkan 使用同一个 model profile 与 `launch.sh`,只有 backend build 和设备参数不同.
-模型只读挂载,服务使用 `agbench.role=llm-service` label 供 Runner 发现.
+CUDA and Vulkan share the model profile and `launch.sh`; backend builds and device parameters differ.
+Weights are mounted read-only. The `agbench.role=llm-service` label enables Runner discovery.
+
+## Host GPU Setup
+
+Install Docker Engine and Compose, and verify `docker info` works for the user running AgBench.
+Host drivers must support the actual GPU. AgBench does not install kernel drivers, configure the
+host GPU runtime, or change device permissions.
+
+### NVIDIA / CUDA
+
+Install a compatible NVIDIA driver and the
+[NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html).
+Follow its Docker runtime configuration steps. Schedule any required Docker daemon restart around
+existing containers. The supplied image builds with CUDA 12.8.1; a compatible host driver is required,
+but a host CUDA SDK or `nvcc` installation is not.
+
+```bash
+nvidia-smi
+docker run --rm --gpus all ubuntu nvidia-smi
+```
+
+Both commands should recognize the intended GPU. Set `CUDA_DOCKER_ARCH` in `device.env` for that GPU;
+the default `120` is not universal. See [Docker GPU access](https://docs.docker.com/engine/containers/gpu/).
+
+### AMD / Vulkan
+
+Use a Linux kernel, amdgpu driver, and firmware supporting the GPU. The image installs the Vulkan
+loader and Mesa user-space driver; this backend does not require a full host ROCm SDK.
+[Mesa RADV](https://docs.mesa3d.org/drivers/radv.html) explains the user-space/kernel-driver boundary.
+
+```bash
+ls -l /dev/dri/renderD* /dev/kfd
+```
+
+Select the correct render node with `LLAMA_RENDER_DEVICE` and ensure Docker can access it.
+The current Compose file also maps `/dev/kfd`, so that node must exist for this template to start;
+this is a template requirement, not a universal Vulkan requirement. Host `vulkaninfo` is an optional
+diagnostic requiring host Vulkan packages; the supplied container has its own user-space libraries.
 
 ## Quick Start
 
 ```bash
+umask 0002
 cp services/llama-cpp/device.env.example services/llama-cpp/device.env
-# 示例设置 LLAMA_MODEL_ROOT=.data/models;可修改为其他相对或绝对路径.
+# Edit model storage, GPU target/device, and KV capacity for your hardware.
+uv run models/download.py --dry-run
+uv run models/download.py
 uv run --project runner agbench serving config --backend cuda
 uv run --project runner agbench serving up --backend cuda
 curl --fail http://127.0.0.1:8080/health
 ```
 
-Vulkan 替换 `--backend cuda` 为 `--backend vulkan`.两个服务不同时启动.默认均为 8 slots;shared KV pool 默认 CUDA=65536,Vulkan=524288 tokens.
-设备文件中的显式 `LLAMA_CTX_SIZE` 或 `LLAMA_PARALLEL` 覆盖对应默认值.
-`--device-env PATH` 选择设备文件,模型由 `agbench.toml` 的 model_profile 统一选择.
-直接调用 Compose 不会读取 YAML profile,通常应使用上述 CLI.
+Wait for `/health` to succeed before starting tasks; model loading may take time.
+Use `--backend vulkan` for AMD; do not start both on the same endpoint. Both default to 8 slots.
+The shared KV pool defaults to 65536 tokens for CUDA and 524288 for Vulkan. Explicit
+`LLAMA_CTX_SIZE`/`LLAMA_PARALLEL` override these defaults. `--device-env PATH` chooses device settings;
+`agbench.toml` chooses the model profile. Direct Compose invocation does not resolve YAML profiles.
 
 ## Public Entry Points
 
-- `compose.cuda.yaml`:固定 llama.cpp revision 的 CUDA build 和 GPU access.
-- `compose.vulkan.yaml`:同一 revision 的 Vulkan build 和 GPU access.
-- `launch.sh`:将解析后的模型与设备配置转换为 llama-server argv,可选 MTP.
-- `device.env.example`:设备参数模板,不包含模型信息.
-- `agbench_runner.serving.manage_serving`:profile 与设备文件解析后调用 Compose.
+- `compose.cuda.yaml` / `compose.vulkan.yaml`: pinned llama.cpp source builds and GPU access.
+- `launch.sh`: resolved configuration to llama-server arguments, including optional MTP.
+- `device.env.example`: device settings without model definitions.
+- `agbench_runner.serving.manage_serving`: resolve configuration and invoke Compose.
 
-Host 必须准备驱动,Docker 和可访问的 GPU.NVIDIA 另需 Container Toolkit.
-源码从固定 Git revision 获取,无需本地 checkout;模型权重可用独立 [download.py](../../models/README.md#download-local-models) 脚本准备.
-Profile 中 model_file/draft_file 相对 LLAMA_MODEL_ROOT 解析,实际输入以 [Model Profiles](../../models/README.md) 为准.
+The host needs drivers, Docker, and GPU access; NVIDIA additionally needs Container Toolkit.
+The build fetches the pinned Git revision without a local llama.cpp checkout. Use the standalone
+[model downloader](../../models/README.md#download-local-models) to prepare weights. Main/draft paths
+resolve under `LLAMA_MODEL_ROOT`.
 
 ## Lifecycle
 
-`agbench serving config` 只检查配置,`up` 构建并启动,`down` 停止并移除.
-Agent service 独立管理.修改 profile/device file 后应重新创建相应服务.
-共享容量和 Agent context 的区别见 [Configuration](../../docs/CONFIGURATION.md).
-基础 image 和系统 package 未锁定 patch;精确复现需保存实际 image digest 和模型 hashes.
+`serving config` inspects configuration, `up` builds and starts, and `down` stops/removes the service.
+Agent services are independent. Recreate services after profile or device changes. Shared KV capacity
+and Agent context differ; see [Configuration](../../docs/CONFIGURATION.md). Base images and system
+package patches are not fully pinned; retain actual image digests and model hashes for reproduction.

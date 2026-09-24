@@ -15,8 +15,7 @@
         "path": "solution/assets/files/44422f65906887e4f7f726bf2308afaefddc9c8f46f5044cf584d2f615467871.js",
         "sha256": "44422f65906887e4f7f726bf2308afaefddc9c8f46f5044cf584d2f615467871",
         "source_url": "https://drive.google.com/uc?export=download&id=1t5Llhn6seDUXVs-eILu6CjwFEQL9Z5Qm",
-        "upstream_resolved_url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/1e112283c4ecb08d6fed8069bca7de74fa2f12aa/multi_apps/74d5859f-ed66-4d3e-aa0e-93d7a592ce41/file_1t5Llhn6seDUXVs-eILu6CjwFEQL9Z5Qm.bin",
-        "evidence": "evidence/js-gold-v1/provenance.json"
+        "upstream_resolved_url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/1e112283c4ecb08d6fed8069bca7de74fa2f12aa/multi_apps/74d5859f-ed66-4d3e-aa0e-93d7a592ce41/file_1t5Llhn6seDUXVs-eILu6CjwFEQL9Z5Qm.bin"
       }
     },
     {
@@ -56,8 +55,7 @@
         "path": "solution/assets/files/8d579f0799f3083f291d85dba02399b3458d59085bd2a19aced516becbb62d18.js",
         "sha256": "8d579f0799f3083f291d85dba02399b3458d59085bd2a19aced516becbb62d18",
         "source_url": "https://drive.google.com/uc?export=download&id=14YYnhCfRtHQNk8M4fBPaUQeteoFMGBsA",
-        "upstream_resolved_url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/1e112283c4ecb08d6fed8069bca7de74fa2f12aa/multi_apps/74d5859f-ed66-4d3e-aa0e-93d7a592ce41/file_14YYnhCfRtHQNk8M4fBPaUQeteoFMGBsA.bin",
-        "evidence": "evidence/js-gold-v1/provenance.json"
+        "upstream_resolved_url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/1e112283c4ecb08d6fed8069bca7de74fa2f12aa/multi_apps/74d5859f-ed66-4d3e-aa0e-93d7a592ce41/file_14YYnhCfRtHQNk8M4fBPaUQeteoFMGBsA.bin"
       }
     }
   ]

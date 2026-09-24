@@ -1,5 +1,5 @@
 #!/opt/effbench/asr/venv/bin/python
-"""通过固定 English CPU ASR 转写用户指定录音,不解析任务答案或访问 private GT."""
+"""Transcribe user-specified audio with fixed English CPU ASR without interpreting answers or reading private GT."""
 
 import argparse
 import hashlib
@@ -26,7 +26,7 @@ TRANSCRIBE_OPTIONS = {"language": "en", "task": "transcribe", "beam_size": 5,
 
 
 def load_model():
-    """只加载本地固定模型;缺文件/版本不符/CPU int8 不可用时失败,禁止自动下载或 GPU fallback."""
+    """Load only the pinned local model; fail on missing files, wrong versions, or unavailable CPU int8; never download or fall back to GPU."""
     os.environ.update(ENVIRONMENT)
     spec = json.loads((ROOT / "model.json").read_text(encoding="utf-8"))
     for name, expected in spec["files"].items():
@@ -48,7 +48,7 @@ def load_model():
 
 
 def transcribe(path: Path) -> dict:
-    """转写现有 path 并返回 segments/text 与 wall/RSS evidence;不写任何答案文件,错误由 caller 处理."""
+    """Transcribe a path into segments/text and wall/RSS evidence; write no answers and let callers handle errors."""
     if not path.is_file():
         raise ValueError(f"audio input is not a file: {path}")
     started = time.monotonic()
@@ -69,7 +69,7 @@ def transcribe(path: Path) -> dict:
 
 
 def main(argv=None) -> int:
-    """CLI 接受 audio path 和可选 --output;--check 只加载模型,永不转写,失败返回非零."""
+    """Accept audio and optional --output; --check only loads the model; failures exit nonzero."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("audio", nargs="?", type=Path)
     parser.add_argument("--output", type=Path, help="JSON output path; omitted means stdout")

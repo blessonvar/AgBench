@@ -1,9 +1,12 @@
 # Documentation
 
-- [Configuration](CONFIGURATION.md):配置归属,模型 profiles 和路径规则.
-- [Organizations](AGENT-ORGANIZATIONS.md):四种组织的角色和工具权限.
-- [Artifacts](ARTIFACTS.md):公开原始输出边界.
-- [Panels](../benchmarks/README.md):task manifest Schema 和运行入口.
+- [Configuration](CONFIGURATION.md): model, device, architecture, and task contracts.
+- [Agent Organizations](AGENT-ORGANIZATIONS.md): roles, budgets, and comparison boundaries.
+- [Artifacts](ARTIFACTS.md): attempt and experiment records.
+- [Validation](VALIDATION.md): validation evidence and known limitations.
+- [Release Boundary](RELEASE-BOUNDARY.md): tracked content, exclusions, language, and release decisions.
+- [Verifier Assets](VERIFIER-ASSETS.md): private cache and retrieval audit.
+- [Workload Repairs](WORKLOAD-REPAIRS.md): approved task revisions and historical evidence.
 
-- [Workload Repairs](WORKLOAD-REPAIRS.md):AOC 已批准 task 修订与保留限制.
-- [Verifier Assets](VERIFIER-ASSETS.md):私有缓存来源与评分/基础设施失败边界.
+Start with the root README. Historical task evidence describes its recorded revision, not automatic
+acceptance of the current source or deployed images.

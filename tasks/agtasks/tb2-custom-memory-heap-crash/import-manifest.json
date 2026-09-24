@@ -1,40 +1,9 @@
 {
-  "blockers": [],
-  "generated_files": {
-    "README.md": "652e3ecb8bfa44a04e3aaf12cb91ffafd05f82bd91fc2768c2844ebb9152d35c",
-    "environment/.effbench-mcp/README.md": "b84ab46ecbb70e0f649a7dc304863c240dc9b6f574705c150cfa2d132a41b221",
-    "environment/.effbench-mcp/package.json": "b9e039a61fae13767eec50e26400f6d262fdf28c88125210a41e92220edc9f6d",
-    "environment/.effbench-mcp/pnpm-lock.yaml": "71b62eebe68818339e78ddba5005de77e088433dda12fa88a28a9a2f07e15ee1",
-    "environment/.effbench-mcp/pnpm-workspace.yaml": "40d8bf508ac9d336c9bb7742c40ecac2865c9ffdfa1ec76175a724b23a0fbcc9",
-    "environment/.effbench-mcp/src/main.ts": "59f03f097f46e2ab9f06a8608769225b62f0eeff33cc892d3f997c48fc237e45",
-    "environment/.effbench-mcp/src/server.ts": "2db57665d12688526831e71a0e34cdbfbeb153d58451a9d506743d2e144b0ee9",
-    "environment/.effbench-mcp/tsconfig.json": "a38cad7b37fe143d9d5c22108754502b33da9c2104d8d2969d26e712c93061d2",
-    "environment/Dockerfile.effbench": "19d5fe09b82b82861f7958d60a75e9bc261fe971d3b65d4f979828f95b3325b8",
-    "mcp/README.md": "b84ab46ecbb70e0f649a7dc304863c240dc9b6f574705c150cfa2d132a41b221",
-    "mcp/package.json": "b9e039a61fae13767eec50e26400f6d262fdf28c88125210a41e92220edc9f6d",
-    "mcp/pnpm-lock.yaml": "71b62eebe68818339e78ddba5005de77e088433dda12fa88a28a9a2f07e15ee1",
-    "mcp/pnpm-workspace.yaml": "40d8bf508ac9d336c9bb7742c40ecac2865c9ffdfa1ec76175a724b23a0fbcc9",
-    "mcp/src/main.ts": "59f03f097f46e2ab9f06a8608769225b62f0eeff33cc892d3f997c48fc237e45",
-    "mcp/src/server.ts": "2db57665d12688526831e71a0e34cdbfbeb153d58451a9d506743d2e144b0ee9",
-    "mcp/tsconfig.json": "a38cad7b37fe143d9d5c22108754502b33da9c2104d8d2969d26e712c93061d2",
-    "task.yaml": "8350727de4d3c909c989967f79b21390cd8432651666248ea2c700d5e970818c",
-    "tests/README.md": "51fbea49f485cda2169182e72048e0a343b957fe1c9acf51b058b1042aec669f",
-    "tests/test.sh": "31f7b4bc2794fbac16ee1abbea50d9c48da8015ccaf3e89bd4a10cbe8ddadac0",
-    "tests/test.upstream.sh": "70a2b55f0c5757f6b123a216dfd202be4a646680bced28dddcd31fd8959a058f"
-  },
-  "preserved": [
-    "instruction.md",
-    "task.toml",
-    "solution/",
-    "tests assertions/data; official test.sh retained as test.upstream.sh when adapted",
-    "environment/ (except generated adapter files)"
-  ],
-  "schema_version": 1,
+  "schema_version": 2,
+  "task_id": "custom-memory-heap-crash",
   "source": {
     "commit": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
     "repository": "harbor-framework/terminal-bench-2",
     "tree_sha256": "0fbf6a3128751eb081f62748fb1eeb8794d77a8e8fdc1cf0161aca42439d874a"
-  },
-  "status": "ready",
-  "task_id": "custom-memory-heap-crash"
+  }
 }

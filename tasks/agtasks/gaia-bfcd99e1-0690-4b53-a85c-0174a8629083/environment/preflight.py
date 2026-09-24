@@ -1,4 +1,4 @@
-"""验证固定附件与解析依赖,不读取 private GT 或生成答案."""
+"""Validate fixed attachments and parser dependencies without private GT or answer generation."""
 
 import argparse
 import hashlib
@@ -13,7 +13,7 @@ from pypdf import PdfReader
 
 
 def validate_input(path: Path) -> dict:
-    """检查 path 的 hash,ZIP members 与文档可解析性,失败时抛出异常."""
+    """Check the hash, ZIP members, and document parsing; raise on failure."""
     asset = json.loads(Path(__file__).with_name("assets.json").read_text())
     if hashlib.sha256(path.read_bytes()).hexdigest() != asset["sha256"]:
         raise ValueError("input SHA256 mismatch")

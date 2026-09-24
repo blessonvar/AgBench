@@ -1,15 +1,10 @@
 {
-  "network": "bridge",
-  "notes": "live retrieval is allowed; snapshot reproducibility is not guaranteed; upstream oracle passed the Verifier in three fresh containers",
-  "oracle_validation_passes": 3,
-  "schema_version": 1,
-  "selection_class": "information_retrieval",
+  "schema_version": 2,
+  "task_id": "48eb8242-1099-4c26-95d4-ef22b002457a",
   "source": {
     "adapter": "harbor-framework/harbor",
     "adapter_commit": "5c8b5b86936e6db7b8d8ddbc3c3f88b1ff42c062",
     "repository": "gaia-benchmark/GAIA"
   },
-  "source_tree_sha256": "6ff43137ae8e141c13661007daf0ed7d81b80f719ef314004f13af2910264e4e",
-  "status": "ready",
-  "task_id": "48eb8242-1099-4c26-95d4-ef22b002457a"
+  "source_tree_sha256": "6ff43137ae8e141c13661007daf0ed7d81b80f719ef314004f13af2910264e4e"
 }

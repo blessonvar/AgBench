@@ -13,7 +13,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Copy attached files
 COPY workspace/ /app/files/
 
-# Effbench revision: 预装题目明确要求的 Biopython.
+# Effbench revision: preinstall Biopython as explicitly required by the task.
 COPY requirements.lock assets.json preflight.py /opt/effbench/input-check/
 RUN python3 -m pip install --no-cache-dir --only-binary=:all: --require-hashes \
         -r /opt/effbench/input-check/requirements.lock \

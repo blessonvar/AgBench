@@ -1,46 +1,41 @@
-# 6359a0b1-8f7b-499b-9336-840f9ab90688
+# gaia-6359a0b1-8f7b-499b-9336-840f9ab90688
 
-本 workload 从 pinned GAIA via Harbor package 导入.任务摘要:从 diagram 计算 polygon area.
+Calculate polygon area from a diagram.
 
-## Public Entry Points
-
-- `task.yaml`:Effbench workload declaration.
-- `instruction.md`:Upstream Agent instruction.
-- `tests/test.sh`:Upstream Harbor-compatible Verifier.
-- `import-manifest.json`:Source digest,network policy 和 validation state.
-- `environment/requirements.lock`:Pillow exact version 与 package SHA256.
-- `environment/preflight.py`:校验 PNG hash,format 和全部像素解码.
+Source: `gaia`, task `6359a0b1-8f7b-499b-9336-840f9ab90688`.
+Paper category: `local_file_analysis`. Runtime network: `none`.
+See [Task Sources](../SOURCES.md) for attribution and license boundaries.
 
 ## Quick Start
 
-```bash
-uv run --project runner effbench run workloads/gaia/6359a0b1-8f7b-499b-9336-840f9ab90688/task.yaml --agent agents/pi-native/agent-qwen.yaml --build
-```
-
-## Revision Boundary
-
-`gaia-polygon-decoder-r1` 仅预装 Pillow 并在 image build 时验证附件,不修改 instruction,GT `39`
-或 network policy.不加入 OCR,vision model 或人工文字描述,不声称 decoder 等同于图像理解能力.
-现有 `solution/solve.sh` 仍为 upstream hardcoded-answer smoke fixture,不是 image→answer reference.
-MSI 完整 active image 与三轮 fresh-container PNG preflight 均已通过,见
-[Validation Evidence](evidence/validation-20260908/task-result.json).按确认仅保留 Pillow,不加 OCR.
-上述旧 preflight 不构成真实 image→answer reference validation.随后实际读图诊断确认边长
-一致,分层面积为 `20 + 8 + 2 + 5 + 4 = 39`,不按像素比例推算面积.
-
-## Deployment Regression
-
-2026-09-08 重新构建完整 active Dockerfile,三轮 fresh-container 输入检查及原
-hardcoded reference→Verifier 均通过,每轮 reward=`1`,错误答案反例 reward=`0`.
-当前 revision 为 `ready`,validation kind 为 `answer_acceptance`,不冒充自动视觉求解.
-MSI 正式 `:dev` 已指向验证 image,旧 image 保留为独立 backup tag.
-Image ID,source hashes,三轮结果和部署记录见
-[Readiness Evidence](evidence/readiness-20260908/task-result.json).
-
-Input hash 位于 `environment/assets.json`,build preflight evidence 位于
-`/opt/effbench/input-check/result.json`.Upstream base image tag 尚未冻结成 digest.
+After [project setup](../../../README.md#quick-start), run from the project root:
 
 ```bash
-docker exec "$EFFBENCH_WORKSPACE_CONTAINER" python3 /opt/effbench/input-check/preflight.py
+umask 0002
+uv run --env-file .env --project runner agbench run \
+  tasks/agtasks/gaia-6359a0b1-8f7b-499b-9336-840f9ab90688/task.yaml --agent agents/sc/agent.yaml --build
 ```
 
-Host Tests 及依赖安装命令见 [`GAIA Tests`](../../../tests/integration/workloads/gaia/README.md).
+Use another architecture's `agent.yaml` after configuring its model/service requirements.
+Builds may download dependencies even when task runtime networking is disabled.
+
+## Public Entry Points
+
+- `task.yaml`: Runtime declaration, build context, workspace, and network policy.
+- `instruction.md`: Agent-visible task and required outputs.
+- `environment/Dockerfile.agbench`: Active environment build entry point.
+- `tests/test.sh`: Private Harbor-compatible verifier, injected after Agent execution.
+- `solution/`: Reference implementation for dedicated validation, not Agent execution.
+- `metadata.yaml`: Stable ID, source benchmark, paper category, and resource profile.
+- `import-manifest.json`: Upstream source identity and retained task adaptations.
+
+## Boundaries
+
+The environment build context excludes private tests and reference solutions. The selected Agent
+architecture provides tools. Input assets, instructions, and verifier conditions define this task;
+do not change them to improve a model's score. A reference may use a fixed answer or gold artifact,
+which does not demonstrate independent Agent solving.
+
+See [Task Adaptations](../../../docs/WORKLOAD-REPAIRS.md) for retained corrections and limitations,
+and [Private Verifier Assets](../../../docs/VERIFIER-ASSETS.md) for cache isolation.
+[Release inventory](../release-manifest.json) records file integrity, not image or model acceptance.

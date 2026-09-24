@@ -170,16 +170,16 @@ def check_slide_numbers_color(pptx_file_path):
 #     return similarity_index
 
 def get_all_text_shapes(slide):
-    """递归获取slide中所有包含文本的shapes，包括GROUP内部的"""
+    """Recursively collect text-bearing slide shapes, including those inside GROUP elements."""
     
     def extract_text_shapes(shape):
         results = []
         
-        # 检查当前shape是否有文本
+        # Check whether the current shape contains text.
         if hasattr(shape, "text") and hasattr(shape, "text_frame"):
             results.append(shape)
         
-        # 如果是GROUP，递归检查内部shapes
+        # Recurse into shapes within GROUP elements.
         if hasattr(shape, 'shapes'):
             for sub_shape in shape.shapes:
                 results.extend(extract_text_shapes(sub_shape))
@@ -869,13 +869,13 @@ def check_left_panel(accessibility_tree):
 
     root = ET.fromstring(accessibility_tree)
 
-    # 遍历所有 document-frame 节点
+    # Visit all document-frame nodes.
     for doc_frame in root.iter('document-frame'):
         if doc_frame.attrib.get("name") == "Slides View":
-            # 说明 Slides View 存在，即左侧面板已打开
+            # Slides View exists, indicating that the left panel is open.
             return 1.
 
-    # 没找到 Slides View，认为左侧面板未打开
+    # No Slides View means the left panel is considered closed.
     return 0.
 
 
@@ -894,7 +894,7 @@ def check_transition(pptx_file, rules):
             return 0.
 
         with zip_ref.open(slide_name) as slide_file:
-            # 解析XML
+            # Parse XML.
             tree = ET.parse(slide_file)
             root = tree.getroot()
 
@@ -922,10 +922,10 @@ def check_page_number_colors(pptx_file, rules):
     logger.info(f"color: {color}")
     
     def parse_rgb(rgb_str):
-        """解析RGB颜色字符串，支持带或不带#前缀的格式"""
+        """Parse an RGB color string with or without a leading #."""
         if rgb_str is None:
             return None
-        # 移除#前缀（如果存在）
+        # Remove the optional # prefix.
         rgb_str = rgb_str.lstrip('#')
         if len(rgb_str) != 6:
             return None
@@ -972,52 +972,52 @@ def check_page_number_colors(pptx_file, rules):
                 'p': 'http://schemas.openxmlformats.org/presentationml/2006/main',
             }
 
-            # 首先尝试通过占位符类型定位页码占位符
-            # 页码占位符通常有 phType="sldNum" 属性
+            # First locate the page-number placeholder by its type.
+            # Page-number placeholders usually have phType="sldNum".
             slide_number_ph = root.find('.//p:ph[@type="sldNum"]', namespaces)
             slides_color_val = None
             
             if slide_number_ph is not None:
-                # 在页码占位符内查找颜色
+                # Find colors within the page-number placeholder.
                 color_elem = slide_number_ph.find('.//a:solidFill//a:srgbClr', namespaces)
                 if color_elem is not None:
                     slides_color_val = color_elem.get('val')
                     logger.info(f"Found slide number color via phType: {slides_color_val}")
             
-            # 如果通过占位符类型没找到，尝试查找包含页码文本的占位符
+            # If the placeholder type did not match, search for page-number text.
             if slides_color_val is None:
-                # 查找所有占位符
+                # Find all placeholders.
                 all_ph = root.findall('.//p:ph', namespaces)
                 for ph in all_ph:
-                    # 检查占位符类型或查找包含页码相关文本的元素
+                    # Check placeholder types or elements containing page-number text.
                     ph_type = ph.get('type')
                     if ph_type == 'sldNum' or ph_type == 'ftr' or ph_type == 'dt':
-                        # 在这些占位符中查找颜色
+                        # Look for colors in these placeholders.
                         color_elem = ph.find('.//a:solidFill//a:srgbClr', namespaces)
                         if color_elem is not None:
                             slides_color_val = color_elem.get('val')
                             logger.info(f"Found color in placeholder type {ph_type}: {slides_color_val}")
                             break
             
-            # 如果还是没找到，尝试查找文本运行中的颜色（页码可能在文本运行中）
+            # Fall back to text-run colors, where page numbers may appear.
             if slides_color_val is None:
-                # 查找所有文本运行中的颜色
+                # Find colors across all text runs.
                 text_runs = root.findall('.//a:rPr//a:solidFill//a:srgbClr', namespaces)
                 if text_runs:
-                    # 通常页码颜色是最后一个或倒数第二个文本运行的颜色
-                    # 但更安全的方法是查找所有颜色，然后检查哪个最可能是页码颜色
+                    # The page-number color is usually in the last or penultimate text run.
+                    # Inspect all colors to identify the most likely page-number color.
                     for color_elem in reversed(text_runs):
                         color_val = color_elem.get('val')
-                        if color_val and color_val != '000000':  # 跳过黑色（默认颜色）
+                        if color_val and color_val != '000000':  # Skip black, the default color.
                             slides_color_val = color_val
                             logger.info(f"Found color in text run: {slides_color_val}")
                             break
             
-            # 最后的回退方案：使用所有颜色元素中的非黑色颜色
+            # Final fallback: use a non-black color from all color elements.
             if slides_color_val is None:
                 color_elems = root.findall('.//a:solidFill//a:srgbClr', namespaces)
                 logger.info(f"color_elems count: {len(color_elems)}")
-                # 从后往前查找非黑色颜色
+                # Search backward for a non-black color.
                 for color_elem in reversed(color_elems):
                     color_val = color_elem.get('val')
                     if color_val and color_val != '000000':
@@ -1025,7 +1025,7 @@ def check_page_number_colors(pptx_file, rules):
                         logger.info(f"Using fallback color: {slides_color_val}")
                         break
                 
-                # 如果所有颜色都是黑色，使用最后一个
+                # If all colors are black, use the last one.
                 if slides_color_val is None and color_elems:
                     slides_color_val = color_elems[-1].get('val')
                     logger.info(f"Using last color element: {slides_color_val}")

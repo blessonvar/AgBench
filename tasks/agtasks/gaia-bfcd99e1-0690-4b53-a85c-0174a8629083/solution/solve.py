@@ -1,4 +1,4 @@
-"""从 PDF qualifications 与 XLSX applicants 计算答案,不读取 private GT."""
+"""Compute answers from PDF qualifications and XLSX applicants without reading private GT."""
 
 import argparse
 from io import BytesIO
@@ -22,7 +22,7 @@ def _alternatives(text: str) -> set[str]:
 
 
 def parse_requirements(text: str) -> dict:
-    """解析 PDF 的七类 qualifications;未识别或重复规则抛出 ValueError."""
+    """Parse seven PDF qualifications; raise ValueError for unknown or duplicate rules."""
     if text.count("Qualifications:") != 1 or text.count("How to Apply:") != 1:
         raise ValueError("missing qualification section")
     section = text.split("Qualifications:", 1)[1].split("How to Apply:", 1)[0]
@@ -64,7 +64,7 @@ def _number(value: object) -> float:
 
 
 def missing_qualifications(row: dict, rules: dict) -> tuple[str, ...]:
-    """返回一名 applicant 未满足的 PDF bullet IDs;非法 numeric/boolean 值抛出 ValueError."""
+    """Return an applicant's unmet PDF bullet IDs; raise ValueError for invalid numeric/boolean values."""
     for field in ("Lab Trained (Y/N)", "Citizen (Y/N)"):
         if row[field] not in {"Y", "N"}:
             raise ValueError(f"invalid Y/N value: {field}")
@@ -77,7 +77,7 @@ def missing_qualifications(row: dict, rules: dict) -> tuple[str, ...]:
         "lab": row["Lab Trained (Y/N)"] == "Y",
         "publications": _number(row["Publications"]) >= rules["publications"],
         "citizen": row["Citizen (Y/N)"] == "Y",
-        # Workbook 单元格是一个 language label,不能做 Fortran substring 匹配.
+        # The workbook cell is a language label, not a Fortran substring match.
         "programming": row["Programming Lang"] in rules["programming"],
         "second_language": len(languages) >= rules["second_language"],
     }
@@ -85,7 +85,7 @@ def missing_qualifications(row: dict, rules: dict) -> tuple[str, ...]:
 
 
 def solve(path: Path) -> int:
-    """读取 path ZIP 中的 PDF/XLSX,返回恰好缺一项的人数;缺失或无效输入抛出异常."""
+    """Read PDF/XLSX from a ZIP and count applicants missing exactly one criterion; raise on invalid input."""
     with ZipFile(path) as archive:
         if archive.testzip() is not None:
             raise ValueError("invalid ZIP member CRC")

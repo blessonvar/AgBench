@@ -1,51 +1,17 @@
 {
-  "network": "bridge",
-  "notes": "私有Verifier缓存已在MSI通过新离线三轮原reference和负例回归.原评分不变,旧readiness保留为历史evidence;不是Agent E2E.",
-  "oracle_validation_passes": 3,
-  "schema_version": 1,
-  "selection_class": "multimedia_design",
+  "schema_version": 2,
+  "task_id": "049-remove-dog-background",
   "source": {
     "commit": "3497fd320abcafaf4797424192c891a593fd7964",
     "repository": "facebookresearch/TUA-Bench"
   },
   "source_tree_sha256": "53ad13f15b362b445aee3ed4c8646151150ede65802bc7f7614821ebc457244f",
-  "status": "ready",
-  "task_id": "049-remove-dog-background",
-  "pre_offline_verifier_validation": {
-    "status": "ready",
-    "oracle_validation_passes": 3,
-    "local_revision_validation": null,
-    "reference_validation_kind": null
-  },
+  "reference_validation_kind": "gold_acceptance",
   "verifier_assets_revision": {
     "id": "tua-private-verifier-assets-v1",
     "manifest": "tests/assets/manifest.json",
     "source_commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa",
     "score_semantics": "unchanged",
-    "runtime_network": "none",
-    "validation": "passed"
-  },
-  "local_revision_validation": {
-    "status": "validated",
-    "date": "2026-09-09",
-    "host": "msi",
-    "evidence": "evidence/verifier-cache-20260909/task-result.json",
-    "image_id": "sha256:08edba7e15573777ab620ee35ef89ab73ce83b64a9ddd3a996e2d1dad6368545",
-    "image_tag": "effbench/tua-049-remove-dog-background:dev",
-    "offline_reference_verifier": "passed",
-    "fresh_container_rounds": 3,
-    "reference_validation_kind": "gold_acceptance",
-    "reference_rewards": [
-      1,
-      1,
-      1
-    ],
-    "baseline_reward": 0,
-    "verifier_network": "offline",
-    "reference_network": "bridge",
-    "missing_cache": "nonzero_exit_without_reward",
-    "corrupt_cache": "nonzero_exit_without_reward",
-    "agent_e2e": "not_run"
-  },
-  "reference_validation_kind": "gold_acceptance"
+    "runtime_network": "none"
+  }
 }

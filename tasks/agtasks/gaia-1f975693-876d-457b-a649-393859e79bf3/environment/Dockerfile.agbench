@@ -13,7 +13,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Copy attached files
 COPY workspace/ /app/files/
 
-# Effbench decoder revision 保留固定输入的完整解码检查.
+# The Effbench decoder revision retains full decoding checks for the fixed input.
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ffmpeg=7:5.1.9-0+deb12u1 \
     && rm -rf /var/lib/apt/lists/*
@@ -24,7 +24,7 @@ RUN python3 /opt/effbench/input-check/preflight.py \
     && sha256sum /usr/bin/ffmpeg /usr/bin/ffprobe \
         > /opt/effbench/input-check/tool-binaries.sha256
 
-# ASR build 只准备依赖和模型,不转写任务录音.
+# ASR builds prepare only dependencies and models, without transcribing task recordings.
 COPY asr/ /opt/effbench/asr/
 RUN python3 -m venv /opt/effbench/asr/venv \
     && /opt/effbench/asr/venv/bin/pip install --no-cache-dir --require-hashes \

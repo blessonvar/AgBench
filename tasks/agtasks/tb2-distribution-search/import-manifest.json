@@ -1,40 +1,9 @@
 {
-  "blockers": [],
-  "generated_files": {
-    "README.md": "9082c99139670cc7efe6bea1a25dbf56d43dbca2b9ff1325ba3b322a5cc036f3",
-    "environment/.effbench-mcp/README.md": "b84ab46ecbb70e0f649a7dc304863c240dc9b6f574705c150cfa2d132a41b221",
-    "environment/.effbench-mcp/package.json": "b9e039a61fae13767eec50e26400f6d262fdf28c88125210a41e92220edc9f6d",
-    "environment/.effbench-mcp/pnpm-lock.yaml": "71b62eebe68818339e78ddba5005de77e088433dda12fa88a28a9a2f07e15ee1",
-    "environment/.effbench-mcp/pnpm-workspace.yaml": "40d8bf508ac9d336c9bb7742c40ecac2865c9ffdfa1ec76175a724b23a0fbcc9",
-    "environment/.effbench-mcp/src/main.ts": "59f03f097f46e2ab9f06a8608769225b62f0eeff33cc892d3f997c48fc237e45",
-    "environment/.effbench-mcp/src/server.ts": "2db57665d12688526831e71a0e34cdbfbeb153d58451a9d506743d2e144b0ee9",
-    "environment/.effbench-mcp/tsconfig.json": "a38cad7b37fe143d9d5c22108754502b33da9c2104d8d2969d26e712c93061d2",
-    "environment/Dockerfile.effbench": "13f41f9ce4fb582809cd95dfa6a5d758e8a47ddf7c85dcc0dd934d8b8277008f",
-    "mcp/README.md": "b84ab46ecbb70e0f649a7dc304863c240dc9b6f574705c150cfa2d132a41b221",
-    "mcp/package.json": "b9e039a61fae13767eec50e26400f6d262fdf28c88125210a41e92220edc9f6d",
-    "mcp/pnpm-lock.yaml": "71b62eebe68818339e78ddba5005de77e088433dda12fa88a28a9a2f07e15ee1",
-    "mcp/pnpm-workspace.yaml": "40d8bf508ac9d336c9bb7742c40ecac2865c9ffdfa1ec76175a724b23a0fbcc9",
-    "mcp/src/main.ts": "59f03f097f46e2ab9f06a8608769225b62f0eeff33cc892d3f997c48fc237e45",
-    "mcp/src/server.ts": "2db57665d12688526831e71a0e34cdbfbeb153d58451a9d506743d2e144b0ee9",
-    "mcp/tsconfig.json": "a38cad7b37fe143d9d5c22108754502b33da9c2104d8d2969d26e712c93061d2",
-    "task.yaml": "f4d153cf3b85b2527ae983ecdadf1b9164afd85e7a0be5cd979909dc6ac9b902",
-    "tests/README.md": "bb1291cf527342738aa826082aba0da5c4ef8839e1da03ea6f6392009eda6f68",
-    "tests/test.sh": "e6ff6afad8be36788f4d9bab0403f4897433d66bccbf947e44776e821e452325",
-    "tests/test.upstream.sh": "3eb007081bf3cfef18cf9ef7ebb44b0a93f133e3d1f0fd44a0417e5a263b0ca5"
-  },
-  "preserved": [
-    "instruction.md",
-    "task.toml",
-    "solution/",
-    "tests assertions/data; official test.sh retained as test.upstream.sh when adapted",
-    "environment/ (except generated adapter files)"
-  ],
-  "schema_version": 1,
+  "schema_version": 2,
+  "task_id": "distribution-search",
   "source": {
     "commit": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
     "repository": "harbor-framework/terminal-bench-2",
     "tree_sha256": "623ab98503d37057ee9a1fe07c1800c78d7e632fda676a7360f1252e97db55e4"
-  },
-  "status": "ready",
-  "task_id": "distribution-search"
+  }
 }

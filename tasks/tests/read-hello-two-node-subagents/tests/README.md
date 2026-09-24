@@ -1,5 +1,8 @@
 # Read Hello Two Node Subagents Verifier Tests
 
-- `test.sh`:运行 standard-library Verifier,并根据 result 写入 Harbor reward.
-- `test_output.py`:可直接执行或由 pytest 收集,比较 ordered two-node response 与 private ground truth.
-- `ground-truth.txt`:Verifier-only expected ordered response.
+- `test.sh`: run the standard-library verifier and write Harbor reward.
+- `test_output.py`: executable or pytest-collected comparison of final response with private expected output.
+- `ground-truth.txt`: verifier-only expected content, ordered by node for two-node fixtures.
+
+The single-node comparison ignores trailing line endings. These checks do not validate delegation
+or tool-routing traces; those belong to Runner/architecture tests.

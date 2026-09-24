@@ -1,3 +1,3 @@
-必须使用 `subagent` tool 的 parallel mode,在一次 tool call 中启动 exactly two bundled `node-reader` subagents.第一个 subagent 只读取 `node=node_1,path=hello-1.md`;第二个 subagent 只读取 `node=node_2,path=hello-2.md`.Parent 不得直接调用 `read` tool.
+Use the `subagent` tool in parallel mode to launch exactly two bundled `node-reader` subagents in one tool call. The first must read only `node=node_1,path=hello-1.md`; the second must read only `node=node_2,path=hello-2.md`. The parent must not call `read` directly.
 
-两个 subagents 完成后,只返回两个文件的原始内容.先返回 `hello-1.md`,再返回 `hello-2.md`,final response 必须恰好包含两个 non-empty lines,中间只有一个 newline.`subagent` tool result 中的 status,headings,blank lines 和 `---` separator 都是 wrapper,不得复制到 final response.不要添加解释或 code fence.
+After both finish, return only the original file contents, first `hello-1.md`, then `hello-2.md`. The final response must contain exactly two nonempty lines separated by one newline. Status text, headings, blank lines, and `---` separators in subagent results are wrappers and must not be copied. Do not add explanations or code fences.

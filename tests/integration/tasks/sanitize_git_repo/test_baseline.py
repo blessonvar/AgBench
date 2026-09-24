@@ -43,9 +43,11 @@ def test_checked_in_baseline_has_pinned_provenance_and_stays_private() -> None:
     assert not list(environment.rglob("test_outputs.py"))
     manifest = json.loads((WORKLOAD_TESTS.parent / "import-manifest.json").read_text())
     assert manifest["verifier_revision"]["id"] == "host-baseline-v1"
+    release = json.loads((WORKLOAD_TESTS.parents[1] / "release-manifest.json").read_text())
+    files = release["tasks"][WORKLOAD_TESTS.parent.name]["files"]
     for name in ("baseline.json", "baseline.py", "test_outputs.py", "upstream_test_outputs.py"):
         assert hashlib.sha256((WORKLOAD_TESTS / name).read_bytes()).hexdigest() == (
-            manifest["generated_files"][f"tests/{name}"]
+            files[f"tests/{name}"]
         )
 
 

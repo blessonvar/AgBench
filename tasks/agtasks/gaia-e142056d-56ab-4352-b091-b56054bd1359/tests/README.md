@@ -1,5 +1,20 @@
-# Verifier Tests
+# gaia-e142056d-56ab-4352-b091-b56054bd1359 Verifier
 
-`test.sh` 保留 upstream normalized exact-match boundary.`expected_answer.txt` 按用户确认的
-empty-box contract 从 `16000` 修正为 `12000`,只在 Agent execution 后注入.
-Maximin 枚举回归位于 `tests/unit/workloads/gaia/test_prize_boxes.py`,不改变历史 reward.
+The Runner injects this directory after Agent execution. It must not enter the environment image,
+Agent workspace, or architecture MCP bundle. `test.sh` implements the task's existing scoring protocol.
+
+## Quick Start
+
+In a disposable task container, after the Runner has injected `/tests` and created `/logs/verifier`,
+run the verifier from the workspace declared in `task.yaml`:
+
+```bash
+bash /tests/test.sh
+```
+
+Rewards are written to `/logs/verifier/reward.txt`. Use the Runner for normal experiments.
+
+## Files
+
+- `expected_answer.txt`: Private exact-match ground truth.
+- `test.sh`: Verifier entry point and reward protocol.

@@ -1,4 +1,4 @@
-"""验证固定 PNG 的完整性和 Pillow decoding,不执行 OCR 或解题."""
+"""Validate fixed PNG integrity and Pillow decoding without OCR or solving the task."""
 
 import argparse
 import hashlib
@@ -10,7 +10,7 @@ from PIL import Image
 
 
 def validate_input(path: Path) -> dict:
-    """检查 path 的 hash,PNG format 与全部像素解码,失败时抛出异常."""
+    """Check the hash, PNG format, and full pixel decoding; raise on failure."""
     asset = json.loads(Path(__file__).with_name("assets.json").read_text())
     if hashlib.sha256(path.read_bytes()).hexdigest() != asset["sha256"]:
         raise ValueError("input SHA256 mismatch")

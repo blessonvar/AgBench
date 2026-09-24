@@ -1,4 +1,4 @@
-"""生成固定 Git tree baseline,并独立于历史提交检查最终 worktree."""
+"""Generate a fixed Git-tree baseline and check the final worktree independently of historical commits."""
 
 from __future__ import annotations
 
@@ -26,18 +26,18 @@ def _git(repository: Path, *args: str) -> bytes:
 
 
 def build_baseline(repository: Path, commit: str) -> dict:
-    """从可信 repository 的指定 commit 导出可序列化的文件 baseline.
+    """Export a serializable file baseline from an explicit commit in a trusted repository.
 
     Args:
-        repository: 准备阶段的 Git repository,不应使用 Agent 修改后的副本.
-        commit: 用于原始内容比较的 Git commit,不是隐式选择当前 HEAD.
+        repository: Preparation-stage Git repository, not an Agent-modified copy.
+        commit: Explicit Git commit for original-content comparison, not implicit current HEAD.
 
     Returns:
-        包含 source commit/tree 和每个 tracked file 的 Git mode,SHA256 的 mapping.
+        Mapping with source commit/tree and Git mode/SHA256 for every tracked file.
 
     Raises:
-        subprocess.CalledProcessError: Repository 或 commit 无效.
-        ValueError: Tree 包含未支持的 submodule 或 file mode.
+        subprocess.CalledProcessError: Invalid repository or commit.
+        ValueError: The tree contains an unsupported submodule or file mode.
     """
 
     revision = _git(repository, "rev-parse", "--verify", f"{commit}^{{commit}}").decode().strip()
@@ -91,7 +91,7 @@ def _load_baseline(path: Path) -> dict:
 
 def _file_state(repository: Path, name: str) -> dict:
     path = repository / name
-    # 不允许通过替换父目录为 symlink,把检查重定向到工作区外的文件.
+    # Reject parent-directory symlinks that would redirect checks outside the workspace.
     for parent in path.parents:
         if parent == repository:
             break
@@ -114,20 +114,20 @@ def _file_state(repository: Path, name: str) -> dict:
 def assert_worktree_unchanged(
     repository: Path, baseline_path: Path, allowed_paths: Collection[str],
 ) -> None:
-    """用 private baseline 检查非污染 tracked files,不查询旧 Git objects.
+    """Check unrelated tracked files against a private baseline without querying old Git objects.
 
     Args:
-        repository: 待验证的最终 worktree,必须仍是有效 Git repository.
-        baseline_path: Agent 结束后注入的可信 JSON fixture.
-        allowed_paths: 由其他 assertions 验证的污染文件相对路径.
+        repository: Final worktree to validate; it must remain a valid Git repository.
+        baseline_path: Trusted JSON fixture injected after the Agent finishes.
+        allowed_paths: Relative contaminated-file paths checked by other assertions.
 
     Returns:
-        检查通过时返回 None.Untracked 新文件与原 Git diff 一样不参与比较.
+        Return None on success. New untracked files are excluded, as in the original Git diff.
 
     Raises:
-        AssertionError: 非污染文件内容,Git mode,类型或 tracked 路径集合改变.
-        ValueError, OSError: Baseline 缺失或格式无效,不会跳过检查.
-        subprocess.CalledProcessError: Git repository 或 index 无效.
+        AssertionError: Unrelated file content, Git mode, type, or tracked path set changed.
+        ValueError, OSError: Missing or invalid baseline; checks are never skipped.
+        subprocess.CalledProcessError: Invalid Git repository or index.
     """
 
     files = _load_baseline(baseline_path)
@@ -150,7 +150,7 @@ def assert_worktree_unchanged(
 
 
 def main() -> None:
-    """从显式 repository/commit 生成 JSON 到 stdout;不修改输入仓库或已有 fixture."""
+    """Write JSON from an explicit repository/commit to stdout without modifying inputs or fixtures."""
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("repository", type=Path)

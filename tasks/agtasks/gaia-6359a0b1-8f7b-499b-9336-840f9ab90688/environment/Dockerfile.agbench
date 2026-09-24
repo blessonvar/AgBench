@@ -13,7 +13,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Copy attached files
 COPY workspace/ /app/files/
 
-# Effbench revision: 仅提供 image decoding,不加入 OCR 或 vision model.
+# Effbench revision: image decoding only, without OCR or a vision model.
 COPY requirements.lock assets.json preflight.py /opt/effbench/input-check/
 RUN python3 -m pip install --no-cache-dir --only-binary=:all: --require-hashes \
         -r /opt/effbench/input-check/requirements.lock \

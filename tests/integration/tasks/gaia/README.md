@@ -1,14 +1,16 @@
 # GAIA Input and Reference Tests
 
-- `test_inputs_and_references.py`:读取仓库内真实附件,验证 preflight,Applicants 输入驱动计数,
-  PDB Biopython/fixed-column 交叉计算,输入变化与缺失的 negative cases,以及三个真实 reference
-  的 shell entrypoint 输出.
-  Audio 完整 decode 在缺少 Host ffmpeg/ffprobe 时 skip,不以 mock 充当真实 decode evidence.
-- 这些 Tests 不启动 Docker 或模型,不运行 Harbor Verifier,不证明 image build 或 3 次 oracle validation.
+`test_inputs_and_references.py` reads actual attachments and checks preflight, input-driven Applicants
+counts, PDB Biopython/fixed-column agreement, changed/missing inputs, and three reference shell entries.
+Real audio decode skips without ffmpeg/ffprobe rather than substituting mocks. No Docker, LLM, or
+Harbor verifier is invoked; this does not prove builds or three-round oracle validation.
 
-## Quick Start
+Use a separate Python 3.11 validation environment; parser dependencies do not belong in Runner runtime.
+Active task builds run preflight and save `/opt/agbench/input-check/result.json`. Container validation
+must be recorded separately, not inherited from old fixed-answer references. Attachment names come
+from `environment/assets.json`, not directory names.
 
-在 repo root 创建独立 validation environment,不要把 workload parser dependencies 加入 Runner runtime:
+## Commands
 
 ```bash
 uv venv --python 3.11 /tmp/agbench-gaia-validation
@@ -20,9 +22,3 @@ uv pip install --python /tmp/agbench-gaia-validation/bin/python 'pytest>=9,<10'
 /tmp/agbench-gaia-validation/bin/python -m pytest \
   tests/unit/tasks/gaia tests/integration/tasks/gaia
 ```
-
-每个 workload 的 active Dockerfile 在 build 时运行 input preflight,记录
-`/opt/agbench/input-check/result.json`.重新构建和 reference→Verifier 的 container validation
-必须单独记录,不能沿用旧 hardcoded oracle 的 3 次通过.
-
-Fixtures 从 `tasks/agtasks/<task-id>/` 加载;附件名称以 `environment/assets.json` 为准,不从目录名推导.

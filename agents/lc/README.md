@@ -1,96 +1,103 @@
 # Local-Cloud
 
-Local Executor 负责规划,执行,检查和最终交付,可随时向 Cloud Consultant 请求 reasoning assistance.
-`review-v7` 在 Local 输出达到单次上限或显式执行检查失败后自动请求 Cloud review.
-Cloud 可只读调查并返回建议,诊断或候选代码;Local 评估回复,应用修改并执行检查.文件交付按需使用.
-Prompt 鼓励在方案,证据解释或失败原因不确定时优先咨询,也可让 Cloud 分析 Local 提取的信息;常规且依据充分的步骤可独立执行.
-
-## Formal Policy
-
-当前正式 LC 为 `review-v7`,入口保持 `agents/lc/agent.yaml`.不设置最终 review gate.
-旧架构和开发配置归档规则见 [Legacy Architectures](../../legacy/README.md).
+The Local Executor owns planning, execution, checks, and final delivery. It may consult a read-only
+Cloud Consultant at any time for reasoning, diagnosis, evidence interpretation, or candidate code.
+The formal policy is `review-v7`, selected by `agents/lc/agent.yaml`. It automatically requests Cloud
+review after Local output reaches its limit or an explicit execution check fails. There is no final
+review or Cloud approval gate. Prompts encourage consultation when uncertain, while allowing routine,
+well-supported work to proceed locally.
 
 ## Quick Start
 
-从 repository root 构建 image 后执行 smoke attempt:
+Configure the local service and cloud credentials through the device env and model profile:
 
 ```bash
+umask 0002
 pnpm --dir runtime/pi image:build
 uv run --env-file .env --project runner agbench run \
   tasks/tests/read-hello/task.yaml --agent agents/lc/agent.yaml --timeout 7200 --build
 ```
 
-先配置 `services/llama-cpp/device.env` 并启动 local service;通过 `.env` 提供 model profile 声明的 cloud credential.
-
 ## Contract
 
-`agent.yaml` 是 Runner 入口,父角色引用 `local`,子角色引用 `cloud`.模型,thinking 和 compatibility 来自
-[Model Profiles](../../models/README.md).不设 consultation 次数上限或每任务累计 token 阈值;
-全部求助共享 attempt deadline,正式 Runner timeout 为 7200 秒.
+`agent.yaml` selects the parent `local` and child `cloud` roles. Models, thinking, and compatibility
+come from [Model Profiles](../../models/README.md). Consultations have no count or cumulative token
+cap; all work shares the attempt deadline, normally 7200 seconds.
 
-Local 从第一轮开放七个 task tools,`consult_cloud`,`run_check`,`report_check`,无初始决策 gate.
-Cloud 只有 `read/ls/find/grep/submit_help`.两个 check tools 由 LC extension 注册:
-`run_check` 经现有 MCP `bash` 执行 task-node command,`report_check` 记录 Local 对检查结果的判断.
-`mcp/` 提供七个 task tools 及内部 `publish_help_artifacts`;角色 guard 禁止模型直接调用内部 publisher.
-Runner 将 [MCP bundle](mcp/README.md) 只读挂载到 task nodes,文件发布发生在 task container,
-并非 Agent container 的 cwd.协作目录与 task workspace 分开,不会自动将候选文件应用到正式输出.
-MCP cwd 只决定相对路径解析,不构成额外 filesystem sandbox.
+Local has seven task tools plus `consult_cloud`, `run_check`, and `report_check` from the first turn.
+Cloud has only `read/ls/find/grep/submit_help`. The extension registers both check tools: `run_check`
+executes a task-node command through MCP `bash`, while `report_check` records Local's interpretation.
+The [MCP bundle](mcp/README.md) also exposes the internal artifact publisher, blocked from direct model
+access by role guards. Artifacts are created in the task container, not the Agent cwd, and are not
+automatically applied to task outputs. Workspace cwd is not an additional filesystem sandbox.
 
 ## Implementation
 
-`extension.ts` 加载本目录的 `controller.ts`,`specialist.ts` 和 `prompts/`.
-`contract.ts` 定义咨询和检查报告 Schema;`checks.ts:RunCheckParameters/runCheck` 定义并执行 task-node checks.
-`artifacts.ts:publishHelpArtifacts` 将候选文件经 MCP 路由到指定 node.
-`controller.ts:registerLocalCloud` 管理按需咨询,强制 review 和交接,
-`specialist.ts:registerCloudSpecialist` 管理 Cloud 权限及独立 `submit_help`.
-共享 [Pi Runtime](../../runtime/pi/README.md) 的 `createPersistentChild` 只提供 process transport.
-复制本目录创建 architecture 时,同步修改 YAML id/extension path,MCP image,package names,
-MCP Dockerfile COPY/filter paths 和 measurement policy ID,即可独立演进,无需注册共享 policy.
+`extension.ts` loads the local controller, specialist, and prompts. `controller.ts:registerLocalCloud`
+owns consultation, review, and handoff; `specialist.ts:registerCloudSpecialist` owns Cloud permissions
+and `submit_help`. `contract.ts` defines consultation and report schemas, `checks.ts` implements
+`RunCheckParameters/runCheck`, and `artifacts.ts:publishHelpArtifacts` routes publication to task nodes.
+Shared [Pi Runtime](../../runtime/pi/README.md) provides `createPersistentChild` transport only.
+To copy the architecture, update YAML IDs/paths, package and image names, MCP Dockerfile COPY/filter
+paths, and measurement identity. No shared policy registration is required.
 
-首次咨询或强制 review 才启动 Cloud.手动请求只要求 `question`,可附 `context` 和 `input_refs`.
-同一 task 的手动咨询和异常 review 自动复用 Cloud process/context;`follow_up` 可省略,
-提供时必须引用当前 issue 和最新 consultation IDs.首次请求附原任务说明,后续请求附新增工具 evidence;
-没有新动作也允许澄清.失败 session 会关闭,下一次手动咨询可携带 evidence 新建 session.
-Cloud history 使用 Pi 原生 compaction,不同 tasks 不共享 conversation.
+Cloud starts on the first consultation or mandatory review. Manual requests require only `question`;
+`context` and `input_refs` are optional. The same task reuses Cloud context across independent issues
+and reviews. Optional `follow_up` must name the current issue and latest consultation. The first
+request includes task instructions; later requests send new tool evidence. Clarification needs no
+new Local action. Failed sessions close; a new manual issue may start a new session with evidence.
+Cloud uses native Pi compaction. Context never crosses tasks.
 
-所有 Local assistant `stopReason: length` 都触发 review,包括 thinking,text 和 tool-call responses.
-Review 在 `turn_end` 异步启动,先保存未完成 response 和新 evidence,与必要的 Pi native compaction 重叠.
-完整输出上限在 `agent_end` 排队等待消息;context-clamped length 等待 `session_compact` 成功后排队.
-消息的 `message_end` 等待 Cloud 交接,再将实际报告交付 Local,保证下次模型请求在 review 和必要压缩都成功后发生.
-Compaction 失败,没有可压缩 history 或被禁用时,context-clamped 恢复按 Pi 原有路径结束,
-取消未交付 review 并记录 `not_resumed`;不绕过 native failure 重复恢复.
-截断 tool calls 通过公开 `message_end` replacement 移除,使 Pi 退出 tool loop;保留 usage 并单独审计原调用.
-普通 error 和 aborted 不触发恢复.原生 compaction 的模型使用仍由 runtime 记录.
-`run_check` 收到 MCP `bash` 的 `isError` 时返回 `failed` 并在返回前完成 review;
-exit-zero 的语义失败由 Local 显式调用 `report_check(status: failed)` 触发 review.
-普通 `bash` exploration error 不自动视作检查失败,transport failure 和 cancellation 也不伪装成已完成的 check.
-`passed` 只说明执行没有报告错误;runtime 不保证识别未显式报告的语义失败,检查真实性仍需 evidence 审计.
+## Review And Recovery
 
-Local 根据任务要求和实际检查直接交付,不设置强制最终 review 或 Cloud approval gate.
-交付前仍有具体疑问时可按需调用 `consult_cloud`.私有 Verifier 始终不开放.
+Every Local assistant `stopReason: length` triggers review, including thinking, text, and tool-call
+responses. Review starts asynchronously at `turn_end`, capturing the unfinished response and new
+evidence while native Local compaction may run. A full output-limit response queues delivery at
+`agent_end`; a context-clamped response waits for successful `session_compact`. Delivery waits for
+Cloud handoff so the next Local request follows both review and any required compaction.
+If compaction fails, has no compressible history, or is disabled, context-clamped recovery follows
+native termination, cancels undelivered review, and records `not_resumed`; it does not repeatedly
+bypass failure. Ordinary errors and aborted responses do not trigger length recovery.
 
-`consult_cloud`,`run_check`,`report_check` 使所在 tool batch 串行执行.失败 check 完成强制 review 后,
-guard 拒绝同批剩余工具,由 Local 读完报告再在下一轮选择动作.强制 review 缺失有效交接,
-失败或取消时终止 Local,不会绕过 review 继续执行.没有触发条件时仍允许零次 Cloud 调用.
-所有新增 Local/Cloud 轮次照常记账,共享原 deadline;普通 Local `medium` 和单次输出上限保持 model profile 设置.
+Truncated tool calls are removed through public `message_end` replacement to leave the tool loop.
+Usage is preserved; the original calls are separately audited. Native compaction usage is recorded.
+`run_check` treats MCP `bash` `isError` as a failed check and completes review before returning.
+Exit-zero semantic failures require `report_check(status: failed)`. Ordinary exploratory `bash`
+errors do not automatically count as failed checks. Transport failures and cancellation are not
+completed checks. `passed` reports execution without an error, not proven semantic correctness;
+evidence auditing is still necessary.
 
-`agbench.lc.review` 记录 started/finished,review ID 和触发原因.Consultation metadata 保留
-`phase`,`trigger`,`review_id`,`issue_id`,`consultation_id` 和 `consultation_policy: review-v7`.
-Length review 通过同名 custom message 交付,失败 check 通过 tool result 交付;model 读取精简报告,
-完整 child details 与检查 evidence 保留在 event details 中.
-截断 tool calls 的原文及 content index 记录在 stderr `agbench.lc.truncated_response` 审计事件中,
-附原 assistant 的 provider,model,response ID,timestamp 和 usage,不产生第二次 assistant 计费.
-原始 `message_update` 保留 streaming 内容,最终 `message_end` 使用移除 calls 后的 content;
-审计事件可补回被移除的 calls,Cloud review 仍收到完整原始 content,不伪造 tool execution 或 provider error.
-每个 attempt 只保留一个 Cloud session,同时只执行一次 consultation.Local 在咨询期间等待;
-已有 background processes 或外部数据仍可能变化,不保证文件 snapshot.结束或取消会清理子进程.
-成功 `submit_help` 保留 tool result 并交回控制权.手动咨询没有有效报告或 process failure 时返回错误并关闭 issue,
-Local 可携带相关 evidence 创建新 issue;强制 review failure 则终止本次 Local execution.
+`consult_cloud`, `run_check`, and `report_check` make their tool batch sequential. After a failed
+check's mandatory review, guards reject remaining calls in the batch; Local reads the report and
+chooses its next action in a new turn. Missing handoff, failure, or cancellation during mandatory
+review terminates Local rather than skipping review. Without a trigger, zero Cloud calls are valid.
+New turns are accounted normally and share the original deadline and model-profile thinking/output settings.
+Local can deliver directly after its checks, or consult again if a specific uncertainty remains.
+Private verifiers are never exposed.
 
-文件属于本次 attempt,独立于 Cloud session 存活;task container 清理后引用失效.原始提交内容和发布结果保留在 events.
-`proposal_ready` 只表示候选方案已经交付,不表示通过任务检查或 Verifier.
-协议说明见 [Local Executor And Cloud Consultant](prompts/README.md),真实 Pi 测试见
-[LC Integration Tests](../../tests/integration/agents/lc/README.md).
+## Evidence And Lifecycle
 
-消息长度及文件引用数量不设 Schema 或 runtime 上限.
-artifact 数量,文件名长度和内容大小同样仅由 prompts 引导.仍校验结构,node/path boundary,ASCII basename,重复文件名及 byte/hash receipts;实际写入受文件系统和可用资源约束.
+`agbench.lc.review` records started/finished lifecycle, review ID, and trigger. Consultation metadata
+includes `phase`, `trigger`, `review_id`, `issue_id`, `consultation_id`, and
+`consultation_policy: review-v7`. Length reviews use a custom message; failed checks return review
+through their tool result. Models receive concise reports; full child details and check evidence
+remain in events.
+
+Stderr `agbench.lc.truncated_response` events retain removed tool calls, content indices, and original
+provider/model/response ID/timestamp/usage. They do not create a second billable assistant response.
+Raw `message_update` preserves streaming content; final `message_end` contains the filtered content.
+Cloud still receives the full original response. No tool execution or provider error is fabricated.
+
+At most one Cloud session and one consultation are active per attempt. Local waits during consultation,
+but background processes or external data may still change; files are not snapshots. End/cancellation
+cleans up children. Valid `submit_help` preserves its tool result and returns control. Manual failure
+closes the issue and allows a new one; mandatory-review failure ends Local execution.
+
+Artifacts outlive Cloud sessions within an attempt, but their paths expire with task container cleanup.
+Original submissions and publication receipts remain in events. `proposal_ready` means a candidate
+was delivered, not that checks or the verifier passed. Message lengths, reference counts, artifact
+counts, filename lengths, and content sizes are prompt guidance, not schema/runtime size caps.
+Structure, node/path boundaries, ASCII basenames, uniqueness, and byte/hash receipts remain validated;
+actual writes remain subject to filesystem limits.
+
+See [Protocol](prompts/README.md) and [Integration Tests](../../tests/integration/agents/lc/README.md).

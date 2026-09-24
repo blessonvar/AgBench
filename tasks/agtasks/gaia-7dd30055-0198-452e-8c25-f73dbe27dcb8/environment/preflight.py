@@ -1,4 +1,4 @@
-"""验证固定 PDB 可经题目指定的 Biopython 解析,不包含答案."""
+"""Validate fixed PDB parsing with the required Biopython library, without answers."""
 
 import argparse
 import hashlib
@@ -11,7 +11,7 @@ from Bio.PDB import PDBParser
 
 
 def validate_input(path: Path) -> dict:
-    """检查 path 的 hash 和 atom coordinates,缺失或无效时抛出异常."""
+    """Check the file hash and atom coordinates; raise on missing or invalid input."""
     asset = json.loads(Path(__file__).with_name("assets.json").read_text())
     if hashlib.sha256(path.read_bytes()).hexdigest() != asset["sha256"]:
         raise ValueError("input SHA256 mismatch")

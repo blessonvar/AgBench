@@ -1,4 +1,4 @@
-"""仅在 image build 下载固定 model assets,流式验证 size/SHA256,不处理任务录音."""
+"""Download pinned model assets during image build, validating streamed size/SHA256 without processing task recordings."""
 
 import argparse
 import hashlib
@@ -12,7 +12,7 @@ FILES = {"config.json", "model.bin", "tokenizer.json", "vocabulary.txt"}
 
 
 def download_model(manifest_path: Path, output: Path) -> dict:
-    """下载 manifest 的四个固定文件到 output;网络/hash/size 错误直接失败,仅替换已验证文件."""
+    """Download four pinned manifest files; fail on network/hash/size errors; install only validated files."""
     spec = json.loads(manifest_path.read_text(encoding="utf-8"))
     if set(spec["files"]) != FILES or len(spec["revision"]) != 40:
         raise ValueError("invalid immutable model manifest")

@@ -1,14 +1,9 @@
 {
-  "network": "bridge",
-  "notes": "upstream oracle passed the Verifier in three fresh containers using declared bridge network on 2026-09-01",
-  "oracle_validation_passes": 3,
-  "schema_version": 1,
-  "selection_class": "scientific_engineering",
+  "schema_version": 2,
+  "task_id": "084-plate-thermal-sim",
   "source": {
     "commit": "3497fd320abcafaf4797424192c891a593fd7964",
     "repository": "facebookresearch/TUA-Bench"
   },
-  "source_tree_sha256": "212b261b00a76d1f951c1e578daa0f99194534cbfc5918a954486a83dc6919ef",
-  "status": "ready",
-  "task_id": "084-plate-thermal-sim"
+  "source_tree_sha256": "212b261b00a76d1f951c1e578daa0f99194534cbfc5918a954486a83dc6919ef"
 }

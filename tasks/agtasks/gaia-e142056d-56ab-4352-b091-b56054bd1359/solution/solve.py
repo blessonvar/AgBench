@@ -1,4 +1,4 @@
-"""枚举 prize-box game 的合法 placements 与预先提交的 guesses,不读取 GT."""
+"""Enumerate legal prize-box placements and precommitted guesses without reading GT."""
 
 import argparse
 from itertools import combinations_with_replacement
@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 def guaranteed_coins(minimum_per_box: int = 0) -> int:
-    """返回 30 coins,差值 6 的三盒 maximin;minimum_per_box 用于边界验证,无合法分配时抛错."""
+    """Return the three-box maximin for 30 coins and a difference of 6; use minimum_per_box for boundary checks and raise if no placement is legal."""
     if isinstance(minimum_per_box, bool) or not isinstance(minimum_per_box, int) or minimum_per_box < 0:
         raise ValueError("minimum_per_box must be a non-negative integer")
     placements = []
@@ -20,7 +20,7 @@ def guaranteed_coins(minimum_per_box: int = 0) -> int:
     if not placements:
         raise ValueError("no legal placement")
     best = 0
-    # Host 可任意排列盒子,因此只需枚举按大小排序的 guesses.
+    # The host can reorder boxes arbitrarily, so only size-sorted guesses need enumeration.
     for guesses in combinations_with_replacement(range(31), 3):
         worst = min(sum(guess for guess, actual in zip(guesses, placement) if guess <= actual)
                     for placement in placements)

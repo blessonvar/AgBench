@@ -1,4 +1,4 @@
-"""在评分前验证私有 MNIST test assets,失败时不产生 reward 或访问 network."""
+"""Validate private MNIST test assets before scoring; failures produce no reward or network access."""
 
 from __future__ import annotations
 
@@ -31,10 +31,10 @@ def _read_regular(path: Path, limit: int) -> bytes:
 
 
 def validate_assets(root: Path = ASSET_ROOT) -> dict:
-    """检查 root 下固定两份 test IDX 并返回 size/SHA256 evidence.
+    """Validate the two fixed test IDX files under root and return size/SHA256 evidence.
 
-    root 及 MNIST/raw 子目录必须为真实 directories.缺失文件抛 OSError;
-    manifest,hash,size 或 IDX shape 不匹配抛 ValueError.仅本地读取,不补下载或修改输入.
+    root and MNIST/raw must be real directories. Missing files raise OSError;
+    Raise ValueError on manifest/hash/size/IDX-shape mismatch. Read locally without downloading or modifying inputs.
     """
 
     root = Path(root)
@@ -68,7 +68,7 @@ def validate_assets(root: Path = ASSET_ROOT) -> dict:
 
 
 def main() -> int:
-    """CLI 检查随本文件晚注入的 assets;成功输出 JSON,失败 stderr+exit 2,不写 reward."""
+    """Check late-injected assets; print JSON on success, stderr/exit 2 on failure, without rewards."""
 
     try:
         evidence = validate_assets()

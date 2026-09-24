@@ -99,7 +99,7 @@ def localize_app_path(path: str) -> Path:
 
 
 def fetch_cloud_file(url: str, dest: str) -> Path:
-    """通过 exact URL 读取固定私有缓存;不信任 Agent 可写 /tmp,不回退到 network."""
+    """Resolve exact URLs through a fixed private cache, without trusting writable /tmp or network fallback."""
     from verifier_assets import resolve_asset
     return resolve_asset(url)
 

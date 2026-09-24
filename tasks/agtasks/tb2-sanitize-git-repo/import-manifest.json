@@ -1,46 +1,11 @@
 {
-  "blockers": [],
-  "generated_files": {
-    "README.md": "8a1268f3bc1b23344c1a371f2cbd9837b0e46f0145482ff1f659d5c2dc664061",
-    "environment/.effbench-mcp/README.md": "b84ab46ecbb70e0f649a7dc304863c240dc9b6f574705c150cfa2d132a41b221",
-    "environment/.effbench-mcp/package.json": "b9e039a61fae13767eec50e26400f6d262fdf28c88125210a41e92220edc9f6d",
-    "environment/.effbench-mcp/pnpm-lock.yaml": "71b62eebe68818339e78ddba5005de77e088433dda12fa88a28a9a2f07e15ee1",
-    "environment/.effbench-mcp/pnpm-workspace.yaml": "40d8bf508ac9d336c9bb7742c40ecac2865c9ffdfa1ec76175a724b23a0fbcc9",
-    "environment/.effbench-mcp/src/main.ts": "59f03f097f46e2ab9f06a8608769225b62f0eeff33cc892d3f997c48fc237e45",
-    "environment/.effbench-mcp/src/server.ts": "2db57665d12688526831e71a0e34cdbfbeb153d58451a9d506743d2e144b0ee9",
-    "environment/.effbench-mcp/tsconfig.json": "a38cad7b37fe143d9d5c22108754502b33da9c2104d8d2969d26e712c93061d2",
-    "environment/Dockerfile.effbench": "18699aeddacb51fea284ba4a561190a48f2ee9516dc7a7284eed0c5f32cf3bc4",
-    "mcp/README.md": "b84ab46ecbb70e0f649a7dc304863c240dc9b6f574705c150cfa2d132a41b221",
-    "mcp/package.json": "b9e039a61fae13767eec50e26400f6d262fdf28c88125210a41e92220edc9f6d",
-    "mcp/pnpm-lock.yaml": "71b62eebe68818339e78ddba5005de77e088433dda12fa88a28a9a2f07e15ee1",
-    "mcp/pnpm-workspace.yaml": "40d8bf508ac9d336c9bb7742c40ecac2865c9ffdfa1ec76175a724b23a0fbcc9",
-    "mcp/src/main.ts": "59f03f097f46e2ab9f06a8608769225b62f0eeff33cc892d3f997c48fc237e45",
-    "mcp/src/server.ts": "2db57665d12688526831e71a0e34cdbfbeb153d58451a9d506743d2e144b0ee9",
-    "mcp/tsconfig.json": "a38cad7b37fe143d9d5c22108754502b33da9c2104d8d2969d26e712c93061d2",
-    "task.yaml": "76b5515b1311c3715cf996af3a3c22262ee93f9c0705df0abb5c6b29f8ad697f",
-    "tests/README.md": "d79a397e9c3d7c733f26f973c55d93429a76eac17fca9870a05218351c454c29",
-    "tests/baseline.json": "9dd75c462ffd808a9e6a7d7f9b17b522da5b6fbba868d3d1564ead32a2c458b7",
-    "tests/baseline.py": "208a01f7831d368a44674dcd8fb230e8dbed41afcba269a49e84a696062ea0fe",
-    "tests/test.sh": "31f7b4bc2794fbac16ee1abbea50d9c48da8015ccaf3e89bd4a10cbe8ddadac0",
-    "tests/test.upstream.sh": "16014722171ae4479112051d2e8af7d0c5bb231bae6aff1b80cfa19e718c814f",
-    "tests/test_outputs.py": "99b6ca220a0aa105a920345f70c082fa71266a9706f2630a81164ba61da9d004",
-    "tests/upstream_test_outputs.py": "57e4904177acac5807b51f7c32444bde1968ba0445855fa4333d9eb73865b59e"
-  },
-  "preserved": [
-    "instruction.md",
-    "task.toml",
-    "solution/",
-    "tests private data and first two assertions; original assertions retained as upstream_test_outputs.py; official test.sh retained as test.upstream.sh",
-    "environment/ (except generated adapter files)"
-  ],
-  "schema_version": 1,
+  "schema_version": 2,
+  "task_id": "sanitize-git-repo",
   "source": {
     "commit": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
     "repository": "harbor-framework/terminal-bench-2",
     "tree_sha256": "8313193eb470f775f575f868a37b91c03ef80f962ad2e59add68666437fc0b7f"
   },
-  "status": "ready",
-  "task_id": "sanitize-git-repo",
   "verifier_revision": {
     "baseline": {
       "commit": "d6987af002b122fef54bc0be402062c76488a4d9",
@@ -50,9 +15,9 @@
       "tree": "5b2ae5218a5fbb703e11a7f9e09c6ad33d42f1c0"
     },
     "changes": [
-      "使用 Host 固定 baseline 比较最终 worktree,不再依赖被测 repository 的旧 commit objects.",
-      "保留原 secret removal 和 exact replacement assertions,不新增全历史 secret scan.",
-      "直接比较 bytes,type 和 executable mode,不受 Git normalization,core.fileMode 或 index flags 掩盖."
+      "Compare the final worktree against a host-pinned baseline, independent of the tested repository's old commit objects.",
+      "Preserve original secret-removal and exact-replacement assertions without adding full-history secret scanning.",
+      "Compare actual bytes, types, and executable modes without masking by Git normalization, core.fileMode, or index flags."
     ],
     "id": "host-baseline-v1"
   }

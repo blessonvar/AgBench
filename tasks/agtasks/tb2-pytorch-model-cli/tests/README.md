@@ -1,19 +1,32 @@
-# pytorch-model-cli Verifier Tests
+# tb2-pytorch-model-cli Verifier
 
-本 directory 保留 pinned Terminal-Bench 2 Verifier semantics.这些文件仅在 Agent execution 结束后由 Runner 注入 target container.
-
-## Files
-
-- `test.sh`:先执行 asset preflight,成功后才进入原 pytest/reward protocol;预检失败退出且不写 reward.
-- `test.upstream.sh`:Byte-preserved official dependency bootstrap 和 pytest invocation.
-- `test_outputs.py`:保持原 reward assertions,50 个 expected predictions 和 DataLoader,仅改用私有 cache.
-- `upstream_test_outputs.py`:修改前的完整 assertions,用于 AST equivalence 和 provenance 检查.
-- `mnist_assets.py`:STDLib-only hash/size/IDX preflight,没有网络恢复或评分职责.
-- `private_mnist.py`:test-only MNIST subclass,沿用原 loader/transform/样本顺序并强制 `download=False`.
-- `assets/`:两份原 test IDX 和 source/hash manifest,只在 Agent 结束后注入,不进入 image.
+The Runner injects this directory after Agent execution. It must not enter the environment image,
+Agent workspace, or architecture MCP bundle. `test.sh` implements the task's existing scoring protocol.
 
 ## Quick Start
 
-在 workload container 中晚注入 `/tests` 后执行 `bash /tests/test.sh`.
-Host 可执行 `python3 workloads/terminal-bench-2/pytorch-model-cli/tests/mnist_assets.py` 检查缓存.
-无需 runtime 下载;缺/坏 cache 在 pytest 前报 infrastructure error,不能等同 task reward=0.
+In a disposable task container, after the Runner has injected `/tests` and created `/logs/verifier`,
+run the verifier from the workspace declared in `task.yaml`:
+
+```bash
+bash /tests/test.sh
+```
+
+Rewards are written to `/logs/verifier/reward.txt`. Use the Runner for normal experiments.
+
+## Files
+
+- `assets/`: Private verifier assets and dependencies; never part of the Agent image.
+- `mnist_assets.py`: Hash, size, path, and IDX validation before scoring.
+- `private_mnist.py`: Private test-split loader preserving torchvision sample/transform semantics.
+- `test.sh`: Verifier entry point and reward protocol.
+- `test.upstream.sh`: Upstream bootstrap retained for comparison; not the active entry point.
+- `test_outputs.py`: Task scoring assertions.
+- `upstream_test_outputs.py`: Upstream assertions retained for executable-equivalence regression tests.
+
+## MNIST Boundary
+
+Only the original test split is used. `PrivateMNIST` preserves torchvision loader, transforms, and
+sample order while enforcing `download=False` and a private root. All expected predictions and
+thresholds are unchanged. Missing/corrupt assets fail before pytest and remove stale rewards.
+See [Asset Sources](assets/README.md).

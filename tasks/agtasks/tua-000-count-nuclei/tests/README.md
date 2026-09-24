@@ -1,3 +1,21 @@
-# Verifier Tests
+# tua-000-count-nuclei Verifier
 
-`test.sh` 保留 upstream execution-based verification boundary.其余 files 是private expected outputs,fixtures 或 assertions,只在 Agent execution 后注入.
+The Runner injects this directory after Agent execution. It must not enter the environment image,
+Agent workspace, or architecture MCP bundle. `test.sh` implements the task's existing scoring protocol.
+
+## Quick Start
+
+In a disposable task container, after the Runner has injected `/tests` and created `/logs/verifier`,
+run the verifier from the workspace declared in `task.yaml`:
+
+```bash
+bash /tests/test.sh
+```
+
+Rewards are written to `/logs/verifier/reward.txt`. Use the Runner for normal experiments.
+
+## Files
+
+- `reference/`: Private verifier assets and dependencies; never part of the Agent image.
+- `test.sh`: Verifier entry point and reward protocol.
+- `test_outputs.py`: Task scoring assertions.

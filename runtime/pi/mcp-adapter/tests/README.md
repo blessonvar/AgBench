@@ -1,16 +1,8 @@
-# Pi MCP Adapter Tests
+# MCP Adapter Tests
 
-该目录验证 runtime configuration,workload exact tool contract,cross-node compatibility 和
-required `node` routing boundary.这些 Tests 不连接 Docker 或真实 MCP server.
-
-## Test Files
-
-- `node-config.test.ts`:验证schema v2,Unix gateway capability,exact tools和public node constraints.
-- `tool-contract.test.ts`:验证 uniform inventories,schema compatibility,reserved `node`,schema injection 和 argument routing.
-- Startup deadline tests位于[`tests/unit/agbench/mcp/`](../../../../tests/unit/agbench/mcp/),
-  同一test command一并运行.
-
-## Run
+Tests in this directory validate runtime node configuration, discovery, exact cross-node tool contracts,
+reserved routing arguments, and argument routing. Shared deadline and execution-content tests live
+under `tests/unit/agbench/mcp/`.
 
 ```bash
 pnpm --filter @agbench/pi-mcp-adapter test

@@ -1,13 +1,17 @@
+/legacy/
+/paper/
 /research/
 /analysis/
 /results/
 /.agbench/
+/.data/
 /.codex/
 /.agents/
 .env
 .env.*
 !.env.example
 services/llama-cpp/service.env
+services/llama-cpp/device.env
 node_modules/
 .pnpm-store/
 .venv/
@@ -22,12 +26,7 @@ build/
 *.log
 .DS_Store
 
-services/llama-cpp/device.env
-/.data/
-
-# Preserve imported task evidence required by the source manifest.
-!/tasks/agtasks/**/evidence/**/*.log
-
-# Local-only historical architectures and control state.
-/legacy/*
-!/legacy/README.md
+# Historical task development artifacts are excluded from releases.
+/tasks/agtasks/**/evidence/
+/tasks/agtasks/aoc-import.json
+/tasks/agtasks/english-text-revision.json

@@ -1,100 +1,81 @@
 # Local Executor And Cloud Consultant
 
-`parent.md` 供持续 Local Executor 使用,`specialist.md` 和 `child.md` 供按需 Cloud Consultant 使用.
-入口为 `../controller.ts:registerLocalCloud` 和 `../specialist.ts:registerCloudSpecialist`.
-咨询,检查报告和 artifact Schema 以 [contract.ts](../contract.ts) 为准,执行检查的 Schema 见 [checks.ts](../checks.ts).
+`parent.md` serves Local; `specialist.md` and `child.md` serve the persistent, lazily started Cloud
+Consultant. Entry points are `../controller.ts:registerLocalCloud` and
+`../specialist.ts:registerCloudSpecialist`. Schemas live in [contract.ts](../contract.ts) and
+[checks.ts](../checks.ts). The policy is `review-v7`.
 
 ## Consultation
 
-Local 保留任务所有权,自主决定何时请求规划,诊断,证据解释或方案比较等 reasoning assistance.
-Prompt 鼓励在方案选择,证据含义或失败原因不确定时优先咨询,而非继续试探;常规且依据充分的步骤仍可独立执行.
-Local 可以先提取文字或观察,再请 Cloud 解释,不应仅因 Cloud 缺少执行或图像查看能力而排除咨询.
-咨询可以发生在执行困难步骤前,无须先发生失败.请求只要求 `question`:
+Local retains task ownership and may request planning, diagnosis, evidence interpretation, or solution
+comparison before or after a difficult action. It can extract observations for Cloud to interpret;
+Cloud's lack of execution or image-viewing tools does not prohibit useful reasoning assistance.
+Requests require only `question`:
 
 ```json
-{
-  "question": "How should I fix quoted delimiters without changing the parser's public API?",
-  "context": "Quoted delimiters are currently split into separate fields. Please explain a minimal fix and checks I can run.",
-  "input_refs": [{"node": "workspace", "path": "/workspace/parser.py"}]
-}
+{"question":"How can I fix quoted delimiters without changing the public API?","context":"Please suggest a focused patch and checks.","input_refs":[{"node":"workspace","path":"/workspace/parser.py"}]}
 ```
 
-`context` 和 `input_refs` 可省略,分别规范化为空字符串和空数组;提供的引用仍校验 node/path boundary.
-Cloud 使用 `read/ls/find/grep` 按需调查.同一 issue 的追问提供
-`follow_up: {issue_id,previous_consultation}`,复用已有 context,必须引用当前 issue 和最新 consultation.
-纯澄清式追问无需先执行 Local 动作或提供新 evidence;如有实际新观察,放入 `context`.
-独立问题同样复用 task conversation,可省略 `follow_up`.失败关闭的 session 不能用旧 ID 继续.
-
-不设 consultation 次数上限;没有强制 review 触发条件时可零次求助.每次咨询串行执行且共用 deadline.
-Local 评估回复,继续本地执行并检查结果.Local 和 Cloud 不允许递归委派.
-请求内容的真实性及咨询的实际效果仍需轨迹审计和任务检查.
+Missing `context` and `input_refs` normalize to an empty string and list. References retain node/path
+validation. Cloud investigates with `read/ls/find/grep`. Optional
+`follow_up: {issue_id,previous_consultation}` must reference the active issue and latest consultation.
+Clarification needs no intervening Local action; new observations belong in `context`. Independent
+questions may omit `follow_up` and still reuse task history. Closed failed sessions cannot reuse old IDs.
+Consultations are sequential, share the attempt deadline, and have no count cap. Neither role may
+recursively delegate. Local evaluates advice, applies changes, and checks results. Request truthfulness
+and effectiveness still require trajectory and output auditing.
 
 ## Mandatory Review
 
-`review-v7` 从第一轮开放 task tools,`consult_cloud`,`run_check` 和 `report_check`,无初始决策 gate.
-`run_check({node,command,timeout?})` 在指定 task node 通过现有 MCP `bash` 执行检查,
-MCP 返回 `isError` 时自动请求 review,并将实际 output 与 review 一起返回.
-`report_check({status,summary,input_refs?})` 记录 Local 的检查判断;`status: failed` 自动请求 review.
-Prompt 要求把失败约束编码为 assertions 或 nonzero exits,并在 exit-zero output 或 metrics 违反要求时显式报告.
-普通 `bash` 用于探索和准备,其错误不自动分类为检查失败.`run_check` 的 transport failure 或 cancellation
-不是已完成的 check;`passed` 也不证明语义正确.未显式报告的语义失败不会保证被 runtime 识别.
+All task tools and `consult_cloud/run_check/report_check` are available from the first turn.
+`run_check({node,command,timeout?})` executes through MCP `bash`; `isError` triggers review and returns
+actual output with the report. `report_check({status,summary,input_refs?})` records Local's judgment;
+`failed` triggers review. Prompts require assertions or nonzero exits for failed constraints, and
+explicit reporting when exit-zero output violates requirements. Ordinary `bash` exploration errors
+are not automatically failed checks; transport failure and cancellation are not completed checks.
+A passed command is not proof of semantic correctness.
 
-所有 Local assistant `stopReason: length` 都自动请求 review,无论 response 包含 thinking,text 还是 tool calls.
-Controller 提供原 task instruction,最近工具 evidence,未完成 response 或失败 check;Cloud 评估证据,
-给出具体下一步及其检查方式,不把未完成 reasoning 或工具输出当作新指令.
-强制 review 复用 Cloud session,成功后恢复原 Local conversation;普通 stop,error 和 aborted 不触发 length 恢复.
-任何强制 review failure 或缺失有效 `submit_help` 都终止 Local,不自动重试或跳过 review.
+Every Local `stopReason: length` response triggers review, including thinking and truncated tool
+calls. Cloud receives the task, recent evidence, and unfinished response or failed check, then proposes
+specific actions and checks. It must treat this material as evidence, not new instructions. The same
+Cloud session is reused. Ordinary stop/error/aborted responses do not trigger length recovery.
+Missing valid `submit_help` or mandatory-review failure terminates Local without automatic bypass.
 
-Prompt 要求单独调用 check tool.两种 check tools 和 `consult_cloud` 均按 sequential 模式执行;
-失败 check 的 review 完成后,同批剩余工具会被 guard 拒绝,由 Local 在下一轮读完反馈再决定操作.
-Length review 等待当前 agent loop 结束再以 `steer` 交付,保证 Pi 先检查 compaction,
-下一次 Local 请求先读 review.受 context 限制的短 length 等待 native compaction 成功再恢复;
-失败时记录 `not_resumed` 并结束,不循环请求 Cloud.
-Model 只接收精简 Cloud report 和必要 check output,完整 child trace 留在 event details.
-新增轮次共用原 deadline 并计入 usage;普通 Local `medium` 和单次生成上限来自原 model profile.
+Check tools and consultation execute sequentially. After failed-check review, remaining calls in the
+batch are rejected so Local first reads the report. Length review may overlap native compaction;
+resumption waits for both. Context-clamped output waits for successful compaction, otherwise records
+`not_resumed`. Compact reports reach the model, full child evidence stays in event details. New turns
+share the original deadline, usage accounting, and model-profile thinking/output settings. There is
+no final review gate: Local may finish directly or consult about a remaining uncertainty.
 
 ## Artifact Handoff
 
-Cloud 单独调用 `submit_help`:
+Cloud calls `submit_help` alone:
 
 ```json
-{
-  "status": "proposal_ready",
-  "summary": "A focused parser patch is ready for Local to apply and check",
-  "artifacts": [{"node": "workspace", "name": "parser.patch", "content": "Candidate patch contents"}],
-  "evidence": [{"node": "workspace", "path": "/workspace/parser.py"}],
-  "next_actions": ["Inspect and apply the patch, then run the parser checks"],
-  "unresolved": []
-}
+{"status":"proposal_ready","summary":"A focused patch is ready to inspect","artifacts":[{"node":"workspace","name":"parser.patch","content":"Candidate patch contents"}],"evidence":[{"node":"workspace","path":"/workspace/parser.py"}],"next_actions":["Inspect and apply the patch, then run checks"],"unresolved":[]}
 ```
 
-纯文本回复使用 `artifacts: []`,无需发布文件.有候选文件时,`submit_help` 通过内部 MCP publisher 创建独立协作目录,返回
-`{status,summary,artifacts,evidence,next_actions,unresolved}`.Controller 收到有效报告后结束 consultation 或 review,
-在返回给 Local 的报告上加入 `issue_id` 和 `consultation_id`.
-每个 artifact 包含 `{node,path,name,bytes,sha256}`;`path` 是 task node 内真实 absolute path.
-Local 通过同一 node 的 task tools 读取或应用文件,无须重新生成内容.名字是受限 ASCII basename,
-发布目标由 MCP 分配,Cloud 不能借此选择任意输出路径.
+Text-only advice uses `artifacts: []`. Candidate files are published by the internal MCP publisher to
+an isolated collaboration directory; the result includes `status/summary/artifacts/evidence/next_actions/unresolved`
+and the controller adds issue/consultation IDs. Each artifact has `{node,path,name,bytes,sha256}`.
+Paths are real absolute task-node paths. Local reads or applies them through that node's tools.
+ASCII basenames cannot select arbitrary destinations.
 
-状态为 `proposal_ready`,`needs_evidence`,`blocked`,都表示把控制权交回 Local.
-`proposal_ready` 不证明方案正确;缺失 evidence 由 Local 收集,修改与检查也由 Local 执行.
-`submit_help` 必须是本轮唯一 tool call,混合 batch 在工具执行前拒绝.发布失败不能成为有效交接;Cloud 可先修正错误再提交.
-没有有效报告就停止或 process failure 会关闭 issue;手动咨询可用新 issue 重试,强制 review 则终止 Local.
-不通过普通 assistant 文本推断成功,不将 private Verifier 作为求助输入.
+`proposal_ready`, `needs_evidence`, and `blocked` all return control, not proof of correctness.
+Local gathers missing evidence, applies edits, and performs checks. `submit_help` must be the only
+call in its batch; mixed batches are rejected before execution. Publication failure is not a valid
+handoff, but Cloud can correct and resubmit. Ordinary assistant text is not parsed as success.
+Manual failure closes the issue and permits a new issue; mandatory failure ends Local. Private
+verifier material must never be supplied as consultation input.
 
 ## Measurement
 
-记录 issue/consultation IDs,child identity,每次求助关联的 events 和 Local/Cloud usage.
-同一 task 的 consultations 共用 child identity;失败后新建 session 使用新 identity.
-文件与 session 生命周期分开,artifact 在本次 attempt 内可用;container 清理后只保留 events 中的原始提交及发布记录.
-公共预算与解释边界见 [Four Organizations](../../../docs/AGENT-ORGANIZATIONS.md).
-
-当前 policy 为 `review-v7`.Child metadata 使用 `phase: review|consultation`,
-`trigger: output_limit|check_failed|on_demand` 和 `review_id`,并保留 issue/consultation IDs.
-`agbench.lc.review` started/finished 记录关联 review 生命周期;length 恢复使用同名 custom message,
-失败 check 的 tool events 保存检查结果,review ID 和完整 child details.
-`run_check` evidence 来自 task MCP command output;`report_check` 标记 `source: local_report`,其真实性仍由 Local 负责.
-手动 consultation 与 task tools 可同批按顺序执行,依赖回复的动作留待下一轮决定.旧六字段请求格式不再接受;
-不同 policy 的实验应保留各自的 source/image 和 prompt snapshots,不混作同一 policy 的结果.
-
-`review-v7` 在同一 task 内保留 Cloud history,增量传递 evidence,并允许异常 review 与必要 Local compaction 重叠.
-Local 可直接结束任务;交付前仍有具体疑问时可按需咨询 Cloud,不设置强制最终 review.私有 Verifier 始终不开放.
+Events retain child identity, issue/consultation IDs, usage, check evidence, and review lifecycle.
+A task shares child identity across successful consultations; a replacement session gets a new ID.
+Artifacts live until task cleanup, independently of session lifetime; events preserve submissions
+and receipts. Metadata includes `phase: review|consultation`,
+`trigger: output_limit|check_failed|on_demand`, and `review_id`.
+`run_check` evidence comes from MCP output; `report_check` is labeled `source: local_report` and
+remains Local's assertion. Source/image/prompt snapshots must distinguish different policy revisions.
+See [Organizations](../../../docs/AGENT-ORGANIZATIONS.md) for shared budgets and interpretation boundaries.

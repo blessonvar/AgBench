@@ -1,4 +1,4 @@
-"""验证固定 MP3 的 probe 与完整 decode,不转写或生成答案."""
+"""Probe and fully decode the fixed MP3 without transcription or answer generation."""
 
 import argparse
 import hashlib
@@ -9,7 +9,7 @@ import subprocess
 
 
 def validate_input(path: Path) -> dict:
-    """检查 path 的 hash,audio stream 和完整解码,工具缺失或失败时抛出异常."""
+    """Check the hash, audio stream, and full decoding; raise for missing tools or failures."""
     asset = json.loads(Path(__file__).with_name("assets.json").read_text())
     if hashlib.sha256(path.read_bytes()).hexdigest() != asset["sha256"]:
         raise ValueError("input SHA256 mismatch")

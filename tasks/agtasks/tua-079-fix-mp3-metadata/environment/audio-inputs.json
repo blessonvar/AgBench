@@ -6,15 +6,7 @@
     "repository": "xlangai/ubuntu_osworld_file_cache",
     "commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa",
     "declared_license": "apache-2.0",
-    "license_note": "该声明来自 dataset card,不等同于各音乐录音的独立再分发许可.恢复文件仅追溯同一 upstream task asset,未确认单首录音许可."
-  },
-  "recovery_evidence": {
-    "attempt": "msi-c2-local-r3-040",
-    "events_sha256": "5c06aa3b5be2718d661c163d930f22d01af0250111341b1d899e917fbde79645",
-    "html_source_seq": 2552,
-    "download_seq": 3321,
-    "download_result_seq": 3322,
-    "observation": "原 HTML download-form 和成功下载使用同一 Google Drive file id.本 snapshot 是重新下载的原文件,不是已写入标签的 Agent output."
+    "license_note": "This declaration comes from the dataset card and does not establish individual recordings' redistribution rights. Recovered files trace only to the same upstream task assets; individual recording licenses remain unconfirmed."
   },
   "files": [
     {
@@ -49,5 +41,6 @@
       "size": 5459617,
       "sha256": "1ca88340b8af67007cd8f4ea6bf342e2bdf10a397d01755d9b0baccde2665053"
     }
-  ]
+  ],
+  "recovery_note": "The original HTML download form and successful download used the same Google Drive file ID. This snapshot is the redownloaded original file, not tagged Agent output."
 }

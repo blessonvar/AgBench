@@ -1,27 +1,41 @@
-# 059-make-summary-slide
+# tua-059-make-summary-slide
 
-本 workload 从 pinned TUA-Bench package 导入.任务摘要:在 presentation 中创建 Summary Slide.
+Create a Summary Slide in a presentation.
 
-## Public Entry Points
-
-- `task.yaml`:Effbench workload declaration.
-- `instruction.md`:Upstream Agent instruction.
-- `tests/test.sh`:Upstream Harbor-compatible Verifier.
-- `import-manifest.json`:Source digest,network policy 和 validation state.
+Source: `tua_bench`, task `059-make-summary-slide`.
+Paper category: `office_productivity`. Runtime network: `bridge`.
+See [Task Sources](../SOURCES.md) for attribution and license boundaries.
 
 ## Quick Start
 
+After [project setup](../../../README.md#quick-start), run from the project root:
+
 ```bash
-uv run --project runner effbench run workloads/tua-bench/059-make-summary-slide/task.yaml --agent agents/pi-native/agent-qwen.yaml --build
+umask 0002
+uv run --env-file .env --project runner agbench run \
+  tasks/agtasks/tua-059-make-summary-slide/task.yaml --agent agents/sc/agent.yaml --build
 ```
 
-## Private Verifier Assets Revision
+Use another architecture's `agent.yaml` after configuring its model/service requirements.
+Builds may download dependencies even when task runtime networking is disabled.
 
-`tua-private-verifier-assets-v1` 仅把 Verifier 下载改为 `tests/assets/` 的固定私有缓存,
-原 comparison,GT 和 reference 不变.缓存只在 Agent 结束后注入,不进入 workload image.
-缺失/损坏缓存在评分前非零退出,不伪装为 task reward=0.MSI 三个 fresh containers 的
-原 reference→离线 Verifier 均 reward=1,独立 baseline=0,缺失/损坏缓存均无 reward.
-当前 revision `ready/3`,旧 evidence 不变;不是 Agent E2E.原 reference 阶段允许联网,
-随后断网并注入 private tests;image 未改.详见 [Offline Regression](evidence/verifier-cache-20260909/README.md).
-详见 [Verifier Tests](tests/README.md) 和
-[Asset Preparation](../../../research/workload_panel/verifier_assets/README.md).
+## Public Entry Points
+
+- `task.yaml`: Runtime declaration, build context, workspace, and network policy.
+- `instruction.md`: Agent-visible task and required outputs.
+- `environment/Dockerfile.agbench`: Active environment build entry point.
+- `tests/test.sh`: Private Harbor-compatible verifier, injected after Agent execution.
+- `solution/`: Reference implementation for dedicated validation, not Agent execution.
+- `metadata.yaml`: Stable ID, source benchmark, paper category, and resource profile.
+- `import-manifest.json`: Upstream source identity and retained task adaptations.
+
+## Boundaries
+
+The environment build context excludes private tests and reference solutions. The selected Agent
+architecture provides tools. Input assets, instructions, and verifier conditions define this task;
+do not change them to improve a model's score. A reference may use a fixed answer or gold artifact,
+which does not demonstrate independent Agent solving.
+
+See [Task Adaptations](../../../docs/WORKLOAD-REPAIRS.md) for retained corrections and limitations,
+and [Private Verifier Assets](../../../docs/VERIFIER-ASSETS.md) for cache isolation.
+[Release inventory](../release-manifest.json) records file integrity, not image or model acceptance.

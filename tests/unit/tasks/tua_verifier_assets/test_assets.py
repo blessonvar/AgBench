@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[4]
 MODULE = ROOT / "tasks/agtasks/tua-010-pivot-product-revenue/tests/verifier_assets.py"
 BASELINE = json.loads(Path(__file__).with_name("baseline.json").read_text())
 URL = "https://example.org/original.docx"
-PREFLIGHT = "\n# \u79c1\u6709\u7f13\u5b58\u5931\u8d25\u5c5e\u4e8e infrastructure error,\u5fc5\u987b\u5728\u65e7 score=0 fallback \u524d\u9000\u51fa.\nrm -f /logs/verifier/reward.txt\npython3 /tests/verifier_assets.py --check\n"
+PREFLIGHT = '\n# Private-cache failures are infrastructure errors; exit before the old score=0 fallback.\nrm -f /logs/verifier/reward.txt\npython3 /tests/verifier_assets.py --check\n'
 
 
 def load(path):

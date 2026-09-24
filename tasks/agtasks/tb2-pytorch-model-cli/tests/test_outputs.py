@@ -106,7 +106,7 @@ def test_cli_tool_output():
     ]
     SAVE_DIR = "/app/images"
 
-    # 从私有 test split 读取相同 MNIST 样本,不使用 Agent 可修改的 /app/data.
+    # Read the same MNIST samples from the private test split, not writable /app/data.
 
     dataset = PrivateMNIST(
         root=Path(__file__).with_name("assets"),

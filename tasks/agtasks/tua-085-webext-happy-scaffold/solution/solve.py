@@ -185,7 +185,7 @@ if ROOT_OVERRIDE:
 
 
 def fetch(url: str, dest_name: str) -> Path:
-    """读取 solution 内固定且经 hash 校验的 gold,不下载或依赖 private tests."""
+    """Read pinned, hash-validated solution gold without downloads or private-test dependencies."""
     from verifier_assets import resolve_asset
     return resolve_asset(url)
 

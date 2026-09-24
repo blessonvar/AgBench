@@ -1,14 +1,9 @@
 {
-  "network": "bridge",
-  "notes": "upstream oracle passed the Verifier in three fresh containers using declared bridge network on 2026-09-01",
-  "oracle_validation_passes": 3,
-  "schema_version": 1,
-  "selection_class": "multimedia_design",
+  "schema_version": 2,
+  "task_id": "053-make-palette-png",
   "source": {
     "commit": "3497fd320abcafaf4797424192c891a593fd7964",
     "repository": "facebookresearch/TUA-Bench"
   },
-  "source_tree_sha256": "7982d27f904bbe38d2b4a02a65b678cf4bcbd098d877ff9814658b475690a878",
-  "status": "ready",
-  "task_id": "053-make-palette-png"
+  "source_tree_sha256": "7982d27f904bbe38d2b4a02a65b678cf4bcbd098d877ff9814658b475690a878"
 }

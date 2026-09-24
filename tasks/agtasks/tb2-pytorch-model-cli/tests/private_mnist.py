@@ -1,4 +1,4 @@
-"""只从私有 test IDX 读取数据,沿用 pinned torchvision 的解析和 transform semantics."""
+"""Read private test IDX data with pinned torchvision parsing and transform semantics."""
 
 from pathlib import Path
 
@@ -8,10 +8,10 @@ from mnist_assets import validate_assets
 
 
 class PrivateMNIST(MNIST):
-    """MNIST test-only reader;root 指向已验证的私有 assets directory.
+    """Read only MNIST test data from a validated private asset root.
 
-    train 和 download 只能为 False,否则抛 ValueError.transform 原样交给 MNIST.
-    不改变原图像,label,样本顺序或 __getitem__,只缩小 cache existence check 的 split.
+    train and download must be False or raise ValueError; pass transform unchanged to MNIST.
+    Preserve images, labels, sample order, and __getitem__; only narrow the cache-existence check's split.
     """
 
     resources = tuple(item for item in MNIST.resources if item[0].startswith("t10k-"))
@@ -24,5 +24,5 @@ class PrivateMNIST(MNIST):
 
     @property
     def raw_folder(self):
-        """保持官方 MNIST/raw 路径,不因 subclass name 改变 asset layout."""
+        """Keep the official MNIST/raw layout regardless of the subclass name."""
         return str(Path(self.root) / "MNIST/raw")

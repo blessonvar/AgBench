@@ -1,14 +1,9 @@
 {
-  "network": "bridge",
-  "notes": "upstream oracle passed the Verifier in three fresh containers using declared bridge network on 2026-09-01",
-  "oracle_validation_passes": 3,
-  "schema_version": 1,
-  "selection_class": "office_productivity",
+  "schema_version": 2,
+  "task_id": "116-bottom-left-page-numbers",
   "source": {
     "commit": "3497fd320abcafaf4797424192c891a593fd7964",
     "repository": "facebookresearch/TUA-Bench"
   },
-  "source_tree_sha256": "ac62a7df8684f0863bd0390bb44dea6babf6d28136d190102a98ff47e3b913d5",
-  "status": "ready",
-  "task_id": "116-bottom-left-page-numbers"
+  "source_tree_sha256": "ac62a7df8684f0863bd0390bb44dea6babf6d28136d190102a98ff47e3b913d5"
 }

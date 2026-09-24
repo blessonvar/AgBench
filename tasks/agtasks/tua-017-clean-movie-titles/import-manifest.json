@@ -1,51 +1,17 @@
 {
-  "network": "bridge",
-  "notes": "私有Verifier缓存已在MSI通过新离线三轮原reference和负例回归.原评分不变,旧readiness保留为历史evidence;不是Agent E2E.",
-  "oracle_validation_passes": 3,
-  "schema_version": 1,
-  "selection_class": "office_productivity",
+  "schema_version": 2,
+  "task_id": "017-clean-movie-titles",
   "source": {
     "commit": "3497fd320abcafaf4797424192c891a593fd7964",
     "repository": "facebookresearch/TUA-Bench"
   },
   "source_tree_sha256": "504b0d45d5aed390d9eae3cf84ca6d5ca95e0cb510e622aacfd67483f52c30d1",
-  "status": "ready",
-  "task_id": "017-clean-movie-titles",
-  "pre_offline_verifier_validation": {
-    "status": "ready",
-    "oracle_validation_passes": 3,
-    "local_revision_validation": null,
-    "reference_validation_kind": null
-  },
+  "reference_validation_kind": "gold_acceptance",
   "verifier_assets_revision": {
     "id": "tua-private-verifier-assets-v1",
     "manifest": "tests/assets/manifest.json",
     "source_commit": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa",
     "score_semantics": "unchanged",
-    "runtime_network": "none",
-    "validation": "passed"
-  },
-  "local_revision_validation": {
-    "status": "validated",
-    "date": "2026-09-09",
-    "host": "msi",
-    "evidence": "evidence/verifier-cache-20260909/task-result.json",
-    "image_id": "sha256:91b5fc493e602f3204bbaabeb28e972ea6d499dd7763725b8977b2f6d5da381c",
-    "image_tag": "effbench/tua-017-clean-movie-titles:dev",
-    "offline_reference_verifier": "passed",
-    "fresh_container_rounds": 3,
-    "reference_validation_kind": "gold_acceptance",
-    "reference_rewards": [
-      1,
-      1,
-      1
-    ],
-    "baseline_reward": 0,
-    "verifier_network": "offline",
-    "reference_network": "bridge",
-    "missing_cache": "nonzero_exit_without_reward",
-    "corrupt_cache": "nonzero_exit_without_reward",
-    "agent_e2e": "not_run"
-  },
-  "reference_validation_kind": "gold_acceptance"
+    "runtime_network": "none"
+  }
 }

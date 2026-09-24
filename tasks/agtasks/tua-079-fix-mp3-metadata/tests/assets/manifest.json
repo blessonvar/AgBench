@@ -157,7 +157,7 @@
         "kind": "approved_local_input_repair",
         "path": "environment/input/original-huang-an.mp3",
         "sha256": "4648569c179c71171cbf6e504288a05b56b98f541441f8786bfc1ec6e80d9eed",
-        "reason": "保留获批同一原始音频,不缓存 upstream HTML 污染."
+        "reason": "Retain the approved original recording, without caching upstream HTML contamination."
       }
     },
     {

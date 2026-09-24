@@ -1,4 +1,4 @@
-"""仅在 private Verifier 内记录诊断;记录失败不得改变评分或异常."""
+"""Record private Verifier diagnostics without changing scoring or exceptions on logging failure."""
 from functools import wraps
 import hashlib
 import json
@@ -61,7 +61,7 @@ def _file(value):
         result["hash_skipped"] = "over_64_MiB"
         return result
     digest = hashlib.sha256()
-    # O_NONBLOCK/O_NOFOLLOW 防止 stat 后路径被换成 FIFO 或 symlink.
+    # O_NONBLOCK/O_NOFOLLOW prevent replacement with a FIFO or symlink after stat.
     with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as stream:
         opened = os.fstat(stream.fileno())
         if not stat.S_ISREG(opened.st_mode):
@@ -121,7 +121,7 @@ def _text(value):
 
 
 def comparison(name, actual, expected, passed):
-    """记录原比较结果及首个结构差异;不计算或修改原 metric."""
+    """Record original comparison results and first structural differences without changing metrics."""
     try:
         _record(kind="comparison", name=name, passed=bool(passed),
                 first_difference=None if passed else _difference(actual, expected),
@@ -131,7 +131,7 @@ def comparison(name, actual, expected, passed):
 
 
 def inputs(name, actual=None, expected=None):
-    """在执行 metric 前记录文件 hashes;缺失或不可读输入不得改变原异常."""
+    """Record hashes before a metric runs; missing/unreadable inputs must not change original exceptions."""
     try:
         _record(kind="inputs", name=name, actual=_file(actual), expected=_file(expected))
     except Exception as exc:
@@ -139,7 +139,7 @@ def inputs(name, actual=None, expected=None):
 
 
 def failure(property, actual, expected, **context):
-    """记录原失败分支并返回 0;lazy values 的错误不得掩盖原评分."""
+    """Record an original failure branch and return 0; lazy-value errors must not mask scoring."""
     try:
         actual = actual() if callable(actual) else actual
         expected = expected() if callable(expected) else expected
@@ -160,7 +160,7 @@ def failure(property, actual, expected, **context):
 
 
 def exception(name, exc):
-    """记录异常类型与原因,由 caller 保持原异常传播或评分策略."""
+    """Record exception types/reasons; leave propagation and scoring policy to the caller."""
     try:
         _record(kind="exception", name=name, exception_type=type(exc).__name__, message=str(exc))
     except Exception:
@@ -168,7 +168,7 @@ def exception(name, exc):
 
 
 def observed(function):
-    """装饰原 metric,保存输入文件 hashes 和结果,原返回值和异常保持不变."""
+    """Wrap a metric to record input hashes/results while preserving its return value and exceptions."""
     @wraps(function)
     def wrapped(*args, **kwargs):
         inputs(function.__name__, args[0] if args else None, args[1] if len(args) > 1 else None)
@@ -183,7 +183,7 @@ def observed(function):
 
 
 def metric(name, score, actual, expected):
-    """记录 multi-metric 的原分数和输入;文本/JSON 失败额外给首处差异."""
+    """Record original multi-metric scores/inputs and the first difference for text/JSON failures."""
     try:
         detail = None
         if score < 1 and name == "diff_text_file" and actual and expected:
@@ -206,7 +206,7 @@ def metric(name, score, actual, expected):
 
 
 def preserve(callback):
-    """尽力保存 Verifier 产物,保存错误只进入 stderr/checks,不覆盖原评分."""
+    """Save Verifier artifacts best-effort; report save errors to stderr/checks without changing scores."""
     try:
         callback()
     except Exception as exc:

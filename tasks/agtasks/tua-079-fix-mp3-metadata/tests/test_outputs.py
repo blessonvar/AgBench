@@ -238,7 +238,7 @@ def _resolve_subprocess_invocation(command: Any, shell: bool) -> tuple[Any, bool
 
 
 def fetch(url: str, dest_name: str) -> Path:
-    """通过 exact URL 读取固定私有缓存;不信任 Agent 可写 /tmp,不回退到 network."""
+    """Resolve exact URLs through a fixed private cache, without trusting writable /tmp or network fallback."""
     from verifier_assets import resolve_asset
     return resolve_asset(url)
 

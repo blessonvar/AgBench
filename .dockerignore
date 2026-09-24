@@ -2,15 +2,26 @@
 .env
 .env.*
 services/llama-cpp/service.env
+services/llama-cpp/device.env
+paper
 research
 analysis
 results
 .agbench
+.data
+legacy
+.codex
+.agents
 **/.venv
 **/node_modules
+**/.pnpm-store
 **/__pycache__
+**/.pytest_cache
+**/.coverage
+**/htmlcov
+.DS_Store
 
-services/llama-cpp/device.env
-.data
-
-legacy
+# Historical task development artifacts
+tasks/agtasks/**/evidence
+tasks/agtasks/aoc-import.json
+tasks/agtasks/english-text-revision.json

@@ -1,36 +1,38 @@
 # CL MCP
 
-此 package 独立定义 CL 的 task tools,不导入其他 architecture 的实现.角色权限由 architecture controller 限制.
-`server.mjs` 通过 `createPiToolRegistry`,`listMcpTools`,`callPiTool`,`createMcpServer` 暴露 Pi 到 MCP 的适配入口.
-Pi 和 MCP SDK 版本由本目录 `package.json` 固定,workspace lockfile 锁定传递依赖.
-`package-bundle.mjs /absolute/path` 复制 frozen install 的闭包并重建直接依赖链接,不重新解析版本.
+This package independently defines architecture task tools. Role access is enforced by the
+architecture controller. `server.mjs` exports `createPiToolRegistry`, `listMcpTools`, `callPiTool`,
+and `createMcpServer`. `package.json` pins Pi/MCP dependencies; the workspace lockfile pins their
+transitive closure. `package-bundle.mjs /absolute/path` copies the frozen install and recreates
+direct dependency links without resolving versions again.
 
 ## Quick Start
 
-从项目根目录安装依赖后,可在临时 workspace 启动 stdio server:
-
 ```bash
 AGBENCH_WORKSPACE_ROOT=/tmp PI_OFFLINE=1 pnpm --dir agents/cl/mcp start
-```
-
-手动启动需 Node.js 24 和 PATH 中的 `rg`,`fd` 或 `fdfind`.标准构建无需在 task image 安装这些依赖:
-
-```bash
 docker build -f agents/cl/mcp/Dockerfile -t agbench/cl-mcp:dev .
-# 同时构建 Agent image 和所有 architecture MCP images:
+# Build all Agent and architecture MCP images:
 pnpm --dir runtime/pi image:build
 ```
 
+Install workspace dependencies first. Manual startup needs Node.js 24 and `rg`, `fd` or `fdfind`
+on PATH. The packaged deployment does not require installing these tools into each task image.
+
 ## Bundle Contract
 
-`../agent.yaml` 声明 image,bundle_path,command 和 tools.对应 Schema 见 `docs/CONFIGURATION.md`.
-Runner 提取 image 中的 `/opt/agbench/mcp`,只读挂载到每个 task node,设置 workspace cwd,
-`AGBENCH_WORKSPACE_ROOT`,`PI_OFFLINE=1` 和包含 bundle `bin/` 的 PATH,执行 `bin/serve`.
+`../agent.yaml` declares the image, bundle path, command, and tools; see
+[Configuration](../../../docs/CONFIGURATION.md). The Runner extracts `/opt/agbench/mcp`, mounts it
+read-only in each task node, sets the workspace cwd, `AGBENCH_WORKSPACE_ROOT`, `PI_OFFLINE=1`, and
+bundle `bin/` on PATH, then runs `bin/serve`. Start the Runner with `umask 0002` so different task
+UIDs can enter the extracted bundle. Existing restrictive caches require separate repair.
 
-Bundle 包含 Node.js 24,`rg`,`fd`,dynamic loader 和依赖库.它依赖同 CPU architecture 的 Linux
-和 task 中的 `/bin/sh`,`bash`,不支持 Windows 或 musl-only task images.它不包含 task 数据或 Verifier.
-`run-tool.sh` 只为三个 bundled binaries 设置 loader library path,不会改变 task commands 的动态库环境.
+The bundle includes Node.js 24, `rg`, `fd`, the dynamic loader, and libraries. It requires matching
+CPU architecture, Linux, `/bin/sh`, and `bash`; Windows and musl-only task images are unsupported.
+`run-tool.sh` sets the library path only for bundled executables, not for task commands.
+No task data, model credentials, or private verifier assets are bundled.
 
-七个工具为 `read/bash/edit/write/ls/find/grep`.参数和行为复用 Pi,包括范围读取,输出截断和 cancellation.
-Workspace root 只决定相对路径解析,不是文件访问 sandbox;实际文件权限由 task container 隔离.
-协作工具由 architecture extension 注册,不属于本 MCP server.
+The seven tools are `read/bash/edit/write/ls/find/grep`, reusing Pi argument and execution behavior,
+including partial reads, output truncation, and cancellation. Workspace cwd controls relative
+paths, not a separate filesystem sandbox; task containers provide the isolation boundary.
+
+Collaboration tools belong to the architecture extension, not this MCP server.

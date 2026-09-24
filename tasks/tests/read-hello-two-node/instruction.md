@@ -1,1 +1,1 @@
-使用 `read` tool 分别读取两个文件:`node=node_1,path=hello-1.md` 和 `node=node_2,path=hello-2.md`.只返回两个文件的原始内容,先返回 `hello-1.md`,再返回 `hello-2.md`,每个文件占一行.不要添加解释或 code fence.
+Use the `read` tool to read `node=node_1,path=hello-1.md` and `node=node_2,path=hello-2.md`. Return only the original contents, first `hello-1.md`, then `hello-2.md`, one file per line. Do not add explanations or code fences.

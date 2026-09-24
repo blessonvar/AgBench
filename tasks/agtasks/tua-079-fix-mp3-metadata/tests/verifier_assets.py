@@ -1,4 +1,4 @@
-"""私有 Verifier asset resolver 模板;每个 workload 使用独立副本,不访问 network."""
+"""Private Verifier asset resolver; each workload owns a separate offline copy."""
 
 import argparse
 from contextlib import contextmanager
@@ -17,7 +17,7 @@ MAX_ASSET_BYTES = 1024 * 1024 * 1024
 
 
 class AssetError(RuntimeError):
-    """私有缓存缺失或不可信,不能退回 live 下载或继续评分."""
+    """A missing or untrusted private cache cannot fall back to downloads or continue scoring."""
 
 
 def _parts(relative):
@@ -31,7 +31,7 @@ def _parts(relative):
 
 @contextmanager
 def _open_regular(relative):
-    """通过 dirfd/no-follow 读取 regular file,拒绝 path traversal 与 symlink."""
+    """Read a regular file via dirfd/no-follow, rejecting path traversal and symlinks."""
     parts = _parts(relative)
     descriptors = []
     try:
@@ -125,14 +125,14 @@ def _verify(item):
 
 
 def resolve_asset(url: str) -> Path:
-    """按 exact 原 URL 返回已校验的私有文件 Path.
+    """Return a validated private file Path for its exact original URL.
 
     Args:
-        url: manifest 声明的原 HTTPS URL,不接受任意下载或 basename 猜测.
+        url: Original HTTPS URL declared in the manifest; no arbitrary downloads or basename guesses.
     Returns:
-        保留文件 extension 的 workload-local asset Path.
+        Workload-local asset Path retaining its file extension.
     Raises:
-        AssetError: URL 未登记,manifest/文件缺失或 path,size,SHA 校验失败.
+        AssetError: Unknown URL, missing manifest/file, or failed path/size/SHA validation.
     """
     assets = _manifest()
     if url not in assets:
@@ -141,7 +141,7 @@ def resolve_asset(url: str) -> Path:
 
 
 def preflight() -> dict:
-    """在评分前校验全部缓存,返回 asset 数量与bytes;失败抛 AssetError,不写 reward."""
+    """Validate all cached assets before scoring; return count/bytes or raise AssetError without rewards."""
     assets = _manifest()
     for item in assets.values():
         _verify(item)
@@ -149,7 +149,7 @@ def preflight() -> dict:
 
 
 def main() -> int:
-    """CLI --check 默认静默;--resolve URL 输出 path,错误仅写 stderr 并返回 2."""
+    """Keep --check silent; --resolve URL prints a path; errors use stderr and exit 2."""
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--check", action="store_true")

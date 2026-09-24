@@ -1,112 +1,20 @@
 {
-  "network": "none",
-  "notes": "MSI 完整 active image 构建及三轮 fresh-container 原 reference→Verifier 通过,每轮错误答案反例均被拒绝.已备份旧 image 并部署 :dev.验证类型为 answer_acceptance,不代表 Pi Agent E2E.",
-  "oracle_validation_passes": 3,
-  "historical_oracle_validation": {
-    "kind": "hardcoded_answer_smoke",
-    "passes": 3,
-    "validated_at": "2026-09-01",
-    "evidence": "research/workload_panel/evidence/gaia-oracle-validation-20260901.json"
-  },
-  "schema_version": 1,
-  "selection_class": "local_file",
+  "schema_version": 2,
+  "task_id": "1f975693-876d-457b-a649-393859e79bf3",
   "source": {
     "adapter": "harbor-framework/harbor",
     "adapter_commit": "5c8b5b86936e6db7b8d8ddbc3c3f88b1ff42c062",
     "repository": "gaia-benchmark/GAIA"
   },
   "source_tree_sha256": "0a20afbb911200348575f12904b48c9ecff281c0dbe86b0398496ea7f04ade3a",
-  "status": "ready",
-  "task_id": "1f975693-876d-457b-a649-393859e79bf3",
-  "historical_environment_revisions": [
-    {
-      "id": "gaia-audio-decoder-r1",
-      "date": "2026-09-08",
-      "changes": [
-        "安装 version-pinned ffmpeg/ffprobe",
-        "验证 MP3 hash 与完整 decoding",
-        "不加入 ASR 或 transcript"
-      ],
-      "dependency_pin": "ffmpeg=7:5.1.9-0+deb12u1",
-      "assets": "environment/assets.json",
-      "historical_oracle_kind": "hardcoded_answer_smoke",
-      "validation": {
-        "host_preflight": "not_run_missing_decoder",
-        "host_reference": "not_available",
-        "fresh_container_rounds": 0,
-        "preflight_container_rounds": 3,
-        "kind": "input_preflight_only",
-        "host": "msi",
-        "build_scope": "full_active_dockerfile",
-        "evidence": "evidence/validation-20260908/task-result.json",
-        "image_id": "sha256:ee6a6d8688775c9ea9230e4dac4e6323d95bf00ce7ff8f3cb6957b9369de70f4"
-      },
-      "pending": [
-        "approved fixed CPU ASR implementation in a separate revision",
-        "input-driven reference validation"
-      ]
-    }
-  ],
   "effbench_revision": {
     "id": "gaia-audio-cpu-asr-r1",
-    "date": "2026-09-08",
     "changes": [
-      "新增 offline effbench-asr CLI 与公开 /app/TOOLS.md,不预转写",
-      "固定 faster-whisper 1.2.1/CT2 4.8.2 dependency lock 与 small.en immutable weights SHA256",
-      "CPU int8,CT2 inference threads 2/workers 1,保持 network none 与现有 MCP tools",
-      "保留 instruction/input/GT/Verifier 和原 hardcoded-answer fixture"
+      "Add the offline effbench-asr CLI and public /app/TOOLS.md without pretranscription.",
+      "Pin faster-whisper 1.2.1/CT2 4.8.2 dependencies and immutable small.en weights with SHA256.",
+      "Use CPU int8, CT2 inference threads 2/workers 1, retaining network none and existing MCP tools.",
+      "Preserve instructions, inputs, GT, the Verifier, and the original hardcoded-answer fixture."
     ],
-    "dependency_lock": "environment/asr/requirements.lock",
-    "model_assets": "environment/asr/model.json",
-    "model_revision": "d1d751a5f8271d482d14ca55d9e2deeebbae577f",
-    "historical_oracle_kind": "hardcoded_answer_smoke",
-    "pending": [],
-    "pre_readiness_validation": {
-      "kind": "asr_tool_smoke_only",
-      "host": "msi",
-      "build_scope": "full_active_dockerfile",
-      "status": "passed",
-      "fresh_container_rounds": 3,
-      "oracle_validation": "not_performed",
-      "evidence": "evidence/asr-validation-20260908/task-result.json",
-      "image_id": "sha256:50f1fa83e66a26ff4b7c91f013301f94a74724b61c907dc77a0a5be9e46c4806",
-      "container_limits": {
-        "cpus": 2,
-        "memory_bytes": 2147483648,
-        "swap_bytes": 0,
-        "network": "none"
-      },
-      "elapsed_s": [
-        40.84871796891093,
-        40.8399286204949,
-        40.869218626990914
-      ],
-      "max_rss_kib": [
-        822460,
-        822848,
-        822416
-      ]
-    },
-    "validation": {
-      "kind": "answer_acceptance",
-      "host": "msi",
-      "status": "passed",
-      "fresh_container_rounds": 3,
-      "positive_passes": 3,
-      "negative_rejections": 3,
-      "build_scope": "full_active_dockerfile_with_cache",
-      "evidence": "evidence/readiness-20260908/task-result.json",
-      "image_id": "sha256:50f1fa83e66a26ff4b7c91f013301f94a74724b61c907dc77a0a5be9e46c4806",
-      "finished_at": "2026-09-08T23:45:19.706654+00:00"
-    }
-  },
-  "deployment": {
-    "host": "msi",
-    "target_tag": "effbench/gaia-1f975693-876d-457b-a649-393859e79bf3:dev",
-    "image_id": "sha256:50f1fa83e66a26ff4b7c91f013301f94a74724b61c907dc77a0a5be9e46c4806",
-    "previous_image_id": "sha256:1d58b3909e60a1cb57ee66a70f4f3ee62068fef97fe115daa93ea6e1eb1c17ec",
-    "backup_tag": "effbench/gaia-1f975693-876d-457b-a649-393859e79bf3:pre-ready-20260908-hsxzbq",
-    "deployed_image_id": "sha256:50f1fa83e66a26ff4b7c91f013301f94a74724b61c907dc77a0a5be9e46c4806",
-    "finished_at": "2026-09-08T23:45:19.706654+00:00"
+    "dependency_lock": "environment/asr/requirements.lock"
   }
 }

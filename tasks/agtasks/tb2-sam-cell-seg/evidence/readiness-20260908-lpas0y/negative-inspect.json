@@ -1,9 +1,0 @@
-{
-  "command": [
-    "docker",
-    "inspect",
-    "effbench-sam-ready-lpas0y-negative"
-  ],
-  "exit_code": 0,
-  "wall_seconds": 0.116
-}

@@ -1,28 +1,28 @@
 # Web-extension Reference
 
-本 reference 生成 manifest 并复制四份固定模板,属于 `gold_acceptance`,不模拟浏览器或网站操作.
+This reference generates a manifest and copies four fixed templates for `gold_acceptance`; it does not simulate browser or website operations.
 
 ## Quick Start
 
-在专用 reference container 中运行:
+Run in a dedicated reference container:
 
 ```bash
 bash /solution/solve.sh
 ```
 
-在 Host 的隔离目录检查输出:
+Inspect outputs in an isolated host directory:
 
 ```bash
-TUA_SANITY_ROOT=/tmp/effbench-webext-reference python3 workloads/tua-bench/085-webext-happy-scaffold/solution/solve.py
+TUA_SANITY_ROOT=/tmp/effbench-webext-reference python3 tasks/agtasks/tua-085-webext-happy-scaffold/solution/solve.py
 ```
 
 ## Entry Points and Boundary
 
-- `solve.sh` 调用 `solve.py`,输出 `/app/happy-extension`;`TUA_SANITY_ROOT` 可重定位输出根目录.
-- `solve.py` 仅修改 upstream 的 `fetch`,通过 `verifier_assets.resolve_asset(url)` 校验本目录
-  `assets/manifest.json` 与四份模板,不联网,不使用 `/tmp` 下载缓存或 private `tests/`.
-- `verifier_assets.py` 复用 workload-local stdlib resolver,未知 URL,缺失/损坏文件与 symlink 均拒绝.
-- `solve.upstream.py` 按 byte 保存原代码,仅用于审计,不是当前 entry point.
+- `solve.sh` invokes `solve.py` and writes `/app/happy-extension`; `TUA_SANITY_ROOT` relocates the output root.
+- `solve.py` changes only upstream `fetch`, using `verifier_assets.resolve_asset(url)` to validate this directory's
+  `assets/manifest.json` and four templates, without network access, `/tmp` download caches, or private `tests/`.
+- `verifier_assets.py` reuses the workload-local standard-library resolver, rejecting unknown URLs, missing/corrupt files, and symlinks.
+- `solve.upstream.py` preserves the original code byte-for-byte for auditing, not as the active entry point.
 
-本目录仅在 reference validation 时注入,不得复制进 Agent image 或正式 Agent workspace.
-JS 来源与修订范围见 [Provenance](../evidence/js-gold-v1/README.md).
+This directory is injected only for reference validation; never copy it into the Agent image or formal Agent workspace.
+See `assets/manifest.json` for exact sources, sizes, hashes, and recovery provenance.
