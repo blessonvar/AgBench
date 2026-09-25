@@ -27,6 +27,11 @@ The repository includes four agent architectures as starting points for evaluati
 Start with the cloud-only smoke task below; it needs no local inference GPU. See
 [Agents](agents/README.md) for policies and custom architectures.
 
+## AgBench Execution Trace Dataset
+
+The execution trace dataset accompanying the AgBench paper is hosted on Zenodo.
+Access it through the [anonymous sharing link](https://zenodo.org/records/22965304?preview=1&token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6IjkzMzc2ZWNkLTAxOTAtNDMwZC1iZjY3LWVmNzljYThmYzdhMiIsImRhdGEiOnt9LCJyYW5kb20iOiJlOThmMzk4NGRlZTU4YzFiYmVhMThmYWE4ZTk0MGIzNyJ9.Cahp_bNMFDqW-l64BXYYNLM0M0e8iAgjyjO8PxVZsAKZEHZBtku3TSr_ls9yuOCyZ8BEKotlwcgd1NAXNH3VOA).
+
 ## Requirements
 
 Use Linux, Docker Engine with Compose, Python 3.14+, uv, Node.js 24, and pnpm 12.0.0.
