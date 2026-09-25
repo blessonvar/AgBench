@@ -30,3 +30,9 @@ build/
 /tasks/agtasks/**/evidence/
 /tasks/agtasks/aoc-import.json
 /tasks/agtasks/english-text-revision.json
+
+# Local release planning notes.
+/docs/RELEASE-BOUNDARY.md
+
+# Local contributor instructions.
+/AGENTS.md

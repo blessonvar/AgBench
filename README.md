@@ -220,7 +220,7 @@ Run commands from the project root. For another working directory, pass `--proje
 before the subcommand. Explicit Agent/task paths remain relative to the working directory; panel paths
 are relative to the panel file. See [Runner](runner/README.md) for more CLI details.
 
-## Validation And Release Scope
+## Validation
 
 ```bash
 uv run --project runner pytest tests/unit/agbench/runner tests/contract/agents tests/contract/tasks
@@ -229,7 +229,6 @@ node --experimental-strip-types --test \
 ```
 
 [Validation](docs/VALIDATION.md) lists prerequisites, coverage, and remaining limitations. Passing software tests does not establish full image/model acceptance on a new machine.
-[Release Boundary](docs/RELEASE-BOUNDARY.md) lists excluded artifacts and remaining release decisions.
 
 ## License
 
